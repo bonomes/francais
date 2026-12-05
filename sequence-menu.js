@@ -1581,17 +1581,24 @@
       void b.offsetWidth;
       b.classList.remove('kbm-entree-cachee');
     }
-    // Écran d'assemblage : le Lecteur « réfléchit » puis « organise », étape par étape (comme une IA).
+    // Écran d'assemblage : le Lecteur « réfléchit » (un état, pas une tâche : texte qui scintille, sans case), puis les tâches s'accomplissent une à une (comme une IA).
+    // 🆕 (10-11-2026) La « Réflexion » n'est plus une ligne de la liste : c'est le 2e libellé de assembleEtapes, affiché seul d'abord, qui s'efface quand les tâches arrivent.
     async function assembler() {
-      const etapes = T('assembleEtapes');
-      const DUREES = [1100, 1600, 1400, 1200];
+      const toutes = T('assembleEtapes');
+      const reflexion = toutes[1];
+      const etapes = toutes.filter(function (e, i) { return i !== 1; });   // ouverture, organisation, assemblage
+      const DUREES = [1100, 1500, 1300];
+      const DUREE_REFLEXION = 1900;
       montrer('bek-concentree');
       const f = creerFenetre(
         '<div class="lect-lecteur mns-assemble-lecteur">' + iconeLecteur + '</div>' +
         '<h2 class="lect-titre mns-assemble-titre" id="mnsAssTitre">' + echapper(T('assembleTitre')) + '</h2>' +
-        '<ul class="mns-etapes">' + etapes.map(function (e) {
-          return '<li class="mns-etape"><span class="mns-etape-puce" aria-hidden="true"></span><span>' + echapper(e) + '</span></li>';
-        }).join('') + '</ul>' +
+        '<div class="mns-corps">' +
+          '<p class="mns-reflexion"><span class="mns-reflexion-texte">' + echapper(reflexion) + '</span><span class="mns-reflexion-points" aria-hidden="true"><i></i><i></i><i></i></span></p>' +
+          '<ul class="mns-etapes">' + etapes.map(function (e) {
+            return '<li class="mns-etape"><span class="mns-etape-puce" aria-hidden="true"></span><span>' + echapper(e) + '</span></li>';
+          }).join('') + '</ul>' +
+        '</div>' +
         '<div class="lect-barre"><span class="lect-barre-remplie mns-assemble-barre"></span></div>',
         'mns-carte-assemblage');
       f.carte.setAttribute('role', 'status');
@@ -1600,10 +1607,14 @@
       const lis = Array.prototype.slice.call(f.carte.querySelectorAll('.mns-etape'));
       const barre = f.carte.querySelector('.mns-assemble-barre');
       const titre = f.carte.querySelector('.mns-assemble-titre');
-      await attendre(700);
+      const pense = f.carte.querySelector('.mns-reflexion');
+      pense.classList.add('mns-reflexion-visible');
+      await attendre(DUREE_REFLEXION);                           // d'abord elle réfléchit…
+      pense.classList.remove('mns-reflexion-visible');
+      await attendre(350);                                       // …puis les tâches s'enchaînent
       for (let i = 0; i < lis.length; i++) {
         lis[i].classList.add('mns-etape-visible', 'mns-etape-encours');
-        if (i === 2) montrer('bek-tres-concentree');            // « Organisation » : elle plisse le front
+        if (i === 1) montrer('bek-tres-concentree');            // « Organisation » : elle plisse le front
         await attendre(DUREES[i % DUREES.length]);
         lis[i].classList.remove('mns-etape-encours');
         lis[i].classList.add('mns-etape-faite');

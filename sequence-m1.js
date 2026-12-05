@@ -169,6 +169,9 @@
        fragment 3 « Je mange la poutine. », fragment 4 « Je joue. ». Consigne c_ecoute_ecris (1re phrase de c_dictee, dans les 20 langues).
      • Voir → écrire : fragment 2, étape 4 (la poutine : « une » en cases, puis « la » écrit) ; fragment 3, étape 4 (« Je mange le sandwich. »).
      • BANDE_FRAGMENTS = [1, 2, 3, 4] : toute phrase entière à écrire propose la bande de mots repliée. Fragment 6 : inchangé (sa propre liste).
+   🆕 (10-11-2026) v37 — LE GENRE EXPLIQUÉ : carte « Masculin et féminin » (noteG_titre / noteG, 20 langues) au début de l'étape « Je mange un sandwich. » du fragment 1, donc avant
+     la première phrase avec « un ». Texte adapté : court pour les langues qui ont un genre (es, it, pt, ca, ru, de, nl, sv, no : « comme chez toi, mais seulement deux, et pas toujours le même »),
+     plus long pour celles qui n'en ont pas (en, zh, ja, ko, vi, id, tl, ht, fa, eo : ce que c'est, que ça ne désigne pas un homme ou une femme, qu'il faut apprendre le mot avec son petit mot).
    🆕 (10-11-2026) v36 — SIX NOUVELLES PHRASES, RAPPELS, FIN DU VERBE :
      • Six phrases (voix bek_<id>_01.mp3, dans audio/fr/) : « Je regarde le film. », « Je regarde une pizza. », « Je regarde la pizza. », « J'aime manger un sandwich. »,
        « J'aime manger la pizza. », « J'aime regarder un film. ». Aucun mot nouveau. Clés tr_… et consignes dans les 20 langues (relecture native à faire).
@@ -645,6 +648,8 @@
       fin6: 'Dernier morceau récupéré. Le souvenir est entier. Ce que tu as écrit est gardé. Pour la suite… on verra.',
       c_dictee: '*Écoute*, puis *écris ce que tu entends*. La liste de mots est une aide : tu ne peux pas la *toucher*.',
       c_ecoute_ecris: '*Écoute*, puis *écris ce que tu entends*.',
+      noteG_titre: 'Masculin et féminin',
+      noteG: 'En français, chaque nom est masculin ou féminin, même les choses. Le petit mot devant change : « un sandwich » (masculin), « une poutine » (féminin). Ça ne se devine pas : on apprend chaque mot avec son petit mot.',
       c_rappel: 'Tu as déjà vu cette phrase. *Construis-la* de mémoire.', c_finale: 'Complète la *fin* du verbe.',
       tr_regfilmle: '', tr_regpizzaune: '', tr_regpizzala: '', tr_aimemangersandwich: '', tr_aimemangerpizza: '', tr_aimeregfilm: '',
       liste_mots: 'Mots à ta disposition',
@@ -774,6 +779,8 @@
       fin6: 'Last piece recovered. The memory is whole. What you wrote is kept. As for what comes next… we’ll see.',
       c_dictee: '*Listen*, then *write what you hear*. The word list is a help: you can’t *tap* it.',
       c_ecoute_ecris: '*Listen*, then *write what you hear*.',
+      noteG_titre: 'Masculine and feminine',
+      noteG: 'In French, every noun is either masculine or feminine, even things like a sandwich or a poutine. English nouns have no gender, but French needs it: the little word in front changes, “un sandwich” (masculine), “une poutine” (feminine). It has nothing to do with being a man or a woman: it is only grammar, and you can’t guess it from the meaning. So learn each word together with its little word.',
       c_rappel: 'You have already seen this sentence. *Build it* from memory.', c_finale: 'Complete the *end* of the verb.',
       tr_regfilmle: 'I watch the movie.', tr_regpizzaune: 'I watch a pizza.', tr_regpizzala: 'I watch the pizza.', tr_aimemangersandwich: 'I like eating a sandwich.', tr_aimemangerpizza: 'I like eating the pizza.', tr_aimeregfilm: 'I like watching a movie.',
       liste_mots: 'Words you can use',
@@ -929,6 +936,8 @@
       fin6: 'Último fragmento recuperado. El recuerdo está completo. Lo que escribiste se guarda. En cuanto a lo que viene después… ya veremos.',
       c_dictee: '*Escucha* y luego *escribe lo que oyes*. La lista de palabras es una ayuda: no se puede *tocar*.',
       c_ecoute_ecris: '*Escucha* y luego *escribe lo que oyes*.',
+      noteG_titre: 'Masculino y femenino',
+      noteG: 'Como en español, en francés todos los nombres son masculinos o femeninos. Ojo: el género no siempre coincide con el del español. Aprende cada palabra con su palabrita: “un sandwich” (masculino), “une poutine” (femenino).',
       c_rappel: 'Ya has visto esta frase. *Constrúyela* de memoria.', c_finale: 'Completa el *final* del verbo.',
       tr_regfilmle: 'Yo veo la película.', tr_regpizzaune: 'Yo miro una pizza.', tr_regpizzala: 'Yo miro la pizza.', tr_aimemangersandwich: 'Me gusta comer un sándwich.', tr_aimemangerpizza: 'Me gusta comer la pizza.', tr_aimeregfilm: 'Me gusta ver una película.',
       liste_mots: 'Palabras que puedes usar',
@@ -1118,6 +1127,8 @@
       fin6: 'Ultimo frammento recuperato. Il ricordo è intero. Quello che hai scritto viene conservato. Quanto a ciò che viene dopo… vedremo.',
       c_dictee: '*Ascolta*, poi *scrivi quello che senti*. L’elenco di parole è un aiuto: non si può *toccare*.',
       c_ecoute_ecris: '*Ascolta*, poi *scrivi quello che senti*.',
+      noteG_titre: 'Maschile e femminile',
+      noteG: 'Come in italiano, ogni nome francese è maschile o femminile. Ma il genere non sempre coincide con quello italiano. Impara ogni parola insieme alla sua piccola parola: “un sandwich” (maschile), “une poutine” (femminile).',
       c_rappel: 'Hai già visto questa frase. *Costruiscila* a memoria.', c_finale: 'Completa la *fine* del verbo.',
       tr_regfilmle: 'Io guardo il film.', tr_regpizzaune: 'Io guardo una pizza.', tr_regpizzala: 'Io guardo la pizza.', tr_aimemangersandwich: 'Mi piace mangiare un panino.', tr_aimemangerpizza: 'Mi piace mangiare la pizza.', tr_aimeregfilm: 'Mi piace guardare un film.',
       liste_mots: 'Parole che puoi usare',
@@ -1307,6 +1318,8 @@
       fin6: 'Último fragmento recuperado. A lembrança está inteira. O que escreveu fica guardado. Quanto ao que vem a seguir… logo se vê.',
       c_dictee: '*Oiça* e depois *escreva o que ouviu*. A lista de palavras é uma ajuda: não se pode *tocar* nela.',
       c_ecoute_ecris: '*Oiça* e depois *escreva o que ouviu*.',
+      noteG_titre: 'Masculino e feminino',
+      noteG: 'Como em português, todo o nome francês é masculino ou feminino. Mas o género nem sempre coincide com o do português. Aprende cada palavra com a sua pequena palavra: “un sandwich” (masculino), “une poutine” (feminino).',
       c_rappel: 'Esta frase já apareceu. *Construa-a* de memória.', c_finale: 'Complete o *final* do verbo.',
       tr_regfilmle: 'Eu vejo o filme.', tr_regpizzaune: 'Eu olho para uma pizza.', tr_regpizzala: 'Eu olho para a pizza.', tr_aimemangersandwich: 'Eu gosto de comer um sanduíche.', tr_aimemangerpizza: 'Eu gosto de comer a pizza.', tr_aimeregfilm: 'Eu gosto de ver um filme.',
       liste_mots: 'Palavras que pode usar',
@@ -1496,6 +1509,8 @@
       fin6: 'Últim fragment recuperat. El record està sencer. El que has escrit es guarda. Pel que fa al que ve després… ja ho veurem.',
       c_dictee: '*Escolta* i després *escriu el que sents*. La llista de paraules és una ajuda: no es pot *tocar*.',
       c_ecoute_ecris: '*Escolta* i després *escriu el que sents*.',
+      noteG_titre: 'Masculí i femení',
+      noteG: 'Com en català, tots els noms francesos són masculins o femenins. Però el gènere no sempre coincideix amb el del català. Aprèn cada paraula amb la seva paraula petita: “un sandwich” (masculí), “une poutine” (femení).',
       c_rappel: 'Ja has vist aquesta frase. *Construeix-la* de memòria.', c_finale: 'Completa el *final* del verb.',
       tr_regfilmle: 'Jo veig la pel·lícula.', tr_regpizzaune: 'Jo miro una pizza.', tr_regpizzala: 'Jo miro la pizza.', tr_aimemangersandwich: 'M’agrada menjar un entrepà.', tr_aimemangerpizza: 'M’agrada menjar la pizza.', tr_aimeregfilm: 'M’agrada veure una pel·lícula.',
       liste_mots: 'Paraules que pots fer servir',
@@ -1685,6 +1700,8 @@
       fin6: 'Lasta peco rehavita. La memoraĵo estas tuta. Tio, kion vi skribis, estas konservita. Kaj kio sekvas… ni vidos.',
       c_dictee: '*Aŭskultu*, poste *skribu tion, kion vi aŭdas*. La vortlisto estas helpo: oni ne povas *tuŝi* ĝin.',
       c_ecoute_ecris: '*Aŭskultu*, poste *skribu tion, kion vi aŭdas*.',
+      noteG_titre: 'Vira kaj ina',
+      noteG: 'En la franca, ĉiu substantivo estas vira aŭ ina, eĉ la aĵoj (Esperanto ne havas tian distingon). La malgranda vorto antaŭ ĝi ankaŭ ŝanĝiĝas: “un sandwich” (vira), “une poutine” (ina). Tio estas nur gramatiko, senrilata al viro aŭ virino, kaj ne diveneblas laŭ la senco. Do lernu ĉiun vorton kune kun la malgranda vorto antaŭ ĝi.',
       c_rappel: 'Vi jam vidis ĉi tiun frazon. *Konstruu ĝin* el memoro.', c_finale: 'Kompletigu la *finaĵon* de la verbo.',
       tr_regfilmle: 'Mi rigardas la filmon.', tr_regpizzaune: 'Mi rigardas picon.', tr_regpizzala: 'Mi rigardas la picon.', tr_aimemangersandwich: 'Mi ŝatas manĝi sandviĉon.', tr_aimemangerpizza: 'Mi ŝatas manĝi la picon.', tr_aimeregfilm: 'Mi ŝatas rigardi filmon.',
       liste_mots: 'Vortoj uzeblaj',
@@ -1874,6 +1891,8 @@
       fin6: '最后一个片段已找回。记忆完整了。你写的内容已保存。至于接下来会怎样……再看吧。',
       c_dictee: '*听*，然后*写下你听到的*。词表是个帮助：它*不能点*。',
       c_ecoute_ecris: '*听*，然后*写下你听到的*。',
+      noteG_titre: '阳性和阴性',
+      noteG: '法语的每个名词都分为“阳性”或“阴性”，连物品也一样（汉语没有这种区分）。名词前面的小词也会随之变化：“un sandwich”（阳性），“une poutine”（阴性）。这只是语法，跟是男是女无关，也无法靠意思猜出来。所以要把每个词和它前面的小词一起记。',
       c_rappel: '这个句子你见过。请*凭记忆*把它拼出来。', c_finale: '补全动词的*结尾*。',
       tr_regfilmle: '我看那部电影。', tr_regpizzaune: '我看着一个披萨。', tr_regpizzala: '我看着那个披萨。', tr_aimemangersandwich: '我喜欢吃一个三明治。', tr_aimemangerpizza: '我喜欢吃那个披萨。', tr_aimeregfilm: '我喜欢看一部电影。',
       liste_mots: '可以用的词',
@@ -2115,6 +2134,8 @@
       fin6: '最後のかけらを取り戻しました。記憶はひとつにそろいました。あなたが書いたものは保存されています。この先のことは……そのうち、わかるでしょう。',
       c_dictee: '*聞いて*、聞こえたとおりに*書き*ましょう。単語リストはヒントです。*触る*ことはできません。',
       c_ecoute_ecris: '*聞いて*、聞こえたとおりに*書き*ましょう。',
+      noteG_titre: '男性と女性',
+      noteG: 'フランス語では、物も含めてすべての名詞が「男性」か「女性」に分かれます（日本語にはない区別です）。名詞の前の小さな言葉も変わります：“un sandwich”（男性）、“une poutine”（女性）。男か女かという意味とは関係のない文法上の決まりで、意味から当てることもできません。だから、単語は前の小さな言葉と一緒に覚えましょう。',
       c_rappel: 'この文は前に見ました。*思い出して*組み立てましょう。', c_finale: '動詞の*語尾*を書きましょう。',
       tr_regfilmle: '私はその映画を見ます。', tr_regpizzaune: '私はピザを見ます。', tr_regpizzala: '私はそのピザを見ます。', tr_aimemangersandwich: 'サンドイッチを食べるのが好きです。', tr_aimemangerpizza: 'そのピザを食べるのが好きです。', tr_aimeregfilm: '映画を見るのが好きです。',
       liste_mots: '使える単語',
@@ -2239,6 +2260,8 @@
       fin6: '마지막 조각을 되찾았어요. 기억이 온전해졌어요. 쓴 내용은 저장돼요. 그다음 일은… 두고 봐요.',
       c_dictee: '*듣고*, *들은 것을 써 보세요*. 단어 목록은 도움이에요: *누를 수는* 없어요.',
       c_ecoute_ecris: '*듣고*, *들은 것을 써 보세요*.',
+      noteG_titre: '남성과 여성',
+      noteG: '프랑스어에서는 사물까지 포함해 모든 명사가 남성 또는 여성이에요(한국어에는 없는 구분이에요). 명사 앞의 작은 단어도 달라져요: “un sandwich”(남성), “une poutine”(여성). 실제 남자·여자와는 상관없는 문법 규칙이고, 뜻으로 짐작할 수도 없어요. 그래서 단어는 앞의 작은 단어와 함께 외우세요.',
       c_rappel: '이 문장은 이미 봤어요. *기억을 떠올려* 만들어 보세요.', c_finale: '동사의 *끝부분*을 완성하세요.',
       tr_regfilmle: '나는 그 영화를 봐요.', tr_regpizzaune: '나는 피자를 바라봐요.', tr_regpizzala: '나는 그 피자를 바라봐요.', tr_aimemangersandwich: '나는 샌드위치 먹는 것을 좋아해요.', tr_aimemangerpizza: '나는 그 피자 먹는 것을 좋아해요.', tr_aimeregfilm: '나는 영화 보는 것을 좋아해요.',
       liste_mots: '쓸 수 있는 단어',
@@ -2428,6 +2451,8 @@
       fin6: 'Đã tìm lại mảnh cuối cùng. Ký ức đã trọn vẹn. Những gì bạn viết được lưu lại. Còn chuyện tiếp theo… rồi sẽ thấy.',
       c_dictee: '*Nghe*, rồi *viết những gì bạn nghe được*. Danh sách từ là một sự hỗ trợ: bạn không thể *chạm* vào nó.',
       c_ecoute_ecris: '*Nghe*, rồi *viết những gì bạn nghe được*.',
+      noteG_titre: 'Giống đực và giống cái',
+      noteG: 'Trong tiếng Pháp, mọi danh từ đều là giống đực hoặc giống cái, kể cả đồ vật (tiếng Việt không có sự phân biệt này). Từ nhỏ đứng trước cũng thay đổi: “un sandwich” (giống đực), “une poutine” (giống cái). Đây chỉ là ngữ pháp, không liên quan đến nam hay nữ, và không thể đoán từ nghĩa. Vì vậy hãy học mỗi từ cùng với từ nhỏ đứng trước nó.',
       c_rappel: 'Bạn đã thấy câu này rồi. Hãy *ghép lại* từ trí nhớ.', c_finale: 'Hãy hoàn thành *phần cuối* của động từ.',
       tr_regfilmle: 'Mình xem bộ phim đó.', tr_regpizzaune: 'Mình nhìn một cái pizza.', tr_regpizzala: 'Mình nhìn cái pizza đó.', tr_aimemangersandwich: 'Mình thích ăn một cái sandwich.', tr_aimemangerpizza: 'Mình thích ăn cái pizza đó.', tr_aimeregfilm: 'Mình thích xem một bộ phim.',
       liste_mots: 'Những từ bạn có thể dùng',
@@ -2617,6 +2642,8 @@
       fin6: 'Dènye moso a jwenn. Souvni a konplè. Sa w ekri a sove. Pou sa k ap vini apre a… n ap wè.',
       c_dictee: '*Koute*, answit *ekri sa w tande a*. Lis mo a se yon èd: ou pa ka *manyen* li.',
       c_ecoute_ecris: '*Koute*, answit *ekri sa w tande a*.',
+      noteG_titre: 'Maskilen ak fenin',
+      noteG: 'An fransè, chak non se maskilen oswa fenin, menm bagay yo (kreyòl ayisyen pa fè diferans sa a). Ti mo ki devan an chanje tou: “un sandwich” (maskilen), “une poutine” (fenin). Se gramè sèlman, sa pa gen anyen pou wè ak gason oswa fi, e ou pa ka devine l nan sans mo a. Se poutèt sa, aprann chak mo ansanm ak ti mo ki devan l la.',
       c_rappel: 'Ou deja wè fraz sa a. *Konstwi l* de memwa.', c_finale: 'Konplete *bout* vèb la.',
       tr_regfilmle: 'Mwen gade fim nan.', tr_regpizzaune: 'Mwen gade yon pitza.', tr_regpizzala: 'Mwen gade pitza a.', tr_aimemangersandwich: 'Mwen renmen manje yon sandwich.', tr_aimemangerpizza: 'Mwen renmen manje pitza a.', tr_aimeregfilm: 'Mwen renmen gade yon fim.',
       liste_mots: 'Mo ou ka itilize',
@@ -2806,6 +2833,8 @@
       fin6: 'Nabawi na ang huling piraso. Buo na ang alaala. Itinatago ang isinulat mo. Tungkol sa susunod… makikita natin.',
       c_dictee: '*Making*, tapos *isulat ang naririnig mo*. Tulong ang listahan ng mga salita: hindi mo ito maaaring *pindutin*.',
       c_ecoute_ecris: '*Making*, tapos *isulat ang naririnig mo*.',
+      noteG_titre: 'Panlalaki at pambabae',
+      noteG: 'Sa Pranses, bawat pangngalan ay panlalaki o pambabae, kahit mga bagay (walang ganitong pagkakaiba sa Tagalog). Nagbabago rin ang maliit na salita sa unahan: “un sandwich” (panlalaki), “une poutine” (pambabae). Tuntunin lang ito ng gramatika, walang kinalaman sa pagiging lalaki o babae, at hindi ito mahuhulaan mula sa kahulugan. Kaya aralin ang bawat salita kasama ng maliit na salita sa unahan nito.',
       c_rappel: 'Nakita mo na ang pangungusap na ito. *Buuin ito* mula sa alaala.', c_finale: 'Kumpletuhin ang *dulo* ng pandiwa.',
       tr_regfilmle: 'Pinapanood ko ang pelikula.', tr_regpizzaune: 'Tumitingin ako sa isang pizza.', tr_regpizzala: 'Tinitingnan ko ang pizza.', tr_aimemangersandwich: 'Gusto kong kumain ng sandwich.', tr_aimemangerpizza: 'Gusto kong kainin ang pizza.', tr_aimeregfilm: 'Gusto kong manood ng pelikula.',
       liste_mots: 'Mga salitang magagamit mo',
@@ -2995,6 +3024,8 @@
       fin6: 'Potongan terakhir telah ditemukan. Ingatannya utuh. Apa yang kamu tulis tersimpan. Soal apa yang terjadi selanjutnya… kita lihat saja.',
       c_dictee: '*Dengarkan*, lalu *tulis apa yang kamu dengar*. Daftar kata adalah bantuan: kamu tidak bisa *menyentuhnya*.',
       c_ecoute_ecris: '*Dengarkan*, lalu *tulis apa yang kamu dengar*.',
+      noteG_titre: 'Maskulin dan feminin',
+      noteG: 'Dalam bahasa Prancis, setiap kata benda adalah maskulin atau feminin, bahkan untuk benda mati (bahasa Indonesia tidak membedakannya). Kata kecil di depannya ikut berubah: “un sandwich” (maskulin), “une poutine” (feminin). Ini hanya aturan tata bahasa, tidak ada hubungannya dengan laki-laki atau perempuan, dan tidak bisa ditebak dari artinya. Jadi pelajari setiap kata bersama kata kecil di depannya.',
       c_rappel: 'Kamu sudah pernah melihat kalimat ini. *Susunlah* dari ingatan.', c_finale: 'Lengkapi *akhiran* kata kerjanya.',
       tr_regfilmle: 'Aku menonton film itu.', tr_regpizzaune: 'Aku melihat sebuah pizza.', tr_regpizzala: 'Aku melihat pizza itu.', tr_aimemangersandwich: 'Aku suka makan sebuah sandwich.', tr_aimemangerpizza: 'Aku suka makan pizza itu.', tr_aimeregfilm: 'Aku suka menonton sebuah film.',
       liste_mots: 'Kata yang boleh kamu pakai',
@@ -3184,6 +3215,8 @@
       fin6: 'Laatste stukje teruggevonden. De herinnering is heel. Wat je schreef, wordt bewaard. En wat er daarna komt… dat zien we dan wel.',
       c_dictee: '*Luister*, en *schrijf op wat je hoort*. De woordenlijst is een hulpmiddel: je kunt er niet op *tikken*.',
       c_ecoute_ecris: '*Luister*, en *schrijf op wat je hoort*.',
+      noteG_titre: 'Mannelijk en vrouwelijk',
+      noteG: 'Zoals in het Nederlands (de/het) hebben Franse zelfstandige naamwoorden een geslacht, maar in het Frans zijn er maar twee: mannelijk en vrouwelijk. Het komt niet altijd overeen met het Nederlands. Leer elk woord samen met het woordje ervoor: “un sandwich” (mannelijk), “une poutine” (vrouwelijk).',
       c_rappel: 'Je hebt deze zin al gezien. *Bouw hem* uit je hoofd.', c_finale: 'Maak het *einde* van het werkwoord af.',
       tr_regfilmle: 'Ik kijk naar de film.', tr_regpizzaune: 'Ik kijk naar een pizza.', tr_regpizzala: 'Ik kijk naar de pizza.', tr_aimemangersandwich: 'Ik eet graag een sandwich.', tr_aimemangerpizza: 'Ik eet graag de pizza.', tr_aimeregfilm: 'Ik kijk graag naar een film.',
       liste_mots: 'Woorden die je mag gebruiken',
@@ -3373,6 +3406,8 @@
       fin6: 'Letztes Stück wiedergefunden. Die Erinnerung ist vollständig. Was du geschrieben hast, wird gespeichert. Was danach kommt … sehen wir dann.',
       c_dictee: '*Hör zu*, dann *schreib auf, was du hörst*. Die Wortliste ist eine Hilfe: Du kannst sie nicht *antippen*.',
       c_ecoute_ecris: '*Hör zu*, dann *schreib auf, was du hörst*.',
+      noteG_titre: 'Männlich und weiblich',
+      noteG: 'Wie im Deutschen hat jedes französische Nomen ein Geschlecht, aber nur zwei: männlich und weiblich (kein „sächlich“). Es stimmt oft nicht mit dem deutschen überein. Lerne jedes Wort mit seinem kleinen Wort davor: „un sandwich“ (männlich), „une poutine“ (weiblich).',
       c_rappel: 'Diesen Satz hast du schon gesehen. *Bau ihn* aus dem Gedächtnis.', c_finale: 'Ergänze das *Ende* des Verbs.',
       tr_regfilmle: 'Ich schaue den Film an.', tr_regpizzaune: 'Ich schaue eine Pizza an.', tr_regpizzala: 'Ich schaue die Pizza an.', tr_aimemangersandwich: 'Ich esse gern ein Sandwich.', tr_aimemangerpizza: 'Ich esse gern die Pizza.', tr_aimeregfilm: 'Ich schaue gern einen Film.',
       liste_mots: 'Wörter, die du benutzen darfst',
@@ -3562,6 +3597,8 @@
       fin6: 'آخرین تکه پیدا شد. خاطره کامل است. آنچه نوشتی ذخیره می‌شود. اما آنچه بعد از این می‌آید… خواهیم دید.',
       c_dictee: '*گوش کن* و بعد *آنچه می‌شنوی را بنویس*. فهرست کلمه‌ها یک کمک است: نمی‌توانی *لمسش* کنی.',
       c_ecoute_ecris: '*گوش کن* و بعد *آنچه می‌شنوی را بنویس*.',
+      noteG_titre: 'مذکر و مؤنث',
+      noteG: 'در فرانسه هر اسمی مذکر یا مؤنث است، حتی اسم چیزها (در فارسی چنین تفاوتی وجود ندارد). کلمهٔ کوچکی که پیش از اسم می‌آید هم تغییر می‌کند: «un sandwich» (مذکر)، «une poutine» (مؤنث). این فقط قاعدهٔ دستور زبان است و ربطی به مرد یا زن بودن ندارد و از روی معنی هم قابل حدس نیست. پس هر واژه را همراه با کلمهٔ کوچکِ پیش از آن یاد بگیر.',
       c_rappel: 'این جمله را قبلاً دیده‌ای. *آن را از حافظه بساز*.', c_finale: '*پایان* فعل را کامل کن.',
       tr_regfilmle: 'من آن فیلم را تماشا می‌کنم.', tr_regpizzaune: 'من به یک پیتزا نگاه می‌کنم.', tr_regpizzala: 'من به آن پیتزا نگاه می‌کنم.', tr_aimemangersandwich: 'من خوردن یک ساندویچ را دوست دارم.', tr_aimemangerpizza: 'من خوردن آن پیتزا را دوست دارم.', tr_aimeregfilm: 'من تماشای یک فیلم را دوست دارم.',
       liste_mots: 'کلمه‌هایی که می‌توانی استفاده کنی',
@@ -3751,6 +3788,8 @@
       fin6: 'Sista biten återfunnen. Minnet är helt. Det du skrev sparas. Vad som kommer sedan… får vi se.',
       c_dictee: '*Lyssna*, och *skriv det du hör*. Ordlistan är ett stöd: du kan inte *trycka* på den.',
       c_ecoute_ecris: '*Lyssna*, och *skriv det du hör*.',
+      noteG_titre: 'Maskulinum och femininum',
+      noteG: 'Som på svenska (en/ett) har franska substantiv ett genus, men på franska finns det bara två: maskulinum och femininum. Det stämmer inte alltid med svenskan. Lär dig varje ord tillsammans med det lilla ordet framför: “un sandwich” (maskulinum), “une poutine” (femininum).',
       c_rappel: 'Du har redan sett den här meningen. *Bygg den* från minnet.', c_finale: 'Fyll i *slutet* på verbet.',
       tr_regfilmle: 'Jag tittar på filmen.', tr_regpizzaune: 'Jag tittar på en pizza.', tr_regpizzala: 'Jag tittar på pizzan.', tr_aimemangersandwich: 'Jag gillar att äta en macka.', tr_aimemangerpizza: 'Jag gillar att äta pizzan.', tr_aimeregfilm: 'Jag gillar att titta på en film.',
       liste_mots: 'Ord du kan använda',
@@ -3940,6 +3979,8 @@
       fin6: 'Siste stykke funnet. Minnet er helt. Det du skrev, blir lagret. Hva som kommer etterpå … får vi se.',
       c_dictee: '*Lytt*, og *skriv det du hører*. Ordlisten er en hjelp: du kan ikke *trykke* på den.',
       c_ecoute_ecris: '*Lytt*, og *skriv det du hører*.',
+      noteG_titre: 'Maskulin og feminin',
+      noteG: 'Som på norsk (en/ei/et) har franske substantiv et kjønn, men på fransk finnes det bare to: maskulin og feminin. Det stemmer ikke alltid med norsk. Lær hvert ord sammen med det lille ordet foran: “un sandwich” (maskulin), “une poutine” (feminin).',
       c_rappel: 'Du har allerede sett denne setningen. *Bygg den* fra hukommelsen.', c_finale: 'Fullfør *slutten* av verbet.',
       tr_regfilmle: 'Jeg ser på filmen.', tr_regpizzaune: 'Jeg ser på en pizza.', tr_regpizzala: 'Jeg ser på pizzaen.', tr_aimemangersandwich: 'Jeg liker å spise en sandwich.', tr_aimemangerpizza: 'Jeg liker å spise pizzaen.', tr_aimeregfilm: 'Jeg liker å se på en film.',
       liste_mots: 'Ord du kan bruke',
@@ -4129,6 +4170,8 @@
       fin6: 'Последний фрагмент найден. Воспоминание целое. То, что ты написал(а), сохранено. А что будет дальше… посмотрим.',
       c_dictee: '*Слушай*, а потом *пиши то, что слышишь*. Список слов — это подсказка: на него *нельзя нажимать*.',
       c_ecoute_ecris: '*Слушай*, а потом *пиши то, что слышишь*.',
+      noteG_titre: 'Мужской и женский род',
+      noteG: 'Как и в русском, у французских существительных есть род, но только два: мужской и женский (среднего нет). Род часто не совпадает с русским. Учи каждое слово вместе с маленьким словом перед ним: “un sandwich” (мужской), “une poutine” (женский).',
       c_rappel: 'Это предложение уже встречалось. *Составь его* по памяти.', c_finale: 'Допиши *окончание* глагола.',
       tr_regfilmle: 'Я смотрю этот фильм.', tr_regpizzaune: 'Я смотрю на пиццу.', tr_regpizzala: 'Я смотрю на эту пиццу.', tr_aimemangersandwich: 'Я люблю есть сэндвич.', tr_aimemangerpizza: 'Я люблю есть эту пиццу.', tr_aimeregfilm: 'Я люблю смотреть фильм.',
       liste_mots: 'Слова, которые можно использовать',
@@ -5437,6 +5480,22 @@
       zone.appendChild(c);
       await boutonAction(T('continuer'));
     }
+    // 🆕 (10-11-2026) v37 — LE GENRE : visuel de la carte « masculin / féminin » (un sandwich = masculin, une poutine = féminin), avant la première phrase avec « un ».
+    const GENRE_CSS = '.m1-genre-etiq{display:block;margin-top:2px;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-align:center}'
+      + '.m1-genre-etiq-m{color:#6FA3D4}.m1-genre-etiq-f{color:#E08867}';
+    function pairesGenre() {
+      injecterStyle('m1-genre-style', GENRE_CSS);
+      const d = document.createElement('div');
+      d.className = 'm1-paire';
+      [['un', 'sandwich', 'genre_m', 'm'], ['une', 'poutine', 'genre_f', 'f']].forEach(function (p) {
+        const sp = document.createElement('span');
+        sp.className = 'm1-radical';
+        sp.innerHTML = '<b>' + echapper(p[0]) + '</b> ' + echapper(p[1]) + '<span class="m1-genre-etiq m1-genre-etiq-' + p[3] + '">' + echapper(T(p[2])) + '</span>';
+        const id = idDuMot(p[1]); if (id) rendreCliquable(sp, id);
+        d.appendChild(sp);
+      });
+      return d;
+    }
     function pairesE(liste) {          // parl|e  mang|e : le -e est surligné
       const d = document.createElement('div');
       d.className = 'm1-paire';
@@ -5463,6 +5522,10 @@
       etape(n);
       const ph = PHRASES[cle];
       montrer(cle === 'sandwich' ? 'bek-mange-sandwich' : 'bek-mange-poutine');
+      if (cle === 'sandwich') {             // 🆕 v37 : AVANT la première phrase avec « un » : les noms ont un genre (texte adapté à la langue : plus long pour celles qui n'en ont pas)
+        consigne('');
+        await carte(T('noteG_titre'), T('noteG'), pairesGenre());
+      }
       animerManger(cle, 1);                 // un seul cycle : elle mange pendant qu'on lit, puis pose fixe
       consigne(T('c_lire'));
       planifier(function () { lecteurIndice(cle === 'sandwich' ? T('quipSandwich') : T('quipPoutine'), 6000); }, 1500);
@@ -6777,6 +6840,6 @@
     return { arreter: function () { ferme = true; if (courante) courante.arreter(); } };
   }
 
-  try { console.info('sequence-m1 : v36 — six phrases (regarder / j’aime), rappels, fin du verbe ; v35 — écrire au clavier ce qu’on voit et ce qu’on entend (fragments 2 à 4) ; v34 : voix d’ouverture des exercices d’écoute fiabilisée ; v33 : étal « un » (un seul objet) / « le » (trois, un en valeur) ; v32 : bande de mots (fragment 1), repos multiples ; scène d’abord, encadré ensuite ; voix coupée à chaque écran, cœur sur « aime », fragment 6 (épreuve)'); } catch (e) {}
+  try { console.info('sequence-m1 : v37 — le genre expliqué (carte avant « un ») ; v36 — six phrases (regarder / j’aime), rappels, fin du verbe ; v35 — écrire au clavier ce qu’on voit et ce qu’on entend (fragments 2 à 4) ; v34 : voix d’ouverture des exercices d’écoute fiabilisée ; v33 : étal « un » (un seul objet) / « le » (trois, un en valeur) ; v32 : bande de mots (fragment 1), repos multiples ; scène d’abord, encadré ensuite ; voix coupée à chaque écran, cœur sur « aime », fragment 6 (épreuve)'); } catch (e) {}
   window.KebBekM1 = { demarrer: demarrer, MOTS_APPRIS_6: MOTS_APPRIS_6, MOTS_APPRIS: MOTS_APPRIS, MOTS_APPRIS_2: MOTS_APPRIS_2, MOTS_APPRIS_3: MOTS_APPRIS_3, MOTS_APPRIS_4: MOTS_APPRIS_4, MOTS_APPRIS_5: MOTS_APPRIS_5, REPARATION: REPARATION };
 })();

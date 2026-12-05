@@ -198,7 +198,29 @@
 .mns-carte-assemblage { width: min(92vw, 360px); text-align: center; }
 .lect-lecteur.mns-assemble-lecteur { width: 72px; margin: 0 auto 6px; }
 .mns-assemble-titre { margin-bottom: 4px; font-size: 1.02rem; }
-.mns-etapes { margin: 14px 0 16px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; text-align: left; }
+.mns-corps { position: relative; margin: 14px 0 16px; }
+/* 🆕 (10-11-2026) La réflexion : un état (texte qui scintille + trois points), posé PAR-DESSUS l'emplacement de la liste, puis effacé. Aucune case. */
+.mns-reflexion {
+  position: absolute; inset: 0; margin: 0;
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  font-size: 1rem; font-weight: 600; color: #6B5D54;
+  opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
+}
+.mns-reflexion.mns-reflexion-visible { opacity: 1; }
+.mns-reflexion-texte {
+  background: linear-gradient(90deg, #8A7364 0%, #8A7364 35%, var(--peche-fonce, #E08867) 50%, #8A7364 65%, #8A7364 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  animation: mnsScintille 1.6s linear infinite;
+}
+.mns-reflexion-points { display: inline-flex; gap: 3px; }
+.mns-reflexion-points i { width: 4px; height: 4px; border-radius: 50%; background: var(--peche-fonce, #E08867); animation: mnsPoint 1.2s ease-in-out infinite; }
+.mns-reflexion-points i:nth-child(2) { animation-delay: 0.2s; }
+.mns-reflexion-points i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes mnsScintille { from { background-position: 125% 0; } to { background-position: -125% 0; } }
+@keyframes mnsPoint { 0%, 100% { opacity: 0.25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+.mns-etapes { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; text-align: left; }
 .mns-etape {
   display: flex; align-items: center; gap: 10px;
   font-size: 0.92rem; color: #4A3F38;
@@ -225,6 +247,8 @@
 @media (prefers-reduced-motion: reduce) {
   .mns-etape-encours .mns-etape-puce { animation: none; border-color: var(--peche-fonce, #E08867); }
   .mns-etape, .mns-assemble-barre { transition: opacity 0.2s ease; }
+  .mns-reflexion-texte, .mns-reflexion-points i { animation: none; }
+  .mns-reflexion-texte { -webkit-text-fill-color: currentColor; background: none; color: #6B5D54; }
 }
 
 /* ---------- 🆕 (08-11-2026) Choix de la langue (Paramètres → Langue) ---------- */

@@ -78,6 +78,16 @@
        pour celles qui n'en ont pas ou autrement (zh, ja, ko, vi, id, tl, fa, ru, eo, ht). noteJ (je → j') : courte pour it et ca (élision connue) ; l'apostrophe et la prononciation en un seul mot
        expliquées ailleurs (eo inchangée). noteE (-e muet) : on précise d'abord que le verbe change de terminaison selon le sujet pour en, eo, zh, ja, ko, vi, ht, tl, id, sv, no. Le français ne change pas.
        Restent identiques pour toutes les langues : noteI (infinitif après « aimer ») et noteR (déjà adaptée : elle nomme la préposition de chaque langue).
+   🆕 (06-12-2026) v39 :
+   🆕 (06-12-2026) v40 — CORRECTION DE LA v39 : la paire « bouche fermée / bouche ouverte » de la pizza n'est PAS une pose de repos à compléter : c'est la séquence qui suit le grand sourire
+     (même position de la pizza). Aucune image « grand sourire, bouche ouverte » n'est à produire : l'emplacement 'bek-pizza-sourire-ouverte' est retiré (il apparaissait à tort comme « introuvable »
+     dans la console). Comportement inchangé : grand sourire → (voix) fermée / ouverte → grand sourire.
+   🆕 (06-12-2026) v39 :
+     • LÈVRES DE LA PIZZA : la pose des leçons « Bek mange la pizza » (grand sourire) n'avait aucune version « bouche ouverte » : elle restait fixe pendant la voix (leçons, rappel, écriture,
+       « Réécouter »). Sa bouche ouverte existante va avec la pose de REPOS (sourire bouche fermée) : pendant la voix, bekParle() alterne maintenant repos / bouche ouverte, puis revient au grand
+       sourire. (Précisé en v40 : c'est le comportement voulu ; aucune image « grand sourire, bouche ouverte » n'est nécessaire.)
+     • IMAGES INTROUVABLES : le module les remplaçait sans rien dire ; la console liste maintenant celles qui manquent, avec l'adresse cherchée (message « sequence-m1 : N image(s) de Bek introuvable(s) »).
+     • Poses des étapes encore sans bouche ouverte : bek-observe et bek-heureuse-ferme (images/reveil) ; leurs écrans restent fixes pendant la voix.
    onTermine({ mots, fragments }) : fragments = numéro du fragment terminé.
 
    🆕 (03-11-2026) RENUMÉROTATION — la mémoire compte maintenant 3 fragments (un 4e, « j'aime », est prévu) :
@@ -298,7 +308,7 @@
                 mastique: ['bek-poutine-mastique-a', 'bek-poutine-mastique-b'],   msBouchee: 650, msMastique: 480, tours: 2, pause: 2400 }
   };
   // 🆕 Pendant la voix d'une phrase (leçon, remplacement, écriture, « Réécouter »), Bek ouvre et ferme la bouche sur la pose qu'elle a déjà,
-  // si cette pose a sa version « bouche ouverte ». (La pizza n'y est pas : sa pose des leçons n'est pas celle de son repos.)
+  // si cette pose a sa version « bouche ouverte ». (La pizza « grand sourire » n'y est pas, et c'est voulu : la paire « bouche fermée / bouche ouverte » de la pizza prolonge le grand sourire (même position de la pizza) ; bekParle() l'utilise pour elle, puis revient au grand sourire.)
   const POSE_OUVERTE = { 'bek-mange-sandwich': 'bek-sandwich-ouverte', 'bek-mange-poutine': 'bek-poutine-ouverte',
                          'bek-regarde-film': 'bek-film-ouverte', 'bek-regarde-sandwich': 'bek-sandwich-regarde-ouverte',
                          'bek-regarde-poutine': 'bek-poutine-regarde-ouverte',
@@ -4594,6 +4604,9 @@
     const poses = {}, manquantes = {};
     let courante = null, niveau = 1;
     function creerPoses(etat) {
+      // 🆕 v39 : les images absentes ou au lien altéré sont remplacées sans bruit (pose de repli) ; la console les liste maintenant, avec leur adresse.
+      const absentes = POSES.filter(function (n) { return etat[n] === false; });
+      if (absentes.length) { try { console.info('sequence-m1 : ' + absentes.length + ' image(s) de Bek introuvable(s) (pose de repli utilisée) :\n' + absentes.map(function (n) { return '  ' + n + ' → ' + sources[n]; }).join('\n')); } catch (e) {} }
       POSES.forEach(function (nom) {
         if (etat[nom] === false) { manquantes[nom] = true; return; }
         const img = document.createElement('img');
@@ -4768,23 +4781,27 @@
     async function bekParle() {
       if (mouvementReduit() || boucheActive || !son.actif) return;
       if (JOUER.images.indexOf(nomPoseCourante()) !== -1) montrer(JOUER.base, true);     // 🆕 « Réécouter » en plein mouvement : retour au repos, puis la bouche
-      const base = nomPoseCourante(), ouv = base && POSE_OUVERTE[base];
+      const base = nomPoseCourante();
+      let ouv = base && POSE_OUVERTE[base], ferme = base;      // ferme = la pose « bouche fermée » qu'on alterne avec la bouche ouverte
+      // 🆕 (06-12-2026) v39, précisé en v40 : la pizza des leçons s'ouvre sur le GRAND SOURIRE (Bek mange sa pizza) ; quand elle parle, la séquence qui SUIT est la paire « bouche fermée /
+      //   bouche ouverte » (bek_mange-pizza_bouche-fermee_ et _bouche-ouverte_ : même position de la pizza), puis elle revient au grand sourire. C'est le comportement prévu, pas un repli.
+      if (base === 'bek-mange-pizza' && poses['bek-pizza-repos'] && poses['bek-pizza-ouverte']) { ouv = 'bek-pizza-ouverte'; ferme = 'bek-pizza-repos'; }
       if (!ouv || !poses[ouv]) return;
       const jeton = ++jetonParle, t0 = Date.now();
       let aParle = false, ouverte = false;
       while (jeton === jetonParle && !arrete && !boucheActive) {
         const actuelle = nomPoseCourante();
-        if (actuelle !== base && actuelle !== ouv) return;
+        if (actuelle !== base && actuelle !== ouv && actuelle !== ferme) return;
         const parle = voixActive();
         if (parle) aParle = true;
         if (aParle && !parle) {
-          if (ouverte) montrer(base, true);
+          if (ouverte || ferme !== base) montrer(base, true);
           if (base === JOUER.base) jouerPoupee(function () { return jeton === jetonParle && !arrete && !boucheActive && !voixActive(); });   // 🆕 puis elle joue avec sa poupée
           return;
         }
         if (!aParle && Date.now() - t0 > 2500) return;           // la voix n'est jamais venue
         const veut = parle && !ouverte;
-        if (veut !== ouverte) { ouverte = veut; montrer(ouverte ? ouv : base, true); }
+        if (veut !== ouverte) { ouverte = veut; montrer(ouverte ? ouv : ferme, true); }
         await pause(170);
       }
     }
@@ -6877,6 +6894,6 @@
     return { arreter: function () { ferme = true; if (courante) courante.arreter(); } };
   }
 
-  try { console.info('sequence-m1 : v38 — délai avant l’animation un → le, phrase à traduire mise en valeur, remarques adaptées à la langue ; v37 — le genre expliqué (carte avant « un ») ; v36 — six phrases (regarder / j’aime), rappels, fin du verbe ; v35 — écrire au clavier ce qu’on voit et ce qu’on entend (fragments 2 à 4) ; v34 : voix d’ouverture des exercices d’écoute fiabilisée ; v33 : étal « un » (un seul objet) / « le » (trois, un en valeur) ; v32 : bande de mots (fragment 1), repos multiples ; scène d’abord, encadré ensuite ; voix coupée à chaque écran, cœur sur « aime », fragment 6 (épreuve)'); } catch (e) {}
+  try { console.info('sequence-m1 : v40 — pizza : grand sourire puis paire fermée / ouverte (pas d’image à produire) ; v39 — lèvres de la pizza, images manquantes signalées ; v38 — délai avant l’animation un → le, phrase à traduire mise en valeur, remarques adaptées à la langue ; v37 — le genre expliqué (carte avant « un ») ; v36 — six phrases (regarder / j’aime), rappels, fin du verbe ; v35 — écrire au clavier ce qu’on voit et ce qu’on entend (fragments 2 à 4) ; v34 : voix d’ouverture des exercices d’écoute fiabilisée ; v33 : étal « un » (un seul objet) / « le » (trois, un en valeur) ; v32 : bande de mots (fragment 1), repos multiples ; scène d’abord, encadré ensuite ; voix coupée à chaque écran, cœur sur « aime », fragment 6 (épreuve)'); } catch (e) {}
   window.KebBekM1 = { demarrer: demarrer, MOTS_APPRIS_6: MOTS_APPRIS_6, MOTS_APPRIS: MOTS_APPRIS, MOTS_APPRIS_2: MOTS_APPRIS_2, MOTS_APPRIS_3: MOTS_APPRIS_3, MOTS_APPRIS_4: MOTS_APPRIS_4, MOTS_APPRIS_5: MOTS_APPRIS_5, REPARATION: REPARATION };
 })();

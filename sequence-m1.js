@@ -69,6 +69,15 @@
      images/m1/bek_regarde-film_01-01.webp, bek_regarde-sandwich_01-01.webp, bek_regarde-poutine_01-01.webp.
    options.suite = true (fragments 1 et 2, et 3 tant que le 4 n'existe pas) : le Lecteur dit que le souvenir n'est pas encore entier (au lieu de « reconstitué »).
    Textes nouveaux : fr + en + ja (japonais traduit le 08-11-2026) ; les 17 autres langues retombent sur l'anglais (à traduire).
+   🆕 (05-12-2026) v38 :
+     • ÉTAL À L'ARRIVÉE SUR LA CARTE « REMARQUE » : « un » (un seul objet) est posé SANS animation à l'instant où la carte apparaît (avant, l'étal passait à « un » au même moment, puis à « le »
+       3,2 s plus tard, pendant la lecture) ; il reste ETAL_DEPART = 2,8 s, puis « un » devient « le » (pastille qui pulse). La boucle continue ensuite comme avant ; un clic sur l'étal rejoue tout de suite.
+     • PHRASE À TRADUIRE : dans les exercices d'écriture (ecrire sans « sansTraduction », et ecrireFin), la traduction est l'énoncé : elle passe en gros (1,3 rem), en gras, droite, sur fond doux
+       (m1-trad-cible, TRAD_CSS injecté). Dans la lecture elle reste discrète (sens de la phrase). Les exercices d'écoute n'affichent pas de traduction.
+     • REMARQUES ADAPTÉES À LA LANGUE (comme noteG au v37) : noteL (un/une, le/la) : « comme chez toi » avec les articles de la langue (en, es, it, pt, ca, de, nl, sv, no) ; explication plus longue
+       pour celles qui n'en ont pas ou autrement (zh, ja, ko, vi, id, tl, fa, ru, eo, ht). noteJ (je → j') : courte pour it et ca (élision connue) ; l'apostrophe et la prononciation en un seul mot
+       expliquées ailleurs (eo inchangée). noteE (-e muet) : on précise d'abord que le verbe change de terminaison selon le sujet pour en, eo, zh, ja, ko, vi, ht, tl, id, sv, no. Le français ne change pas.
+       Restent identiques pour toutes les langues : noteI (infinitif après « aimer ») et noteR (déjà adaptée : elle nomme la préposition de chaque langue).
    onTermine({ mots, fragments }) : fragments = numéro du fragment terminé.
 
    🆕 (03-11-2026) RENUMÉROTATION — la mémoire compte maintenant 3 fragments (un 4e, « j'aime », est prévu) :
@@ -545,6 +554,7 @@
   ].join('\n');
   const ETAL_PAUSE = 3200;      // 🆕 (09-11-2026) durée de l'état « un / une » (UN seul objet) dans la boucle de la remarque et au clic (le balayage a disparu : 4200 → 3200)
   const ETAL_PAUSE_CONNU = 4000; // 🆕 durée de l'état « le / la » dans la boucle : les deux autres objets apparaissent (≈ 1 s), puis il faut le temps de voir lequel est choisi
+  const ETAL_DEPART = 2800;     // 🆕 v38 : à l'arrivée sur la carte « Remarque », « un » (un seul objet) est posé SANS animation et reste ce temps-là avant de devenir « le » : on a le temps de lire et de regarder
   const ATTENTE_VOIX_MAX = 4500;    // 🆕 une phrase dite automatiquement attend la fin de la voix en cours, jusqu'à 4,5 s (avant : 1,5 s, ce qui coupait la fin des phrases longues)
   const FIN_VOIX_MARGE = 260;       // 🆕 respiration (ms) laissée après la fin d'une voix, avant la suivante ou avant de changer d'écran      // durée de l'état « un / une » avant le passage à « le / la » (ms)
   const ETAL_CSS = [
@@ -567,10 +577,18 @@
     // l'élève vient de placer un article dans la phrase : la pastille répond
     '.m1-etal-pulse .m1-etal-pastille{animation:m1-etal-pulse .6s ease}',
     '.m1-etal::after{content:"\\21BB";position:absolute;right:.45rem;top:.15rem;font-size:.8rem;line-height:1;color:var(--brun-fonce,#4A3B33);opacity:.35}',
+    '.m1-etal-direct .m1-etal-objet,.m1-etal-direct .m1-etal-pastille{transition:none !important}',      // 🆕 v38 : pose sans animation (arrivée sur la carte)
     '@keyframes m1-etal-pop{from{opacity:0;transform:translateY(.5rem) scale(.85)}to{opacity:1;transform:none}}',
     '@keyframes m1-etal-pulse{40%{transform:scale(1.35)}}',
     '@media (max-width:719px){.m1-etal{gap:.7rem;padding:.7rem 1rem}.m1-etal-objets{--m1-o:3.3rem;--m1-m:.3rem}.m1-etal-pastille{font-size:1.15rem;min-width:2.7rem;padding:.1rem .8rem}}',
     '@media (prefers-reduced-motion:reduce){.m1-etal-objet,.m1-etal-pastille{transition:none;animation:none}.m1-etal-pulse .m1-etal-pastille{animation:none}}'
+  ].join('\n');
+  const TRAD_CSS = [         // 🆕 v38 : la phrase à traduire (exercices d'écriture) : lisible d'un coup d'œil, sur le même fond doux que les cartes « Remarque »
+    '.m1-trad.m1-trad-cible{margin:0 0 .15rem;padding:.55rem 1rem;font-style:normal;font-weight:700;font-size:1.3rem;line-height:1.3;color:var(--brun-fonce,#4A3B33);',
+    'background:var(--peche-pale,rgba(240,169,139,.16));border-radius:16px;animation:m1-trad-entre .45s ease both}',
+    '@keyframes m1-trad-entre{from{opacity:0;transform:translateY(.3rem)}to{opacity:1;transform:none}}',
+    '@media (max-width:719px){.m1-trad.m1-trad-cible{font-size:1.18rem}}',
+    '@media (prefers-reduced-motion:reduce){.m1-trad.m1-trad-cible{animation:none}}'
   ].join('\n');
   const SILENCE_CSS = [      // 🆕 v34 : le bouton « Réécouter » clignote quand la voix d'une phrase n'a pas démarré
     '.m1-haut-parleur.m1-silence{animation:m1-silence 1s ease-in-out 3}',
@@ -723,7 +741,7 @@
       c_audio: '*Listen*, then *pick* the right words.',
       reecouter: 'Listen again', bande_voir: 'Show the words', bande_cacher: 'Hide the words', bande_ordre: 'The words of the sentence, in random order', sans_son: 'I can’t hear anything', construire_vide: 'Tap the words to build your sentence.',
       role_s: 'subject', role_v: 'verb', role_o: 'object', genre_m: 'masculine', genre_f: 'feminine',
-      noteE_titre: 'Note', noteE: 'After “je”, verbs ending in -er end in -e. You don’t hear that -e.',
+      noteE_titre: 'Note', noteE: 'In French, a verb changes its ending depending on who is doing the action. After “je”, verbs ending in -er end in -e: je mange. You don’t hear that -e, a bit like the silent “e” in “make”.',
       tr_mange: 'I eat.', tr_sandwich: 'I eat a sandwich.', tr_poutine: 'I eat a poutine.', tr_parle: 'I speak French.',
       sens_je: 'I', sens_mange: 'eat', sens_parle: 'speak', sens_un: 'a (masculine word)', sens_une: 'a (feminine word)',
       sens_sandwich: 'sandwich', sens_poutine: 'poutine (fries, cheese curds and gravy)', sens_francais: 'French (the language)',
@@ -746,7 +764,7 @@
       sens_le: 'the (masculine word: the thing we’re talking about)', sens_la: 'the (feminine word: the thing we’re talking about)', sens_pizza: 'pizza',
       tr_sandwichle: 'I eat the sandwich.', tr_poutinela: 'I eat the poutine.', tr_pizzaune: 'I eat a pizza.', tr_pizzala: 'I eat the pizza.',
       noteL_titre: 'Note',
-      noteL: '“un” and “une”: something new, one among others. “le” and “la”: the thing we’re talking about, the one we already know. Masculine: un → le. Feminine: une → la.',
+      noteL: '“un” and “une” work like “a”: something new, one among others. “le” and “la” work like “the”: the thing we’re talking about, the one we already know. English has one “a” and one “the”; French has a masculine and a feminine form of each. Masculine: un → le. Feminine: une → la.',
       c_nouveau: 'Something *new* appears. Build the sentence.',
       c_connu: 'It’s the same thing, but now you *know* it. Build the sentence.',
       quipNouveau: 'A new thing appears: we say “un” or “une”.',
@@ -815,7 +833,7 @@
       sens_j: 'I (“je” before a vowel)', sens_aime: 'like / love', sens_manger: 'to eat (basic form)', sens_regarder: 'to watch (basic form)', sens_jouer: 'to play (basic form)', sens_tele: 'TV (short for télévision)',
       tr_aimepoutine: 'I like poutine.', tr_aimemanger: 'I like to eat.', tr_aimetele: 'I like watching TV.', tr_aimejouer: 'I like to play.', tr_aimeregpoutine: 'I like watching poutine.', tr_aimemangerpoutine: 'I like eating poutine.',
       noteJ_titre: 'Note',
-      noteJ: '“je” before a vowel becomes “j’”: je + aime → j’aime. Before a consonant nothing changes: je mange. It happens with other little words too, like “le” and “la”.',
+      noteJ: '“je” before a vowel becomes “j’”: je + aime → j’aime. The apostrophe replaces the dropped “e”, and the two words are said as one. Before a consonant nothing changes: je mange. It happens with other little words too, like “le” and “la”.',
       noteI_titre: 'Note',
       noteI: 'After “aimer”, the verb stays in its basic form: the infinitive. It ends in -er: mang-er, regard-er, jou-er. It’s the verb without “je”.',
       quipJe: 'Before “aime”, “je” becomes “j’”. Vowels deserve respect.',
@@ -903,7 +921,7 @@
       tr_pizzaune: 'Yo como una pizza.',
       tr_pizzala: 'Yo como la pizza.',
       noteL_titre: 'Observación',
-      noteL: '«un» y «une»: algo nuevo, uno entre otros. «le» y «la»: aquello de lo que hablamos, lo que ya conocemos. Masculino: un → le. Femenino: une → la.',
+      noteL: '«un» y «une» son como «un» y «una»: algo nuevo, uno entre otros. «le» y «la» son como «el» y «la»: aquello de lo que hablamos, lo que ya conocemos. Masculino: un → le. Femenino: une → la.',
       c_nouveau: 'Aparece algo *nuevo*. Construye la frase.',
       c_connu: 'Es lo mismo, pero ahora ya lo *conoces*. Construye la frase.',
       quipNouveau: 'Aparece algo nuevo: decimos «un» o «une».',
@@ -1003,7 +1021,7 @@
       tr_aimeregpoutine: 'Me gusta mirar la poutine.',
       tr_aimemangerpoutine: 'Me gusta comer poutine.',
       noteJ_titre: 'Observación',
-      noteJ: '«je» ante vocal se convierte en «j’»: je + aime → j’aime. Ante consonante no cambia nada: je mange. Pasa también con otras palabritas, como «le» y «la».',
+      noteJ: '«je» ante vocal se convierte en «j’»: je + aime → j’aime. El apóstrofo ocupa el lugar de la «e» que desaparece, y las dos palabras se pronuncian como una sola. Ante consonante no cambia nada: je mange. Pasa también con otras palabritas, como «le» y «la».',
       noteI_titre: 'Observación',
       noteI: 'Después de «aimer», el verbo se queda en su forma básica: el infinitivo. Termina en -er: mang-er, regard-er, jou-er. Es el verbo sin «je».',
       quipJe: 'Ante «aime», «je» se convierte en «j’». Las vocales merecen respeto.',
@@ -1094,7 +1112,7 @@
       tr_pizzaune: 'Io mangio una pizza.',
       tr_pizzala: 'Io mangio la pizza.',
       noteL_titre: 'Nota',
-      noteL: '«un» e «une»: qualcosa di nuovo, uno tra tanti. «le» e «la»: la cosa di cui parliamo, quella che già conosciamo. Maschile: un → le. Femminile: une → la.',
+      noteL: '«un» e «une» sono come «un» e «una»: qualcosa di nuovo, uno tra tanti. «le» e «la» sono come «il» e «la»: la cosa di cui parliamo, quella che già conosciamo. Maschile: un → le. Femminile: une → la.',
       c_nouveau: 'Appare qualcosa di *nuovo*. Costruisci la frase.',
       c_connu: 'È la stessa cosa, ma ora la *conosci*. Costruisci la frase.',
       quipNouveau: 'Appare una cosa nuova: si dice «un» o «une».',
@@ -1194,7 +1212,7 @@
       tr_aimeregpoutine: 'Mi piace guardare la poutine.',
       tr_aimemangerpoutine: 'Mi piace mangiare la poutine.',
       noteJ_titre: 'Nota',
-      noteJ: '«je» davanti a una vocale diventa «j’»: je + aime → j’aime. Davanti a una consonante non cambia nulla: je mange. Succede anche con altre parole piccole, come «le» e «la».',
+      noteJ: '«je» davanti a una vocale diventa «j’», come «lo» → «l’» in italiano: je + aime → j’aime. Davanti a una consonante non cambia nulla: je mange. Succede anche con «le» e «la».',
       noteI_titre: 'Nota',
       noteI: 'Dopo «aimer», il verbo resta nella sua forma base: l’infinito. Finisce in -er: mang-er, regard-er, jou-er. È il verbo senza «je».',
       quipJe: 'Davanti a «aime», «je» diventa «j’». Le vocali meritano rispetto.',
@@ -1285,7 +1303,7 @@
       tr_pizzaune: 'Eu como uma pizza.',
       tr_pizzala: 'Eu como a pizza.',
       noteL_titre: 'Observação',
-      noteL: '«un» e «une»: algo novo, um entre vários. «le» e «la»: aquilo de que estamos a falar, o que já conhecemos. Masculino: un → le. Feminino: une → la.',
+      noteL: '«un» e «une» são como «um» e «uma»: algo novo, um entre vários. «le» e «la» são como «o» e «a»: aquilo de que estamos a falar, o que já conhecemos. Masculino: un → le. Feminino: une → la.',
       c_nouveau: 'Aparece algo *novo*. Construa a frase.',
       c_connu: 'É a mesma coisa, mas agora já a *conhece*. Construa a frase.',
       quipNouveau: 'Aparece uma coisa nova: diz-se «un» ou «une».',
@@ -1385,7 +1403,7 @@
       tr_aimeregpoutine: 'Eu gosto de olhar para a poutine.',
       tr_aimemangerpoutine: 'Eu gosto de comer poutine.',
       noteJ_titre: 'Observação',
-      noteJ: '«je» antes de vogal passa a «j’»: je + aime → j’aime. Antes de consoante, nada muda: je mange. Acontece também com outras palavrinhas, como «le» e «la».',
+      noteJ: '«je» antes de vogal passa a «j’»: je + aime → j’aime. O apóstrofo ocupa o lugar do «e» que desaparece, e as duas palavras dizem-se como uma só. Antes de consoante, nada muda: je mange. Acontece também com outras palavrinhas, como «le» e «la».',
       noteI_titre: 'Observação',
       noteI: 'Depois de «aimer», o verbo fica na sua forma básica: o infinitivo. Termina em -er: mang-er, regard-er, jou-er. É o verbo sem «je».',
       quipJe: 'Antes de «aime», «je» passa a «j’». As vogais merecem respeito.',
@@ -1476,7 +1494,7 @@
       tr_pizzaune: 'Jo menjo una pizza.',
       tr_pizzala: 'Jo menjo la pizza.',
       noteL_titre: 'Observació',
-      noteL: '«un» i «une»: alguna cosa nova, una entre moltes. «le» i «la»: allò de què parlem, el que ja coneixem. Masculí: un → le. Femení: une → la.',
+      noteL: '«un» i «une» són com «un» i «una»: alguna cosa nova, una entre moltes. «le» i «la» són com «el» i «la»: allò de què parlem, el que ja coneixem. Masculí: un → le. Femení: une → la.',
       c_nouveau: 'Apareix alguna cosa *nova*. Construeix la frase.',
       c_connu: 'És la mateixa cosa, però ara ja la *coneixes*. Construeix la frase.',
       quipNouveau: 'Apareix una cosa nova: diem «un» o «une».',
@@ -1576,7 +1594,7 @@
       tr_aimeregpoutine: 'M’agrada mirar la poutine.',
       tr_aimemangerpoutine: 'M’agrada menjar poutine.',
       noteJ_titre: 'Observació',
-      noteJ: '«je» davant de vocal es converteix en «j’»: je + aime → j’aime. Davant de consonant no canvia res: je mange. Passa també amb altres paraules curtes, com «le» i «la».',
+      noteJ: '«je» davant de vocal es converteix en «j’», com «el» → «l’» en català: je + aime → j’aime. Davant de consonant no canvia res: je mange. Passa també amb «le» i «la».',
       noteI_titre: 'Observació',
       noteI: 'Després d’«aimer», el verb es queda en la seva forma bàsica: l’infinitiu. Acaba en -er: mang-er, regard-er, jou-er. És el verb sense «je».',
       quipJe: 'Davant d’«aime», «je» es converteix en «j’». Les vocals mereixen respecte.',
@@ -1631,7 +1649,7 @@
       genre_m: 'vira',
       genre_f: 'ina',
       noteE_titre: 'Rimarko',
-      noteE: 'Post «je», la verboj je -er finiĝas per -e. Tiun -e oni ne aŭdas.',
+      noteE: 'En la franca, la verbo ŝanĝas sian finaĵon laŭ la farinto (en Esperanto ĝi ne ŝanĝiĝas). Post «je», la verboj je -er finiĝas per -e: je mange. Tiun -e oni ne aŭdas.',
       tr_mange: 'Mi manĝas.',
       tr_sandwich: 'Mi manĝas sandviĉon.',
       tr_poutine: 'Mi manĝas poutinon.',
@@ -1667,7 +1685,7 @@
       tr_pizzaune: 'Mi manĝas picon.',
       tr_pizzala: 'Mi manĝas la picon.',
       noteL_titre: 'Rimarko',
-      noteL: '«un» kaj «une»: io nova, unu inter aliaj. «le» kaj «la»: tio, pri kio ni parolas, tio, kion ni jam konas. Vira: un → le. Ina: une → la.',
+      noteL: 'Esperanto havas nur «la», kaj neniun nedifinitan artikolon. «le» kaj «la» estas kiel esperanta «la»: tio, pri kio ni parolas, tio, kion ni jam konas. «un» kaj «une» ne havas esperantan ekvivalenton: io nova, unu inter aliaj. Vira: un → le. Ina: une → la.',
       c_nouveau: 'Aperas io *nova*. Konstruu la frazon.',
       c_connu: 'Ĝi estas la sama afero, sed nun vi ĝin *konas*. Konstruu la frazon.',
       quipNouveau: 'Aperas nova afero: ni diras «un» aŭ «une».',
@@ -1822,7 +1840,7 @@
       genre_m: '阳性',
       genre_f: '阴性',
       noteE_titre: '小提示',
-      noteE: '跟在 “je” 后面，以 -er 结尾的动词要以 -e 结尾。这个 -e 不发音。',
+      noteE: '法语的动词词尾会随主语变化（汉语的动词不变）。跟在“je”后面，以 -er 结尾的动词要以 -e 结尾：je mange。这个 -e 不发音。',
       tr_mange: '我吃。',
       tr_sandwich: '我吃一个三明治。',
       tr_poutine: '我吃一份肉汁奶酪薯条。',
@@ -1858,7 +1876,7 @@
       tr_pizzaune: '我吃一个披萨。',
       tr_pizzala: '我吃那个披萨。',
       noteL_titre: '提示',
-      noteL: '“un”和“une”：新出现的东西，众多之中的一个。“le”和“la”：我们正在说的东西，已经认识的那一个。阳性：un → le。阴性：une → la。',
+      noteL: '法语的名词前几乎总有一个小词（冠词），汉语里没有这个词。“un”和“une”：新出现的东西，众多之中的一个，有点像“一个”。“le”和“la”：我们正在说的、已经认识的那一个，有点像“这个”“那个”。阳性：un → le。阴性：une → la。',
       c_nouveau: '出现了一样*新*东西。请造句。',
       c_connu: '还是同一样东西，但现在你已经*认识*它了。请造句。',
       quipNouveau: '出现了新东西：我们说“un”或“une”。',
@@ -1958,7 +1976,7 @@
       tr_aimeregpoutine: '我喜欢看着 poutine。',
       tr_aimemangerpoutine: '我喜欢吃 poutine。',
       noteJ_titre: '提示',
-      noteJ: '元音前的“je”变成“j’”：je + aime → j’aime。辅音前不变：je mange。其他短词也会这样，比如“le”和“la”。',
+      noteJ: '元音前的“je”变成“j’”：je + aime → j’aime。撇号“’”代替消失的“e”，两个词连着读，像一个词。辅音前不变：je mange。其他短词也会这样，比如“le”和“la”。',
       noteI_titre: '提示',
       noteI: '“aimer”后面，动词保持基本形式：不定式。以 -er 结尾：mang-er、regard-er、jou-er。就是去掉“je”的那个动词。',
       quipJe: '在“aime”前面，“je”变成“j’”。元音值得尊重。',
@@ -2013,7 +2031,7 @@
       genre_m: '男性',
       genre_f: '女性',
       noteE_titre: 'ポイント',
-      noteE: '主語が「je」のとき、-er動詞の語尾は -e になります。この -e は発音しません。',
+      noteE: 'フランス語の動詞は、主語によって語尾が変わります（日本語の動詞は主語で変わりません）。主語が「je」のとき、-er動詞の語尾は -e になります：je mange。この -e は発音しません。',
       tr_mange: '私は食べます。',
       tr_sandwich: '私はサンドイッチを食べます。',
       tr_poutine: '私はプーティンを食べます。',
@@ -2051,7 +2069,7 @@
       tr_pizzaune: '私はピザを食べます。',
       tr_pizzala: '私はそのピザを食べます。',
       noteL_titre: 'ポイント',
-      noteL: '「un」と「une」：たくさんある中の、新しいひとつ。「le」と「la」：話題になっている、もう知っているもの。男性：un → le。女性：une → la。',
+      noteL: 'フランス語では名詞の前にほぼいつも小さな言葉（冠詞）がつきますが、日本語にはありません。「un」と「une」：たくさんある中の、新しいひとつ（「ある〜」に近い）。「le」と「la」：話題になっている、もう知っているもの（「その〜」に近い）。男性：un → le。女性：une → la。',
       c_nouveau: '*新しい*ものが現れました。文を組み立てましょう。',
       c_connu: '同じものですが、*もう知っている*ものですね。文を組み立てましょう。',
       quipNouveau: '新しいものが現れたときは、「un」か「une」を使います。',
@@ -2100,7 +2118,7 @@
       tr_aimeregpoutine: 'プーティンを見るのが好きです。',
       tr_aimemangerpoutine: 'プーティンを食べるのが好きです。',
       noteJ_titre: 'ポイント',
-      noteJ: '「je」は母音の前で「j’」になります：je + aime → j’aime。子音の前では変わりません：je mange。「le」や「la」など、ほかの短い言葉でも同じことが起こります。',
+      noteJ: '「je」は母音の前で「j’」になります：je + aime → j’aime。アポストロフィ（’）は消えた「e」の代わりで、2つの言葉はひと続きに読みます。子音の前では変わりません：je mange。「le」や「la」など、ほかの短い言葉でも同じことが起こります。',
       noteI_titre: 'ポイント',
       noteI: '「aimer」のあとの動詞は、基本の形（原形）のままです。語尾は -er：mang-er、regard-er、jou-er。「je」がつかない形の動詞です。',
       quipJe: '「aime」の前では、「je」は「j’」になります。母音は大事にしてあげましょう。',
@@ -2191,7 +2209,7 @@
       genre_m: '남성',
       genre_f: '여성',
       noteE_titre: '참고',
-      noteE: '“je” 뒤에서는 -er로 끝나는 동사가 -e로 끝나요. 이 -e는 소리 나지 않아요.',
+      noteE: '프랑스어 동사는 주어에 따라 끝이 바뀌어요(한국어 동사는 주어에 따라 바뀌지 않아요). “je” 뒤에서는 -er로 끝나는 동사가 -e로 끝나요: je mange. 이 -e는 소리 나지 않아요.',
       tr_mange: '나는 먹어요.',
       tr_sandwich: '나는 샌드위치를 먹어요.',
       tr_poutine: '나는 poutine을 먹어요.',
@@ -2227,7 +2245,7 @@
       tr_pizzaune: '나는 피자를 먹어요.',
       tr_pizzala: '나는 그 피자를 먹어요.',
       noteL_titre: '참고',
-      noteL: '“un”과 “une”: 새로운 것, 여럿 중 하나. “le”와 “la”: 우리가 말하고 있는 것, 이미 아는 그것. 남성: un → le. 여성: une → la.',
+      noteL: '프랑스어에서는 명사 앞에 거의 항상 작은 단어(관사)가 오지만, 한국어에는 없어요. “un”과 “une”: 새로운 것, 여럿 중 하나(“어떤 ~”와 비슷해요). “le”와 “la”: 우리가 말하고 있는, 이미 아는 그것(“그 ~”와 비슷해요). 남성: un → le. 여성: une → la.',
       c_nouveau: '*새로운* 것이 나타났어요. 문장을 만들어 보세요.',
       c_connu: '같은 것이지만, 이제 *아는* 것이에요. 문장을 만들어 보세요.',
       quipNouveau: '새로운 것이 나타났어요: “un”이나 “une”라고 해요.',
@@ -2327,7 +2345,7 @@
       tr_aimeregpoutine: '나는 poutine을 바라보는 것을 좋아해요.',
       tr_aimemangerpoutine: '나는 poutine 먹는 것을 좋아해요.',
       noteJ_titre: '참고',
-      noteJ: '모음 앞에서 “je”는 “j’”가 돼요: je + aime → j’aime. 자음 앞에서는 변하지 않아요: je mange. “le”, “la” 같은 다른 짧은 단어에서도 그래요.',
+      noteJ: '모음 앞에서 “je”는 “j’”가 돼요: je + aime → j’aime. 아포스트로피(’)는 사라진 “e”를 대신하고, 두 단어는 한 단어처럼 이어서 읽어요. 자음 앞에서는 변하지 않아요: je mange. “le”, “la” 같은 다른 짧은 단어에서도 그래요.',
       noteI_titre: '참고',
       noteI: '“aimer” 뒤에서는 동사가 기본형, 즉 원형으로 남아요. -er로 끝나요: mang-er, regard-er, jou-er. “je”가 없는 동사예요.',
       quipJe: '“aime” 앞에서 “je”는 “j’”가 돼요. 모음은 존중받아야 해요.',
@@ -2382,7 +2400,7 @@
       genre_m: 'giống đực',
       genre_f: 'giống cái',
       noteE_titre: 'Lưu ý',
-      noteE: 'Sau “je”, các động từ kết thúc bằng -er sẽ tận cùng bằng -e. Chữ -e này không đọc.',
+      noteE: 'Trong tiếng Pháp, động từ đổi đuôi theo chủ ngữ (động từ tiếng Việt thì không đổi). Sau “je”, các động từ kết thúc bằng -er sẽ tận cùng bằng -e: je mange. Chữ -e này không đọc.',
       tr_mange: 'Tôi ăn.',
       tr_sandwich: 'Tôi ăn một cái bánh mì kẹp.',
       tr_poutine: 'Tôi ăn một phần poutine.',
@@ -2418,7 +2436,7 @@
       tr_pizzaune: 'Mình ăn một cái pizza.',
       tr_pizzala: 'Mình ăn cái pizza đó.',
       noteL_titre: 'Ghi chú',
-      noteL: '“un” và “une”: một thứ mới, một trong nhiều thứ. “le” và “la”: thứ chúng ta đang nói đến, thứ đã biết rồi. Giống đực: un → le. Giống cái: une → la.',
+      noteL: 'Trong tiếng Pháp, danh từ hầu như luôn có một từ nhỏ đứng trước (mạo từ), còn tiếng Việt thì không có. “un” và “une”: một thứ mới, một trong nhiều thứ (gần với “một”). “le” và “la”: thứ chúng ta đang nói đến, thứ đã biết rồi (gần với “cái ấy”). Giống đực: un → le. Giống cái: une → la.',
       c_nouveau: 'Một thứ *mới* xuất hiện. Hãy đặt câu.',
       c_connu: 'Vẫn là thứ đó, nhưng giờ bạn đã *biết* nó. Hãy đặt câu.',
       quipNouveau: 'Một thứ mới xuất hiện: ta nói “un” hoặc “une”.',
@@ -2518,7 +2536,7 @@
       tr_aimeregpoutine: 'Mình thích nhìn poutine.',
       tr_aimemangerpoutine: 'Mình thích ăn poutine.',
       noteJ_titre: 'Ghi chú',
-      noteJ: '“je” trước nguyên âm thành “j’”: je + aime → j’aime. Trước phụ âm thì không đổi: je mange. Điều này cũng xảy ra với những từ ngắn khác, như “le” và “la”.',
+      noteJ: '“je” trước nguyên âm thành “j’”: je + aime → j’aime. Dấu nháy (’) thay cho chữ “e” bị lược bỏ, và hai từ được đọc liền như một từ. Trước phụ âm thì không đổi: je mange. Điều này cũng xảy ra với những từ ngắn khác, như “le” và “la”.',
       noteI_titre: 'Ghi chú',
       noteI: 'Sau “aimer”, động từ giữ dạng cơ bản: dạng nguyên mẫu. Nó kết thúc bằng -er: mang-er, regard-er, jou-er. Đó là động từ không có “je”.',
       quipJe: 'Trước “aime”, “je” thành “j’”. Nguyên âm đáng được tôn trọng.',
@@ -2573,7 +2591,7 @@
       genre_m: 'maskilen',
       genre_f: 'fenmen',
       noteE_titre: 'Remak',
-      noteE: 'Apre « je », vèb ki fini an -er yo fini an -e. Yo pa tande -e sa a.',
+      noteE: 'An fransè, vèb la chanje bout li dapre sijè a (an kreyòl, vèb la pa chanje). Apre « je », vèb ki fini an -er yo fini an -e: je mange. Yo pa tande -e sa a.',
       tr_mange: 'Mwen manje.',
       tr_sandwich: 'Mwen manje yon sandwich.',
       tr_poutine: 'Mwen manje yon poutine.',
@@ -2609,7 +2627,7 @@
       tr_pizzaune: 'Mwen manje yon pitza.',
       tr_pizzala: 'Mwen manje pitza a.',
       noteL_titre: 'Remak',
-      noteL: '« un » ak « une »: yon bagay nouvo, youn nan plizyè. « le » ak « la »: bagay nou ap pale de li a, sa nou deja konnen. Maskilen: un → le. Fi: une → la.',
+      noteL: 'An kreyòl, atik la vini apre non an (sandwich la), men an fransè ti mo a vini anvan non an. « un » ak « une »: yon bagay nouvo, youn nan plizyè (tankou « yon »). « le » ak « la »: bagay nou ap pale de li a, sa nou deja konnen (tankou « la » nan « sandwich la »). Maskilen: un → le. Fi: une → la.',
       c_nouveau: 'Yon bagay *nouvo* parèt. Konstwi fraz la.',
       c_connu: 'Se menm bagay la, men kounye a ou *konnen* li. Konstwi fraz la.',
       quipNouveau: 'Yon bagay nouvo parèt: nou di « un » oswa « une ».',
@@ -2709,7 +2727,7 @@
       tr_aimeregpoutine: 'Mwen renmen gade poutine.',
       tr_aimemangerpoutine: 'Mwen renmen manje poutine.',
       noteJ_titre: 'Remak',
-      noteJ: '« je » devan yon vwayèl vin « j’ »: je + aime → j’aime. Devan yon konsòn, anyen pa chanje: je mange. Sa rive tou ak lòt ti mo, tankou « le » ak « la ».',
+      noteJ: '« je » devan yon vwayèl vin « j’ »: je + aime → j’aime. Apostwòf la pran plas « e » ki disparèt la, epi de mo yo li kòm yon sèl mo. Devan yon konsòn, anyen pa chanje: je mange. Sa rive tou ak lòt ti mo, tankou « le » ak « la ».',
       noteI_titre: 'Remak',
       noteI: 'Apre « aimer », vèb la rete nan fòm debaz li: enfinitif la. Li fini an -er: mang-er, regard-er, jou-er. Se vèb la san « je ».',
       quipJe: 'Devan « aime », « je » vin « j’ ». Vwayèl yo merite respè.',
@@ -2764,7 +2782,7 @@
       genre_m: 'panlalaki',
       genre_f: 'pambabae',
       noteE_titre: 'Paalala',
-      noteE: 'Pagkatapos ng “je”, ang mga pandiwang nagtatapos sa -er ay nagtatapos sa -e. Hindi naririnig ang -e na ito.',
+      noteE: 'Sa Pranses, nagbabago ang dulo ng pandiwa ayon sa gumagawa ng kilos (sa Tagalog, hindi ito nagbabago ayon sa tao). Pagkatapos ng “je”, ang mga pandiwang nagtatapos sa -er ay nagtatapos sa -e: je mange. Hindi naririnig ang -e na ito.',
       tr_mange: 'Kumakain ako.',
       tr_sandwich: 'Kumakain ako ng sandwich.',
       tr_poutine: 'Kumakain ako ng poutine.',
@@ -2800,7 +2818,7 @@
       tr_pizzaune: 'Kumakain ako ng pizza.',
       tr_pizzala: 'Kinakain ko ang pizza.',
       noteL_titre: 'Tala',
-      noteL: '“un” at “une”: bago, isa sa marami. “le” at “la”: ang bagay na pinag-uusapan natin, ang kilala na natin. Panlalaki: un → le. Pambabae: une → la.',
+      noteL: 'Sa Pranses, halos laging may maliit na salita (artikulo) sa harap ng pangngalan; wala nito sa Tagalog. “un” at “une”: bago, isa sa marami (parang “isang”). “le” at “la”: ang bagay na pinag-uusapan natin, ang kilala na natin (parang “iyong”). Panlalaki: un → le. Pambabae: une → la.',
       c_nouveau: 'May lumitaw na *bago*. Buuin ang pangungusap.',
       c_connu: 'Iisang bagay iyon, pero *kilala* mo na ito ngayon. Buuin ang pangungusap.',
       quipNouveau: 'May lumitaw na bago: sinasabi natin ang “un” o “une”.',
@@ -2900,7 +2918,7 @@
       tr_aimeregpoutine: 'Gusto kong tumingin sa poutine.',
       tr_aimemangerpoutine: 'Gusto kong kumain ng poutine.',
       noteJ_titre: 'Tala',
-      noteJ: 'Ang “je” bago ang patinig ay nagiging “j’”: je + aime → j’aime. Bago ang katinig, walang nagbabago: je mange. Nangyayari rin ito sa ibang maiikling salita, tulad ng “le” at “la”.',
+      noteJ: 'Ang “je” bago ang patinig ay nagiging “j’”: je + aime → j’aime. Ang apostropo ang pumapalit sa nawalang “e”, at binibigkas na parang isang salita ang dalawa. Bago ang katinig, walang nagbabago: je mange. Nangyayari rin ito sa ibang maiikling salita, tulad ng “le” at “la”.',
       noteI_titre: 'Tala',
       noteI: 'Pagkatapos ng “aimer”, nananatili ang pandiwa sa batayang anyo nito: ang infinitive. Nagtatapos ito sa -er: mang-er, regard-er, jou-er. Ito ang pandiwa na walang “je”.',
       quipJe: 'Bago ang “aime”, nagiging “j’” ang “je”. Dapat igalang ang mga patinig.',
@@ -2955,7 +2973,7 @@
       genre_m: 'maskulin',
       genre_f: 'feminin',
       noteE_titre: 'Catatan',
-      noteE: 'Setelah “je”, kata kerja berakhiran -er berakhir dengan -e. Bunyi -e ini tidak terdengar.',
+      noteE: 'Dalam bahasa Prancis, akhiran kata kerja berubah menurut subjeknya (dalam bahasa Indonesia tidak). Setelah “je”, kata kerja berakhiran -er berakhir dengan -e: je mange. Bunyi -e ini tidak terdengar.',
       tr_mange: 'Aku makan.',
       tr_sandwich: 'Aku makan sandwich.',
       tr_poutine: 'Aku makan poutine.',
@@ -2991,7 +3009,7 @@
       tr_pizzaune: 'Aku makan sebuah pizza.',
       tr_pizzala: 'Aku makan pizza itu.',
       noteL_titre: 'Catatan',
-      noteL: '“un” dan “une”: sesuatu yang baru, satu di antara banyak. “le” dan “la”: hal yang sedang kita bicarakan, yang sudah kita kenal. Maskulin: un → le. Feminin: une → la.',
+      noteL: 'Dalam bahasa Prancis, kata benda hampir selalu didahului kata kecil (artikel), sedangkan bahasa Indonesia tidak punya. “un” dan “une”: sesuatu yang baru, satu di antara banyak (mirip “sebuah”). “le” dan “la”: hal yang sedang kita bicarakan, yang sudah kita kenal (mirip “itu”). Maskulin: un → le. Feminin: une → la.',
       c_nouveau: 'Sesuatu yang *baru* muncul. Susunlah kalimatnya.',
       c_connu: 'Itu hal yang sama, tetapi sekarang kamu sudah *mengenalnya*. Susunlah kalimatnya.',
       quipNouveau: 'Sesuatu yang baru muncul: kita bilang “un” atau “une”.',
@@ -3091,7 +3109,7 @@
       tr_aimeregpoutine: 'Aku suka memandangi poutine.',
       tr_aimemangerpoutine: 'Aku suka makan poutine.',
       noteJ_titre: 'Catatan',
-      noteJ: '“je” sebelum huruf vokal menjadi “j’”: je + aime → j’aime. Sebelum konsonan tidak ada yang berubah: je mange. Hal ini juga terjadi pada kata pendek lain, seperti “le” dan “la”.',
+      noteJ: '“je” sebelum huruf vokal menjadi “j’”: je + aime → j’aime. Apostrof menggantikan huruf “e” yang hilang, dan kedua kata diucapkan seperti satu kata. Sebelum konsonan tidak ada yang berubah: je mange. Hal ini juga terjadi pada kata pendek lain, seperti “le” dan “la”.',
       noteI_titre: 'Catatan',
       noteI: 'Setelah “aimer”, kata kerja tetap dalam bentuk dasarnya: infinitif. Berakhiran -er: mang-er, regard-er, jou-er. Itu kata kerja tanpa “je”.',
       quipJe: 'Sebelum “aime”, “je” menjadi “j’”. Huruf vokal pantas dihormati.',
@@ -3182,7 +3200,7 @@
       tr_pizzaune: 'Ik eet een pizza.',
       tr_pizzala: 'Ik eet de pizza.',
       noteL_titre: 'Opmerking',
-      noteL: '“un” en “une”: iets nieuws, één uit meerdere. “le” en “la”: waar we het over hebben, datgene wat we al kennen. Mannelijk: un → le. Vrouwelijk: une → la.',
+      noteL: '“un” en “une” werken als “een”: iets nieuws, één uit meerdere. “le” en “la” werken als “de” en “het”: waar we het over hebben, datgene wat we al kennen. Het Frans heeft geen onzijdig: alleen mannelijk (un → le) en vrouwelijk (une → la).',
       c_nouveau: 'Er verschijnt iets *nieuws*. Bouw de zin.',
       c_connu: 'Het is hetzelfde ding, maar nu *ken* je het. Bouw de zin.',
       quipNouveau: 'Er verschijnt iets nieuws: we zeggen “un” of “une”.',
@@ -3282,7 +3300,7 @@
       tr_aimeregpoutine: 'Ik kijk graag naar poutine.',
       tr_aimemangerpoutine: 'Ik eet graag poutine.',
       noteJ_titre: 'Opmerking',
-      noteJ: '“je” voor een klinker wordt “j’”: je + aime → j’aime. Voor een medeklinker verandert er niets: je mange. Dat gebeurt ook bij andere woordjes, zoals “le” en “la”.',
+      noteJ: '“je” voor een klinker wordt “j’”: je + aime → j’aime. De apostrof vervangt de weggevallen “e”, en de twee woorden spreek je uit als één. Voor een medeklinker verandert er niets: je mange. Dat gebeurt ook bij andere woordjes, zoals “le” en “la”.',
       noteI_titre: 'Opmerking',
       noteI: 'Na “aimer” blijft het werkwoord in zijn basisvorm: de infinitief. Die eindigt op -er: mang-er, regard-er, jou-er. Het is het werkwoord zonder “je”.',
       quipJe: 'Voor “aime” wordt “je” “j’”. Klinkers verdienen respect.',
@@ -3373,7 +3391,7 @@
       tr_pizzaune: 'Ich esse eine Pizza.',
       tr_pizzala: 'Ich esse die Pizza.',
       noteL_titre: 'Hinweis',
-      noteL: '„un“ und „une“: etwas Neues, eines unter mehreren. „le“ und „la“: die Sache, über die wir sprechen, die wir schon kennen. Maskulin: un → le. Feminin: une → la.',
+      noteL: '„un“ und „une“ funktionieren wie „ein“ und „eine“: etwas Neues, eines unter mehreren. „le“ und „la“ entsprechen „der“ und „die“ (ein „das“ gibt es im Französischen nicht): die Sache, über die wir sprechen, die wir schon kennen. Maskulin: un → le. Feminin: une → la.',
       c_nouveau: 'Etwas *Neues* taucht auf. Bilde den Satz.',
       c_connu: 'Es ist dieselbe Sache, aber jetzt *kennst* du sie. Bilde den Satz.',
       quipNouveau: 'Etwas Neues taucht auf: Wir sagen „un“ oder „une“.',
@@ -3473,7 +3491,7 @@
       tr_aimeregpoutine: 'Ich schaue gern Poutine an.',
       tr_aimemangerpoutine: 'Ich esse gern Poutine.',
       noteJ_titre: 'Hinweis',
-      noteJ: '„je“ wird vor einem Vokal zu „j’“: je + aime → j’aime. Vor einem Konsonanten ändert sich nichts: je mange. Das passiert auch bei anderen kleinen Wörtern, etwa „le“ und „la“.',
+      noteJ: '„je“ wird vor einem Vokal zu „j’“: je + aime → j’aime. Der Apostroph steht für das weggefallene „e“, und beide Wörter werden wie eines gesprochen. Vor einem Konsonanten ändert sich nichts: je mange. Das passiert auch bei anderen kleinen Wörtern, etwa „le“ und „la“.',
       noteI_titre: 'Hinweis',
       noteI: 'Nach „aimer“ bleibt das Verb in seiner Grundform: dem Infinitiv. Er endet auf -er: mang-er, regard-er, jou-er. Es ist das Verb ohne „je“.',
       quipJe: 'Vor „aime“ wird „je“ zu „j’“. Vokale verdienen Respekt.',
@@ -3564,7 +3582,7 @@
       tr_pizzaune: 'من یک پیتزا می‌خورم.',
       tr_pizzala: 'من آن پیتزا را می‌خورم.',
       noteL_titre: 'نکته',
-      noteL: '«un» و «une»: چیزی تازه، یکی از میان چند تا. «le» و «la»: چیزی که دربارهٔ آن حرف می‌زنیم، همان که از قبل می‌شناسیم. مذکر: un → le. مؤنث: une → la.',
+      noteL: 'در فرانسه تقریباً همیشه پیش از اسم یک کلمهٔ کوچک (حرف تعریف) می‌آید، ولی در فارسی چنین چیزی نیست. «un» و «une»: چیزی تازه، یکی از میان چند تا (شبیه «یک»). «le» و «la»: چیزی که دربارهٔ آن حرف می‌زنیم، همان که از قبل می‌شناسیم (شبیه «همان»). مذکر: un → le. مؤنث: une → la.',
       c_nouveau: 'چیزی *تازه* پیدا شد. جمله را بساز.',
       c_connu: 'همان چیز است، اما حالا آن را *می‌شناسی*. جمله را بساز.',
       quipNouveau: 'چیزی تازه پیدا می‌شود: می‌گوییم «un» یا «une».',
@@ -3664,7 +3682,7 @@
       tr_aimeregpoutine: 'من نگاه کردن به poutine را دوست دارم.',
       tr_aimemangerpoutine: 'من خوردن poutine را دوست دارم.',
       noteJ_titre: 'نکته',
-      noteJ: '«je» پیش از مصوت به «j’» تبدیل می‌شود: je + aime → j’aime. پیش از صامت چیزی عوض نمی‌شود: je mange. این برای کلمه‌های کوتاه دیگر هم پیش می‌آید، مثل «le» و «la».',
+      noteJ: '«je» پیش از مصوت به «j’» تبدیل می‌شود: je + aime → j’aime. آپوستروف جای «e»ی حذف‌شده را می‌گیرد و دو کلمه مثل یک کلمه خوانده می‌شوند. پیش از صامت چیزی عوض نمی‌شود: je mange. این برای کلمه‌های کوتاه دیگر هم پیش می‌آید، مثل «le» و «la».',
       noteI_titre: 'نکته',
       noteI: 'بعد از «aimer»، فعل به شکل پایهٔ خود می‌ماند: مصدر. به -er ختم می‌شود: mang-er، regard-er، jou-er. فعلی است بدون «je».',
       quipJe: 'پیش از «aime»، «je» به «j’» تبدیل می‌شود. مصوت‌ها شایستهٔ احترام‌اند.',
@@ -3719,7 +3737,7 @@
       genre_m: 'maskulinum',
       genre_f: 'femininum',
       noteE_titre: 'Anmärkning',
-      noteE: 'Efter ”je” slutar verb på -er med -e. Det -e:et hörs inte.',
+      noteE: 'På franska ändrar verbet ändelse efter vem som gör något (på svenska ändras det inte efter person). Efter ”je” slutar verb på -er med -e: je mange. Det -e:et hörs inte.',
       tr_mange: 'Jag äter.',
       tr_sandwich: 'Jag äter en macka.',
       tr_poutine: 'Jag äter en poutine.',
@@ -3755,7 +3773,7 @@
       tr_pizzaune: 'Jag äter en pizza.',
       tr_pizzala: 'Jag äter pizzan.',
       noteL_titre: 'Anmärkning',
-      noteL: '”un” och ”une”: något nytt, en av flera. ”le” och ”la”: det vi pratar om, det vi redan känner till. Maskulint: un → le. Feminint: une → la.',
+      noteL: '”un” och ”une” fungerar som ”en” och ”ett”: något nytt, en av flera. ”le” och ”la” motsvarar den bestämda formen (”-en”, ”-et”), men står framför ordet: det vi pratar om, det vi redan känner till. Maskulint: un → le. Feminint: une → la.',
       c_nouveau: 'Något *nytt* dyker upp. Bygg meningen.',
       c_connu: 'Det är samma sak, men nu *känner* du till den. Bygg meningen.',
       quipNouveau: 'Något nytt dyker upp: vi säger ”un” eller ”une”.',
@@ -3855,7 +3873,7 @@
       tr_aimeregpoutine: 'Jag gillar att titta på poutine.',
       tr_aimemangerpoutine: 'Jag gillar att äta poutine.',
       noteJ_titre: 'Anmärkning',
-      noteJ: '”je” framför vokal blir ”j’”: je + aime → j’aime. Framför konsonant ändras ingenting: je mange. Det händer också med andra små ord, som ”le” och ”la”.',
+      noteJ: '”je” framför vokal blir ”j’”: je + aime → j’aime. Apostrofen ersätter det ”e” som faller bort, och de två orden uttalas som ett. Framför konsonant ändras ingenting: je mange. Det händer också med andra små ord, som ”le” och ”la”.',
       noteI_titre: 'Anmärkning',
       noteI: 'Efter ”aimer” behåller verbet sin grundform: infinitiv. Den slutar på -er: mang-er, regard-er, jou-er. Det är verbet utan ”je”.',
       quipJe: 'Framför ”aime” blir ”je” ”j’”. Vokaler förtjänar respekt.',
@@ -3910,7 +3928,7 @@
       genre_m: 'maskulin',
       genre_f: 'feminin',
       noteE_titre: 'Merk',
-      noteE: 'Etter «je» ender verb på -er med -e. Den -e-en høres ikke.',
+      noteE: 'På fransk endrer verbet ending etter hvem som gjør noe (på norsk endres det ikke etter person). Etter «je» ender verb på -er med -e: je mange. Den -e-en høres ikke.',
       tr_mange: 'Jeg spiser.',
       tr_sandwich: 'Jeg spiser en sandwich.',
       tr_poutine: 'Jeg spiser en poutine.',
@@ -3946,7 +3964,7 @@
       tr_pizzaune: 'Jeg spiser en pizza.',
       tr_pizzala: 'Jeg spiser pizzaen.',
       noteL_titre: 'Merknad',
-      noteL: '«un» og «une»: noe nytt, én blant flere. «le» og «la»: det vi snakker om, det vi allerede kjenner. Maskulint: un → le. Feminint: une → la.',
+      noteL: '«un» og «une» fungerer som «en», «ei» og «et»: noe nytt, én blant flere. «le» og «la» tilsvarer den bestemte formen («-en», «-a», «-et»), men står foran ordet: det vi snakker om, det vi allerede kjenner. Maskulint: un → le. Feminint: une → la.',
       c_nouveau: 'Noe *nytt* dukker opp. Bygg setningen.',
       c_connu: 'Det er det samme, men nå *kjenner* du det. Bygg setningen.',
       quipNouveau: 'Noe nytt dukker opp: vi sier «un» eller «une».',
@@ -4046,7 +4064,7 @@
       tr_aimeregpoutine: 'Jeg liker å se på poutine.',
       tr_aimemangerpoutine: 'Jeg liker å spise poutine.',
       noteJ_titre: 'Merknad',
-      noteJ: '«je» foran vokal blir «j’»: je + aime → j’aime. Foran konsonant endres ingenting: je mange. Det skjer også med andre små ord, som «le» og «la».',
+      noteJ: '«je» foran vokal blir «j’»: je + aime → j’aime. Apostrofen erstatter den «e»-en som faller bort, og de to ordene uttales som ett. Foran konsonant endres ingenting: je mange. Det skjer også med andre små ord, som «le» og «la».',
       noteI_titre: 'Merknad',
       noteI: 'Etter «aimer» beholder verbet grunnformen: infinitiv. Den ender på -er: mang-er, regard-er, jou-er. Det er verbet uten «je».',
       quipJe: 'Foran «aime» blir «je» til «j’». Vokaler fortjener respekt.',
@@ -4137,7 +4155,7 @@
       tr_pizzaune: 'Я ем пиццу.',
       tr_pizzala: 'Я ем эту пиццу.',
       noteL_titre: 'Заметка',
-      noteL: '«un» и «une»: что-то новое, один из многих. «le» и «la»: то, о чём мы говорим, то, что мы уже знаем. Мужской род: un → le. Женский род: une → la.',
+      noteL: 'Во французском перед существительным почти всегда стоит маленькое слово (артикль), а в русском такого нет. «un» и «une»: что-то новое, один из многих (похоже на «какой-то», «один»). «le» и «la»: то, о чём мы говорим, то, что мы уже знаем (похоже на «этот», «тот самый»). Мужской род: un → le. Женский род: une → la.',
       c_nouveau: 'Появляется что-то *новое*. Составь предложение.',
       c_connu: 'Это то же самое, но теперь ты это *знаешь*. Составь предложение.',
       quipNouveau: 'Появляется что-то новое: мы говорим «un» или «une».',
@@ -4237,7 +4255,7 @@
       tr_aimeregpoutine: 'Я люблю смотреть на poutine.',
       tr_aimemangerpoutine: 'Я люблю есть poutine.',
       noteJ_titre: 'Заметка',
-      noteJ: '«je» перед гласной превращается в «j’»: je + aime → j’aime. Перед согласной ничего не меняется: je mange. Так бывает и с другими маленькими словами, например «le» и «la».',
+      noteJ: '«je» перед гласной превращается в «j’»: je + aime → j’aime. Апостроф стоит на месте выпавшей «e», а два слова произносятся как одно. Перед согласной ничего не меняется: je mange. Так бывает и с другими маленькими словами, например «le» и «la».',
       noteI_titre: 'Заметка',
       noteI: 'После «aimer» глагол остаётся в начальной форме: это инфинитив. Он оканчивается на -er: mang-er, regard-er, jou-er. Это глагол без «je».',
       quipJe: 'Перед «aime» «je» превращается в «j’». Гласные заслуживают уважения.',
@@ -5008,12 +5026,16 @@
       ligne.appendChild(point);
       return ligne;
     }
-    function ligneTraduction(phrase) {
+    // 🆕 (05-12-2026) v38 : cible = true quand cette phrase EST l'énoncé à traduire en français (exercices d'écriture) : plus grande, droite, sur fond doux.
+    //   Quand elle ne sert que de sens (lecture, écoute), elle reste discrète, comme avant.
+    function ligneTraduction(phrase, cible) {
       const t = T(phrase.tr);
       if (!t) return null;
       const p = document.createElement('p');
-      p.className = 'm1-trad';
+      p.className = 'm1-trad' + (cible ? ' m1-trad-cible' : '');
+      p.setAttribute('dir', 'auto');
       p.textContent = t;
+      if (cible) injecterStyle('m1-trad-style', TRAD_CSS);
       return p;
     }
     function secouer(el) {
@@ -5225,7 +5247,7 @@
       const cloze = !!manquants;
       const champs = [];
       let champPhrase = null, bande = null;
-      if (!sansTraduction) { const tr = ligneTraduction(phrase); if (tr) zone.appendChild(tr); }
+      if (!sansTraduction) { const tr = ligneTraduction(phrase, true); if (tr) zone.appendChild(tr); }
       // 🆕 « j’ » + verbe, tous deux à écrire : UNE seule case (« j’aime »), avec les deux étiquettes sujet | verbe
       const kF = cloze ? phrase.mots.findIndex(function (id, i) { return id === 'j' && manquants.indexOf(i) !== -1 && manquants.indexOf(i + 1) !== -1; }) : -1;
       function texteAttendu(c) {
@@ -5623,7 +5645,7 @@
       const verbe = AFFICHE[idVerbe];
       const fin = /er$/.test(verbe) ? 'er' : 'e';                 // mange → e ; manger → er
       const radical = verbe.slice(0, verbe.length - fin.length);    // mang / regard / jou
-      const tr = ligneTraduction(phrase); if (tr) zone.appendChild(tr);
+      const tr = ligneTraduction(phrase, true); if (tr) zone.appendChild(tr);
       let champ = null;
       const ligne = ligneGroupes(phrase, function (id) {
         if (id !== idVerbe) { const t = tuile(id, 'm1-tuile-donnee'); t.disabled = true; return t; }
@@ -5685,15 +5707,16 @@
     // 🆕 En boucle (carte « Remarque ») : pour chaque objet de la liste, « un » (un seul objet + pause) → « le » (les trois, un en valeur + pause), puis l'objet suivant (sandwich, puis poutine : une ligne
     // de la carte chacun), et on recommence, jusqu'à ce que l'étape change. Sans animation : un seul passage, sur le premier objet.
     let jetonBoucle = null;
-    function etalBoucle(objets) {
+    function etalBoucle(objets, rejeu) {      // 🆕 v38 : rejeu = true (clic sur l'étal) : on repart tout de suite ; sinon (arrivée sur la carte) : pose directe de « un », puis ETAL_DEPART avant l'animation
       objets = Array.isArray(objets) ? objets : [objets];
       clearTimeout(minuteurEtal); etalEnBoucle = true; etalListe = objets;
-      let pas = 0;
-      etalPoser(objets[0], 'nouveau');
+      let pas = 0, premier = !rejeu;
+      etalPoser(objets[0], 'nouveau', !rejeu);
       if (reduit) return;
       const jeton = jetonBoucle = {};
       (function tour() {
-        const attente = pas % 2 === 0 ? ETAL_PAUSE : ETAL_PAUSE_CONNU;     // « le » dure un peu plus : il faut voir apparaître les deux autres, puis lequel est choisi
+        const attente = premier ? ETAL_DEPART : (pas % 2 === 0 ? ETAL_PAUSE : ETAL_PAUSE_CONNU);
+        premier = false;     // « le » dure un peu plus : il faut voir apparaître les deux autres, puis lequel est choisi
         minuteurEtal = planifier(function () {
           if (jetonBoucle !== jeton || !etalEnBoucle) return;
           pas = (pas + 1) % (objets.length * 2);
@@ -5702,7 +5725,7 @@
         }, attente);
       })();
     }
-    function etalPoser(objet, mode) {
+    function etalPoser(objet, mode, direct) {      // direct : on change l'état sans animation (arrivée sur une page)
       if (!objet || !mode || !DESSINS[objet] || !ETAL_ART[objet]) {
         clearTimeout(minuteurEtal); etalEnBoucle = false;
         if (typeof etalEcoute === 'function') etalEcoute(null, null);
@@ -5725,7 +5748,7 @@
         //   « le / la » → « un » (un seul objet), une pause, puis « celui-là » (les trois, un en valeur) ; « un / une » → l'objet réapparaît ; en boucle → on repart
         el.addEventListener('click', function () {
           if (etalEl !== el) return;
-          if (etalEnBoucle) { etalBoucle(etalListe || objet); return; }
+          if (etalEnBoucle) { etalBoucle(etalListe || objet, true); return; }
           clearTimeout(minuteurEtal);
           if (el.classList.contains('m1-etal-connu')) {
             etalPoser(objet, 'nouveau');
@@ -5738,10 +5761,11 @@
         etalEl = el;
       }
       const avant = etalEl.classList.contains('m1-etal-connu') ? 'connu' : (etalEl.classList.contains('m1-etal-nouveau') ? 'nouveau' : '');
+      if (direct) { const el0 = etalEl; el0.classList.add('m1-etal-direct'); planifier(function () { el0.classList.remove('m1-etal-direct'); }, 120); }
       etalEl.classList.toggle('m1-etal-nouveau', mode === 'nouveau');
       etalEl.classList.toggle('m1-etal-connu', mode === 'connu');
       etalEl.querySelector('.m1-etal-pastille').textContent = ETAL_ART[objet][mode === 'connu' ? 1 : 0];
-      if (avant && avant !== mode) etalSignal();        // le mot de la pastille change : elle pulse pour qu'on le remarque
+      if (avant && avant !== mode && !direct) etalSignal();        // le mot de la pastille change : elle pulse pour qu'on le remarque
       if (typeof etalEcoute === 'function') etalEcoute(objet, mode);
     }
     function etalSignal() {              // un article vient d'être posé dans la phrase : la pastille pulse
@@ -6853,6 +6877,6 @@
     return { arreter: function () { ferme = true; if (courante) courante.arreter(); } };
   }
 
-  try { console.info('sequence-m1 : v37 — le genre expliqué (carte avant « un ») ; v36 — six phrases (regarder / j’aime), rappels, fin du verbe ; v35 — écrire au clavier ce qu’on voit et ce qu’on entend (fragments 2 à 4) ; v34 : voix d’ouverture des exercices d’écoute fiabilisée ; v33 : étal « un » (un seul objet) / « le » (trois, un en valeur) ; v32 : bande de mots (fragment 1), repos multiples ; scène d’abord, encadré ensuite ; voix coupée à chaque écran, cœur sur « aime », fragment 6 (épreuve)'); } catch (e) {}
+  try { console.info('sequence-m1 : v38 — délai avant l’animation un → le, phrase à traduire mise en valeur, remarques adaptées à la langue ; v37 — le genre expliqué (carte avant « un ») ; v36 — six phrases (regarder / j’aime), rappels, fin du verbe ; v35 — écrire au clavier ce qu’on voit et ce qu’on entend (fragments 2 à 4) ; v34 : voix d’ouverture des exercices d’écoute fiabilisée ; v33 : étal « un » (un seul objet) / « le » (trois, un en valeur) ; v32 : bande de mots (fragment 1), repos multiples ; scène d’abord, encadré ensuite ; voix coupée à chaque écran, cœur sur « aime », fragment 6 (épreuve)'); } catch (e) {}
   window.KebBekM1 = { demarrer: demarrer, MOTS_APPRIS_6: MOTS_APPRIS_6, MOTS_APPRIS: MOTS_APPRIS, MOTS_APPRIS_2: MOTS_APPRIS_2, MOTS_APPRIS_3: MOTS_APPRIS_3, MOTS_APPRIS_4: MOTS_APPRIS_4, MOTS_APPRIS_5: MOTS_APPRIS_5, REPARATION: REPARATION };
 })();

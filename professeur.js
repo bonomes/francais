@@ -43,6 +43,11 @@
         chaque question avec la réponse donnée et son statut, les boutons « Copier » (question + réponse, ou tout) et un commentaire du professeur
         (commenter_epreuve), gardé avec la passation et effacé si l'élève la refait. Les textes de l'élève sont toujours échappés avant affichage.
 
+     6. 🆕 (07-12-2026) DEMANDES DE VALIDATION : l'élève (assistance en cours) demande qu'un professeur valide ses réponses d'épreuve, avec ou sans cours en direct. La liste en haut de
+        l'écran montre les demandes en attente (RPC lire_demandes_enseignant) : on lit les réponses telles qu'elles étaient à la demande, on commente, puis « Valider ces réponses »
+        (valider_demande_epreuve). Chaque fiche élève du panier porte aussi son ABONNEMENT : heures prévues, durée de validité de l'assistance en ligne (ex. 20 h → 22 semaines), heures
+        données (lire_abonnement_enseignant, definir_abonnement, consommer_heures_abonnement). Voir migration_validation_abonnements_BROUILLON.sql.
+
    Suppose window.KebBekProgression (progression.js) déjà chargé ET déjà
    authentifié comme compte enseignant reconnu (voir essayerModeProfesseur
    dans progression.js, appelé par menu-principal.js avant même d'afficher
@@ -114,6 +119,12 @@
         '<div class="kbp-entete">' +
           '<h2 class="kbp-titre">Mode professeur</h2>' +
           '<button type="button" class="kbp-bouton-retour" id="kbpBtnRetour">&larr; Retour</button>' +
+        '</div>' +
+
+        '<div class="kbp-section" id="kbpSectionDemandes">' +
+          '<p class="kbp-etiquette">Demandes de validation <span class="kbp-badge-demandes kbp-section-cachee" id="kbpBadgeDemandes"></span></p>' +
+          '<div class="kbp-fiches-eleves" id="kbpListeDemandes"></div>' +
+          '<p class="kbp-message" id="kbpMessageDemandes"></p>' +
         '</div>' +
 
         '<div class="kbp-section">' +
@@ -214,6 +225,7 @@
         if (!eleveSelection.some(function (el) { return el.id === p.id; })) {
           eleveSelection.push(p);
           ajoutes++;
+          chargerAbonnement(p.id);          // 🆕 abonnement / assistance en ligne de cet élève
         }
       });
       return ajoutes;
@@ -394,6 +406,7 @@
             ' \u00b7 ' + (el.points_bonis != null ? el.points_bonis : 0) + ' PB</p>' +
           '<button type="button" class="kbp-bouton-resultats" data-eleve-id="' + el.id + '" aria-expanded="' + (panneauxOuverts[el.id] ? 'true' : 'false') + '">' + (panneauxOuverts[el.id] ? 'Masquer les r\u00e9sultats' : 'R\u00e9sultats des \u00e9preuves') + '</button>' +
           htmlResultats(el) +
+          htmlAbonnement(el) +
         '</div>';
       }).join('');
     }
@@ -421,7 +434,12 @@
     // par bouton "Retirer" — rendreFichesEleves() réécrit tout le HTML
     // à chaque changement du panier (attribution, ajout), donc des
     // écouteurs individuels seraient reperdus à chaque rendu.
-    fichesEleves.addEventListener('click', async function (e) {
+    async function surClicFiches(e) {
+      // 🆕 abonnement : enregistrer / ajouter des heures données
+      const btnAbo = e.target.closest('.kbp-abo-enregistrer');
+      if (btnAbo) { enregistrerAbonnement(btnAbo.dataset.eleveId, btnAbo.closest('.kbp-abo')); return; }
+      const btnSeance = e.target.closest('.kbp-abo-seance');
+      if (btnSeance) { ajouterSeance(btnSeance.dataset.eleveId, btnSeance.closest('.kbp-abo')); return; }
       // 🆕 bouton « Résultats des épreuves » (ouvre / referme, lit à la première ouverture)
       const btnRes = e.target.closest('.kbp-bouton-resultats');
       if (btnRes) {
@@ -475,7 +493,138 @@
       if (eleveSelection.length === 0) {
         sectionEleve.classList.add('kbp-section-cachee');
       }
+    }
+    fichesEleves.addEventListener('click', surClicFiches);
+    // 🆕 suggestion de durée : 20 h → 22 semaines (≈ +10 %), tant que le professeur n'a pas touché au champ « semaines »
+    fichesEleves.addEventListener('input', function (e) {
+      const h = e.target.closest('.kbp-abo-heures'); if (h) {
+        const sem = h.closest('.kbp-abo').querySelector('.kbp-abo-semaines');
+        if (sem && !sem.dataset.touche) { const v = parseFloat(h.value); sem.value = v > 0 ? Math.ceil(v * 1.1) : ''; }
+      }
+      const sm = e.target.closest('.kbp-abo-semaines'); if (sm) sm.dataset.touche = '1';
     });
+
+    // ---------- 🆕 ABONNEMENT (heures + durée de validité de l'assistance en ligne) ----------
+    const abonnementParEleve = {};   // id → { etat: 'chargement'|'ok'|'erreur', abo: {...}|null, msg }
+    function htmlAbonnement(el) {
+      const c = abonnementParEleve[el.id];
+      let etat;
+      if (!c || c.etat === 'chargement') etat = 'Abonnement\u2026';
+      else if (c.etat === 'erreur') etat = 'Abonnement illisible \u2014 la fonction serveur est-elle installée ?';
+      else if (!c.abo) etat = 'Aucun abonnement : l\u2019assistance en ligne est inactive pour cet \u00e9l\u00e8ve.';
+      else {
+        const a = c.abo; const reste = Math.max(0, (parseFloat(a.heures_total) || 0) - (parseFloat(a.heures_utilisees) || 0));
+        const jusqu = formaterDate(a.valide_jusqu_au);
+        etat = (a.actif ? 'Assistance active' : 'Assistance expir\u00e9e') + ' jusqu\u2019au ' + jusqu + ' \u00b7 ' + reste + ' h restantes sur ' + a.heures_total + ' h';
+      }
+      return '<div class="kbp-abo">' +
+        '<p class="kbp-abo-titre">Abonnement</p>' +
+        '<p class="kbp-fiche-detail">' + echapper(etat) + '</p>' +
+        '<div class="kbp-ligne-valeurs">' +
+          '<label class="kbp-etiquette-inline">Heures <input type="number" class="kbp-champ-court kbp-abo-heures" min="1" step="0.5"></label>' +
+          '<label class="kbp-etiquette-inline">Semaines <input type="number" class="kbp-champ-court kbp-abo-semaines" min="1" step="1"></label>' +
+        '</div>' +
+        '<button type="button" class="kbp-bouton-resultats kbp-abo-enregistrer" data-eleve-id="' + el.id + '">Enregistrer l\u2019abonnement</button>' +
+        '<div class="kbp-ligne-valeurs">' +
+          '<label class="kbp-etiquette-inline">Heures donn\u00e9es <input type="number" class="kbp-champ-court kbp-abo-donnees" min="0.5" step="0.5"></label>' +
+        '</div>' +
+        '<button type="button" class="kbp-bouton-resultats kbp-abo-seance" data-eleve-id="' + el.id + '">Ajouter aux heures donn\u00e9es</button>' +
+        '<p class="kbp-message' + (c && c.msgErreur ? ' kbp-message-erreur' : (c && c.msg ? ' kbp-message-succes' : '')) + '">' + echapper((c && (c.msg || c.msgErreur)) || '') + '</p>' +
+      '</div>';
+    }
+    async function chargerAbonnement(id) {
+      abonnementParEleve[id] = { etat: 'chargement', abo: null };
+      try {
+        const { data, error } = await client.rpc('lire_abonnement_enseignant', { p_eleve_id: id });
+        abonnementParEleve[id] = error ? { etat: 'erreur', abo: null } : { etat: 'ok', abo: data && data.heures_total != null ? data : null };
+        if (error) console.warn('professeur.js : lecture de l\u2019abonnement refus\u00e9e.', error);
+      } catch (e) { abonnementParEleve[id] = { etat: 'erreur', abo: null }; }
+      rendreFichesEleves();
+    }
+    async function enregistrerAbonnement(id, bloc) {
+      const h = parseFloat(bloc.querySelector('.kbp-abo-heures').value);
+      const sem = parseInt(bloc.querySelector('.kbp-abo-semaines').value, 10);
+      const c = abonnementParEleve[id] || (abonnementParEleve[id] = { etat: 'ok', abo: null });
+      if (!(h > 0) || !(sem > 0)) { c.msg = ''; c.msgErreur = 'Entre les heures et le nombre de semaines.'; rendreFichesEleves(); return; }
+      try {
+        const { data, error } = await client.rpc('definir_abonnement', { p_eleve_id: id, p_heures: h, p_semaines: sem });
+        if (error || !data) { c.msg = ''; c.msgErreur = 'Enregistrement impossible \u2014 r\u00e9essaie.'; rendreFichesEleves(); return; }
+      } catch (e) { c.msg = ''; c.msgErreur = 'Enregistrement impossible \u2014 r\u00e9essaie.'; rendreFichesEleves(); return; }
+      await chargerAbonnement(id);
+      abonnementParEleve[id].msg = 'Abonnement enregistr\u00e9 \u2713'; rendreFichesEleves();
+    }
+    async function ajouterSeance(id, bloc) {
+      const h = parseFloat(bloc.querySelector('.kbp-abo-donnees').value);
+      const c = abonnementParEleve[id] || (abonnementParEleve[id] = { etat: 'ok', abo: null });
+      if (!(h > 0)) { c.msg = ''; c.msgErreur = 'Entre un nombre d\u2019heures.'; rendreFichesEleves(); return; }
+      try {
+        const { data, error } = await client.rpc('consommer_heures_abonnement', { p_eleve_id: id, p_heures: h });
+        if (error || !data) { c.msg = ''; c.msgErreur = 'Ajout impossible \u2014 aucun abonnement ?'; rendreFichesEleves(); return; }
+      } catch (e) { c.msg = ''; c.msgErreur = 'Ajout impossible \u2014 r\u00e9essaie.'; rendreFichesEleves(); return; }
+      await chargerAbonnement(id);
+      abonnementParEleve[id].msg = 'Heures ajout\u00e9es \u2713'; rendreFichesEleves();
+    }
+
+    // ---------- 🆕 DEMANDES DE VALIDATION (réponses d'épreuve que l'élève veut faire certifier) ----------
+    const listeDemandes = document.getElementById('kbpListeDemandes');
+    const messageDemandes = document.getElementById('kbpMessageDemandes');
+    const badgeDemandes = document.getElementById('kbpBadgeDemandes');
+    let demandes = [];               // [{ id, eleve_id, prenom, epreuve_id, resultats, bilan, demandee_le, ... }]
+    const demandesOuvertes = {};     // id → true
+    function rendreDemandes() {
+      badgeDemandes.textContent = demandes.length ? String(demandes.length) : '';
+      badgeDemandes.classList.toggle('kbp-section-cachee', !demandes.length);
+      if (!demandes.length) { listeDemandes.innerHTML = ''; return; }
+      listeDemandes.innerHTML = demandes.map(function (d) {
+        const ouverte = !!demandesOuvertes[d.id];
+        const el = { id: d.eleve_id, prenom: d.prenom };
+        let corps = '';
+        if (ouverte) {
+          const ep = { epreuve_id: d.epreuve_id, resultats: d.resultats, bilan: d.bilan, termine_le: d.demandee_le, passations: 1, commentaire_prof: null };
+          epreuvesParEleve[d.eleve_id] = { etat: 'ok', lignes: [ep] };          // pour « Copier » et « Commentaire » (gestionnaire partagé)
+          corps = htmlEpreuve(el, ep) +
+            '<button type="button" class="kbp-bouton-action kbp-bouton-valider" data-demande-id="' + d.id + '">Valider ces r\u00e9ponses</button>' +
+            '<p class="kbp-message kbp-message-valid"></p>';
+        }
+        return '<div class="kbp-fiche-eleve" data-demande-id="' + d.id + '">' +
+          '<div class="kbp-fiche-entete"><p class="kbp-fiche-nom">' + echapper(d.prenom || 'Sans pr\u00e9nom') + '</p></div>' +
+          '<p class="kbp-fiche-detail">' + echapper(EPREUVES[d.epreuve_id] || d.epreuve_id) + ' \u00b7 demand\u00e9e le ' + formaterDate(d.demandee_le) + '</p>' +
+          '<button type="button" class="kbp-bouton-resultats kbp-bouton-voir-demande" data-demande-id="' + d.id + '" aria-expanded="' + (ouverte ? 'true' : 'false') + '">' + (ouverte ? 'Masquer les r\u00e9ponses' : 'Lire les r\u00e9ponses') + '</button>' +
+          (ouverte ? '<div class="kbp-resultats">' + corps + '</div>' : '') +
+        '</div>';
+      }).join('');
+    }
+    async function chargerDemandes() {
+      messageDemandes.textContent = '';
+      try {
+        const { data, error } = await client.rpc('lire_demandes_enseignant');
+        if (error) { demandes = []; rendreDemandes(); console.info('professeur.js : demandes de validation indisponibles (fonction serveur absente ?).', error.message || error); return; }
+        demandes = Array.isArray(data) ? data : [];
+        if (!demandes.length) messageDemandes.textContent = 'Aucune demande en attente.';
+        rendreDemandes();
+      } catch (e) { demandes = []; rendreDemandes(); }
+    }
+    async function surClicDemandes(e) {
+      const voir = e.target.closest('.kbp-bouton-voir-demande');
+      if (voir) { demandesOuvertes[voir.dataset.demandeId] = !demandesOuvertes[voir.dataset.demandeId]; rendreDemandes(); return; }
+      const val = e.target.closest('.kbp-bouton-valider');
+      if (val) {
+        const id = val.dataset.demandeId; const carte = val.closest('.kbp-fiche-eleve');
+        const champ = carte.querySelector('.kbp-commentaire'); const msg = carte.querySelector('.kbp-message-valid');
+        val.disabled = true; msg.className = 'kbp-message kbp-message-valid'; msg.textContent = '';
+        try {
+          const { data, error } = await client.rpc('valider_demande_epreuve', { p_demande_id: id, p_commentaire: champ ? champ.value : '' });
+          if (error || !data) { msg.textContent = 'Validation impossible \u2014 r\u00e9essaie.'; msg.classList.add('kbp-message-erreur'); val.disabled = false; return; }
+          demandes = demandes.filter(function (d) { return String(d.id) !== String(id); }); delete demandesOuvertes[id];
+          messageDemandes.textContent = 'R\u00e9ponses valid\u00e9es \u2713'; messageDemandes.className = 'kbp-message kbp-message-succes';
+          rendreDemandes();
+        } catch (err) { msg.textContent = 'Validation impossible \u2014 r\u00e9essaie.'; msg.classList.add('kbp-message-erreur'); val.disabled = false; }
+        return;
+      }
+      surClicFiches(e);          // « Copier », « Tout copier », « Enregistrer le commentaire » : mêmes gestionnaires que les fiches élèves
+    }
+    listeDemandes.addEventListener('click', surClicDemandes);
+    chargerDemandes();
 
     // ---------- Attribution (à tous les profils sélectionnés) ----------
     const btnAttribuer = document.getElementById('kbpBtnAttribuer');

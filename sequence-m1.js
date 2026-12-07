@@ -79,6 +79,11 @@
        expliquées ailleurs (eo inchangée). noteE (-e muet) : on précise d'abord que le verbe change de terminaison selon le sujet pour en, eo, zh, ja, ko, vi, ht, tl, id, sv, no. Le français ne change pas.
        Restent identiques pour toutes les langues : noteI (infinitif après « aimer ») et noteR (déjà adaptée : elle nomme la préposition de chaque langue).
    🆕 (06-12-2026) v39 :
+   🆕 (07-12-2026) v42 — MISE EN PAGE QUI DÉFILE, RÉVISION, VALIDATION, FORMULATIONS ACCEPTÉES :
+     • La scène défile (une carte plus haute que l'écran ne sort plus de l'écran, le haut reste atteignable) ; liste de verbes plus compacte.
+     • Avant l'épreuve (fragment 6) : le Lecteur propose une « révision » (offreRevision) : phrases à retenir (touchables), règles déjà vues, rappel « as-tu bien vu ce que Bek mange ? ».
+     • Récapitulatif de l'épreuve : bouton « Demander la validation par un professeur » SI la page hôte fournit callbacks.onDemandeValidation (voir progression.demanderValidationEpreuve).
+     • Épreuve, question « qu'est-ce que Bek aime faire ? » (télé) : « la télévision », « J'aime la télé. », « J'aime la télévision. » sont acceptés.
    🆕 (06-12-2026) v41 — RAPPELS SANS AMBIGUÏTÉ : « Je mange la pizza. » ne disait pas s'il fallait « la » ou « une ». Les trois rappels (fragments 2, 3, 4) affichent maintenant la phrase dans la langue de
      l'élève (en évidence, comme les exercices d'écriture) et l'étal de la leçon : un seul objet = « un / une » ; trois objets dont un en valeur = « le / la » (« on parle de CETTE pizza »).
    🆕 (06-12-2026) v40 — CORRECTION DE LA v39 : la paire « bouche fermée / bouche ouverte » de la pizza n'est PAS une pose de repos à compléter : c'est la séquence qui suit le grand sourire
@@ -550,6 +555,30 @@
     '@media (prefers-reduced-motion:reduce){.m1-coeur{animation:m1-coeur-fondu 2.2s ease-out forwards}@keyframes m1-coeur-fondu{0%{opacity:0}15%{opacity:1}70%{opacity:1}100%{opacity:0}}}'
   ].join('\n');
   // 🆕 (08-11-2026) FRAGMENT 6 : style de l'épreuve (liste de mots non touchable, zone libre, verbe du défi, récapitulatif). À déplacer dans sequence-m1.css si tu préfères.
+  // 🆕 (07-12-2026) v42 — MISE EN PAGE : une carte plus haute que l'écran (question libre avec sa liste de verbes, récapitulatif des réponses, rappels avec étal) sortait de l'écran
+  // et ne défilait pas (la scène centrait son contenu et le coupait en haut ET en bas). Maintenant : la scène défile, la disposition est centrée seulement quand elle tient (marges
+  // automatiques), et le haut de la carte est toujours atteignable. La liste de verbes est plus compacte.
+  const MISE_EN_PAGE_CSS = [
+    '.m1-scene{align-items:flex-start;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}',
+    '.m1-scene .m1-disposition{margin-block:auto;padding-block:56px 16px;box-sizing:border-box;max-height:none}',
+    '.m1-scene .m1-quitter,.m1-scene .m1-son{position:fixed}',
+    '.m1-liste-mots{margin-top:.6rem;padding:.4rem .5rem}',
+    '.m1-liste-rang{gap:.25rem}',
+    '.m1-mot-liste{padding:.1rem .45rem;font-size:.84rem}'
+  ].join('\n');
+  const REVISION_CSS = [
+    '.m1-rev{max-height:min(54dvh,430px);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:.2rem .25rem .4rem;text-align:left}',
+    '.m1-rev h3{margin:.8rem 0 .35rem;font-size:.95rem;font-weight:800;color:var(--peche-fonce,#E08867)}',
+    '.m1-rev h3:first-child{margin-top:.1rem}',
+    '.m1-rev-phrase{display:flex;flex-direction:column;align-items:flex-start;gap:.05rem;width:100%;margin:0 0 .3rem;padding:.4rem .7rem;font:inherit;text-align:left;color:var(--brun-fonce,#4A3B33);background:rgba(240,169,139,.14);border:0;border-radius:.8rem;cursor:pointer}',
+    '.m1-rev-phrase:focus-visible{outline:3px solid var(--brun-fonce,#4A3B33);outline-offset:2px}',
+    '.m1-rev-fr{font-weight:800;font-size:1.02rem}',
+    '.m1-rev-tr{font-size:.85rem;font-style:italic;opacity:.75}',
+    '.m1-rev-regle{margin:0 0 .5rem;padding:.5rem .7rem;background:#FBF6F1;border-left:4px solid var(--peche,#F0A98B);border-radius:.2rem .8rem .8rem .2rem}',
+    '.m1-rev-regle b{display:block;margin-bottom:.1rem;font-size:.88rem}',
+    '.m1-rev-regle span{font-size:.92rem;line-height:1.35}',
+    '.m1-rev-obs{margin:.7rem 0 .1rem;padding:.6rem .8rem;font-weight:700;line-height:1.35;background:rgba(240,169,139,.28);border:2px dashed var(--peche-fonce,#E08867);border-radius:.9rem}'
+  ].join('\n');
   const EPREUVE_CSS = [
     '.m1-liste-mots{margin-top:.9rem;padding:.55rem .7rem;border:2px dashed rgba(74,59,51,.3);border-radius:.9rem;text-align:center}',
     '.m1-liste-titre{margin:0 0 .35rem;font-size:.8rem;font-weight:700;opacity:.65}',
@@ -678,6 +707,8 @@
       fin6: 'Dernier morceau récupéré. Le souvenir est entier. Ce que tu as écrit est gardé. Pour la suite… on verra.',
       c_dictee: '*Écoute*, puis *écris ce que tu entends*. La liste de mots est une aide : tu ne peux pas la *toucher*.',
       c_ecoute_ecris: '*Écoute*, puis *écris ce que tu entends*.',
+      val_bouton: 'Demander la validation par un professeur', val_envoyee: 'C’est envoyé ! Un professeur validera tes réponses, même si tu n’es pas là. Elles sont gardées.', val_pas_abonne: 'Cette option est réservée aux élèves qui suivent des cours avec un professeur.', val_expire: 'Ton assistance en ligne est terminée. Ton professeur peut la renouveler avec toi.', val_invite: 'Crée un compte pour demander une validation.', val_erreur: 'Impossible pour l’instant. Tes réponses sont gardées : réessaie un peu plus tard.',
+      rev_offre: 'Avant l’épreuve, veux-tu une *révision* ? Je te prépare un résumé de ce que tu as appris.', rev_oui: 'Oui, merci', rev_non: 'Non, ça va', rev_titre: 'Ma révision', rev_phrases: 'Les phrases à retenir', rev_regles: 'Ce qu’il faut savoir', rev_obs: 'Observe bien ! As-tu bien vu ce que Bek mange ? Ça pourrait être important de le savoir.', rev_pret: 'Commencer l’épreuve',
       noteG_titre: 'Masculin et féminin',
       noteG: 'En français, chaque nom est masculin ou féminin, même les choses. Le petit mot devant (un, une) change : « un sandwich » (masculin), « une poutine » (féminin). Ça ne se devine pas : on apprend chaque mot avec son petit mot.',
       c_rappel: 'Tu as déjà vu cette phrase. *Construis-la* de mémoire.', c_finale: 'Complète la *fin* du verbe.',
@@ -809,6 +840,8 @@
       fin6: 'Last piece recovered. The memory is whole. What you wrote is kept. As for what comes next… we’ll see.',
       c_dictee: '*Listen*, then *write what you hear*. The word list is a help: you can’t *tap* it.',
       c_ecoute_ecris: '*Listen*, then *write what you hear*.',
+      val_bouton: 'Ask a teacher to validate', val_envoyee: 'Sent! A teacher will check your answers, even if you’re not there. They are saved.', val_pas_abonne: 'This option is for students who take lessons with a teacher.', val_expire: 'Your online assistance has ended. Your teacher can renew it with you.', val_invite: 'Create an account to ask for validation.', val_erreur: 'Not possible right now. Your answers are saved: try again a little later.',
+      rev_offre: 'Before the test, would you like a *review*? I’ll prepare a summary of what you’ve learned.', rev_oui: 'Yes, please', rev_non: 'No, I’m fine', rev_titre: 'My review', rev_phrases: 'Sentences to remember', rev_regles: 'Good to know', rev_obs: 'Look carefully! Did you notice what Bek is eating? It could be important.', rev_pret: 'Start the test',
       noteG_titre: 'Masculine and feminine',
       noteG: 'In French, every noun is either masculine or feminine, even things like a sandwich or a poutine. English nouns have no gender, but French needs it: the little word in front (un, une, a bit like “a” in English) changes: “un sandwich” (masculine), “une poutine” (feminine). It has nothing to do with being a man or a woman: it is only grammar, and you can’t guess it from the meaning. So learn each word together with its little word.',
       c_rappel: 'You have already seen this sentence. *Build it* from memory.', c_finale: 'Complete the *end* of the verb.',
@@ -842,14 +875,14 @@
       // ---- 🆕 fragment 4: j'aime ----
       intro4: 'Another piece of the memory. This time she’s talking about what she likes. You’ll see, it’s touching.',
       fin4: 'Fourth piece recovered. You can say what you eat, what you watch and what you like. The memory is taking shape.',
-      sens_j: 'I (“je” before a vowel)', sens_aime: 'like / love', sens_manger: 'to eat (basic form)', sens_regarder: 'to watch (basic form)', sens_jouer: 'to play (basic form)', sens_tele: 'TV (short for télévision)',
+      sens_j: 'I (“je” before a vowel)', sens_aime: 'like / love', sens_manger: 'to eat (dictionary form)', sens_regarder: 'to watch (dictionary form)', sens_jouer: 'to play (dictionary form)', sens_tele: 'TV (short for télévision)',
       tr_aimepoutine: 'I like poutine.', tr_aimemanger: 'I like to eat.', tr_aimetele: 'I like watching TV.', tr_aimejouer: 'I like to play.', tr_aimeregpoutine: 'I like watching poutine.', tr_aimemangerpoutine: 'I like eating poutine.',
       noteJ_titre: 'Note',
       noteJ: '“je” before a vowel becomes “j’”: je + aime → j’aime. The apostrophe replaces the dropped “e”, and the two words are said as one. Before a consonant nothing changes: je mange. It happens with other little words too, like “le” and “la”.',
       noteI_titre: 'Note',
-      noteI: 'After “aimer”, the verb stays in its basic form: the infinitive. It ends in -er: mang-er, regard-er, jou-er. It’s the verb without “je”.',
+      noteI: 'After “aimer”, the verb stays in the infinitive, the form you find in a dictionary. It ends in -er: mang-er, regard-er, jou-er. It’s the verb without “je”.',
       quipJe: 'Before “aime”, “je” becomes “j’”. Vowels deserve respect.',
-      quipInf: 'After “j’aime”, the verb keeps its basic form: -er, not -e.',
+      quipInf: 'After “j’aime”, the verb stays as it is in the dictionary: -er, not -e.',
       quipApostrophe: 'Almost! Don’t forget the apostrophe.',
       quipAimePoutine: 'She likes poutine. You can tell from her enthusiasm. Well, you can guess.',
       quipAimeManger: 'Eating. A constant with her.',
@@ -886,7 +919,7 @@
       c_ordre: 'El recuerdo se desvanece… Pon las palabras en orden.',
       c_ecrire_part: 'Completa las palabras que faltan.',
       c_ecrire: 'Escribe la frase en francés.',
-      c_image: 'Eres Bek. ¿Qué haces ahora?',
+      c_image: 'Eres Bek. ¿Qué *haces* ahora?',
       c_audio: 'Escucha y elige las palabras correctas.',
       reecouter: 'Volver a escuchar',
       bande_voir: 'Ver las palabras', bande_cacher: 'Ocultar las palabras', sans_son: 'No oigo nada',
@@ -966,6 +999,8 @@
       fin6: 'Último fragmento recuperado. El recuerdo está completo. Lo que escribiste se guarda. En cuanto a lo que viene después… ya veremos.',
       c_dictee: '*Escucha* y luego *escribe lo que oyes*. La lista de palabras es una ayuda: no se puede *tocar*.',
       c_ecoute_ecris: '*Escucha* y luego *escribe lo que oyes*.',
+      val_bouton: 'Pedir la validación de un profesor', val_envoyee: '¡Enviado! Un profesor revisará tus respuestas, aunque no estés presente. Están guardadas.', val_pas_abonne: 'Esta opción es para los alumnos que dan clases con un profesor.', val_expire: 'Tu asistencia en línea ha terminado. Tu profesor puede renovarla contigo.', val_invite: 'Crea una cuenta para pedir una validación.', val_erreur: 'No es posible ahora. Tus respuestas están guardadas: inténtalo un poco más tarde.',
+      rev_offre: 'Antes de la prueba, ¿quieres un *repaso*? Te preparo un resumen de lo que has aprendido.', rev_oui: 'Sí, gracias', rev_non: 'No, así está bien', rev_titre: 'Mi repaso', rev_phrases: 'Frases para recordar', rev_regles: 'Conviene saber', rev_obs: '¡Fíjate bien! ¿Te has fijado en lo que come Bek? Puede ser importante.', rev_pret: 'Empezar la prueba',
       noteG_titre: 'Masculino y femenino',
       noteG: 'Como en español, en francés todos los nombres son masculinos o femeninos. Ojo: el género no siempre coincide con el del español. Aprende cada palabra con la palabrita de delante (un, une): “un sandwich” (masculino), “une poutine” (femenino).',
       c_rappel: 'Ya has visto esta frase. *Constrúyela* de memoria.', c_finale: 'Completa el *final* del verbo.',
@@ -1022,9 +1057,9 @@
       fin4: 'Cuarto fragmento recuperado. Ya sabes decir lo que comes, lo que miras y lo que te gusta. El recuerdo va tomando forma.',
       sens_j: 'yo («je» ante vocal)',
       sens_aime: 'gustar / querer',
-      sens_manger: 'comer (forma básica)',
-      sens_regarder: 'mirar (forma básica)',
-      sens_jouer: 'jugar (forma básica)',
+      sens_manger: 'comer (infinitivo)',
+      sens_regarder: 'mirar (infinitivo)',
+      sens_jouer: 'jugar (infinitivo)',
       sens_tele: 'tele (abreviatura de télévision)',
       tr_aimepoutine: 'Me gusta la poutine.',
       tr_aimemanger: 'Me gusta comer.',
@@ -1035,9 +1070,9 @@
       noteJ_titre: 'Observación',
       noteJ: '«je» ante vocal se convierte en «j’»: je + aime → j’aime. El apóstrofo ocupa el lugar de la «e» que desaparece, y las dos palabras se pronuncian como una sola. Ante consonante no cambia nada: je mange. Pasa también con otras palabritas, como «le» y «la».',
       noteI_titre: 'Observación',
-      noteI: 'Después de «aimer», el verbo se queda en su forma básica: el infinitivo. Termina en -er: mang-er, regard-er, jou-er. Es el verbo sin «je».',
+      noteI: 'Después de «aimer», el verbo se queda en infinitivo, la forma que aparece en el diccionario. Termina en -er: mang-er, regard-er, jou-er. Es el verbo sin «je».',
       quipJe: 'Ante «aime», «je» se convierte en «j’». Las vocales merecen respeto.',
-      quipInf: 'Después de «j’aime», el verbo conserva su forma básica: -er, no -e.',
+      quipInf: 'Después de «j’aime», el verbo va en infinitivo: -er, no -e.',
       quipApostrophe: '¡Casi! No olvides el apóstrofo.',
       quipAimePoutine: 'Le gusta la poutine. Se nota en su entusiasmo. Bueno, se intuye.',
       quipAimeManger: 'Comer. Una constante en ella.',
@@ -1077,7 +1112,7 @@
       c_ordre: 'Il ricordo sbiadisce… Rimetti le parole in ordine.',
       c_ecrire_part: 'Completa le parole mancanti.',
       c_ecrire: 'Scrivi la frase in francese.',
-      c_image: 'Sei Bek. Che cosa fai adesso?',
+      c_image: 'Sei Bek. Che cosa *fai* adesso?',
       c_audio: 'Ascolta, poi scegli le parole giuste.',
       reecouter: 'Riascolta',
       bande_voir: 'Mostra le parole', bande_cacher: 'Nascondi le parole', sans_son: 'Non sento niente',
@@ -1157,6 +1192,8 @@
       fin6: 'Ultimo frammento recuperato. Il ricordo è intero. Quello che hai scritto viene conservato. Quanto a ciò che viene dopo… vedremo.',
       c_dictee: '*Ascolta*, poi *scrivi quello che senti*. L’elenco di parole è un aiuto: non si può *toccare*.',
       c_ecoute_ecris: '*Ascolta*, poi *scrivi quello che senti*.',
+      val_bouton: 'Chiedi la convalida di un insegnante', val_envoyee: 'Inviato! Un insegnante controllerà le tue risposte, anche se non ci sei. Sono salvate.', val_pas_abonne: 'Questa opzione è riservata agli studenti che seguono lezioni con un insegnante.', val_expire: 'La tua assistenza online è terminata. Il tuo insegnante può rinnovarla con te.', val_invite: 'Crea un account per chiedere una convalida.', val_erreur: 'Al momento non è possibile. Le tue risposte sono salvate: riprova più tardi.',
+      rev_offre: 'Prima della prova, vuoi un *ripasso*? Ti preparo un riassunto di ciò che hai imparato.', rev_oui: 'Sì, grazie', rev_non: 'No, va bene così', rev_titre: 'Il mio ripasso', rev_phrases: 'Frasi da ricordare', rev_regles: 'Da sapere', rev_obs: 'Osserva bene! Hai visto cosa mangia Bek? Potrebbe essere importante.', rev_pret: 'Inizia la prova',
       noteG_titre: 'Maschile e femminile',
       noteG: 'Come in italiano, ogni nome francese è maschile o femminile. Ma il genere non sempre coincide con quello italiano. Impara ogni parola insieme alla parolina davanti (un, une): “un sandwich” (maschile), “une poutine” (femminile).',
       c_rappel: 'Hai già visto questa frase. *Costruiscila* a memoria.', c_finale: 'Completa la *fine* del verbo.',
@@ -1213,9 +1250,9 @@
       fin4: 'Quarto frammento recuperato. Sai dire che cosa mangi, che cosa guardi e che cosa ti piace. Il ricordo prende forma.',
       sens_j: 'io («je» davanti a vocale)',
       sens_aime: 'piacere / amare',
-      sens_manger: 'mangiare (forma base)',
-      sens_regarder: 'guardare (forma base)',
-      sens_jouer: 'giocare (forma base)',
+      sens_manger: 'mangiare (infinito)',
+      sens_regarder: 'guardare (infinito)',
+      sens_jouer: 'giocare (infinito)',
       sens_tele: 'tv (abbreviazione di télévision)',
       tr_aimepoutine: 'Mi piace la poutine.',
       tr_aimemanger: 'Mi piace mangiare.',
@@ -1226,9 +1263,9 @@
       noteJ_titre: 'Nota',
       noteJ: '«je» davanti a una vocale diventa «j’», come «lo» → «l’» in italiano: je + aime → j’aime. Davanti a una consonante non cambia nulla: je mange. Succede anche con «le» e «la».',
       noteI_titre: 'Nota',
-      noteI: 'Dopo «aimer», il verbo resta nella sua forma base: l’infinito. Finisce in -er: mang-er, regard-er, jou-er. È il verbo senza «je».',
+      noteI: 'Dopo «aimer», il verbo resta all’infinito, la forma che si trova sul dizionario. Finisce in -er: mang-er, regard-er, jou-er. È il verbo senza «je».',
       quipJe: 'Davanti a «aime», «je» diventa «j’». Le vocali meritano rispetto.',
-      quipInf: 'Dopo «j’aime», il verbo conserva la sua forma base: -er, non -e.',
+      quipInf: 'Dopo «j’aime», il verbo resta all’infinito: -er, non -e.',
       quipApostrophe: 'Quasi! Non dimenticare l’apostrofo.',
       quipAimePoutine: 'Le piace la poutine. Si capisce dal suo entusiasmo. Be’, si intuisce.',
       quipAimeManger: 'Mangiare. Una costante, con lei.',
@@ -1268,7 +1305,7 @@
       c_ordre: 'A lembrança está se apagando… Coloque as palavras em ordem.',
       c_ecrire_part: 'Complete as palavras que faltam.',
       c_ecrire: 'Escreva a frase em francês.',
-      c_image: 'Você é a Bek. O que você está fazendo agora?',
+      c_image: 'Você é a Bek. O que você está *fazendo* agora?',
       c_audio: 'Escute e escolha as palavras certas.',
       reecouter: 'Ouvir de novo',
       bande_voir: 'Ver as palavras', bande_cacher: 'Esconder as palavras', sans_son: 'Não estou ouvindo nada',
@@ -1348,6 +1385,8 @@
       fin6: 'Último fragmento recuperado. A lembrança está inteira. O que escreveu fica guardado. Quanto ao que vem a seguir… logo se vê.',
       c_dictee: '*Oiça* e depois *escreva o que ouviu*. A lista de palavras é uma ajuda: não se pode *tocar* nela.',
       c_ecoute_ecris: '*Oiça* e depois *escreva o que ouviu*.',
+      val_bouton: 'Pedir a validação de um professor', val_envoyee: 'Enviado! Um professor vai verificar as suas respostas, mesmo que não esteja presente. Estão guardadas.', val_pas_abonne: 'Esta opção é para os alunos que têm aulas com um professor.', val_expire: 'A sua assistência em linha terminou. O seu professor pode renová-la consigo.', val_invite: 'Crie uma conta para pedir uma validação.', val_erreur: 'De momento não é possível. As suas respostas estão guardadas: tente mais tarde.',
+      rev_offre: 'Antes da prova, quer fazer uma *revisão*? Vou preparar um resumo do que aprendeu.', rev_oui: 'Sim, por favor', rev_non: 'Não, está bem', rev_titre: 'A minha revisão', rev_phrases: 'Frases para lembrar', rev_regles: 'Convém saber', rev_obs: 'Observe bem! Reparou no que a Bek come? Pode ser importante.', rev_pret: 'Começar a prova',
       noteG_titre: 'Masculino e feminino',
       noteG: 'Como em português, todo o nome francês é masculino ou feminino. Mas o género nem sempre coincide com o do português. Aprende cada palavra com a palavrinha que vem antes (un, une): “un sandwich” (masculino), “une poutine” (feminino).',
       c_rappel: 'Esta frase já apareceu. *Construa-a* de memória.', c_finale: 'Complete o *final* do verbo.',
@@ -1404,9 +1443,9 @@
       fin4: 'Quarto fragmento recuperado. Já sabe dizer o que come, o que vê e de que gosta. A lembrança vai ganhando forma.',
       sens_j: 'eu («je» antes de vogal)',
       sens_aime: 'gostar / amar',
-      sens_manger: 'comer (forma básica)',
-      sens_regarder: 'olhar / ver (forma básica)',
-      sens_jouer: 'jogar (forma básica)',
+      sens_manger: 'comer (infinitivo)',
+      sens_regarder: 'olhar / ver (infinitivo)',
+      sens_jouer: 'jogar (infinitivo)',
       sens_tele: 'TV (abreviatura de télévision)',
       tr_aimepoutine: 'Eu gosto de poutine.',
       tr_aimemanger: 'Eu gosto de comer.',
@@ -1417,9 +1456,9 @@
       noteJ_titre: 'Observação',
       noteJ: '«je» antes de vogal passa a «j’»: je + aime → j’aime. O apóstrofo ocupa o lugar do «e» que desaparece, e as duas palavras dizem-se como uma só. Antes de consoante, nada muda: je mange. Acontece também com outras palavrinhas, como «le» e «la».',
       noteI_titre: 'Observação',
-      noteI: 'Depois de «aimer», o verbo fica na sua forma básica: o infinitivo. Termina em -er: mang-er, regard-er, jou-er. É o verbo sem «je».',
+      noteI: 'Depois de «aimer», o verbo fica no infinitivo, a forma que aparece no dicionário. Termina em -er: mang-er, regard-er, jou-er. É o verbo sem «je».',
       quipJe: 'Antes de «aime», «je» passa a «j’». As vogais merecem respeito.',
-      quipInf: 'Depois de «j’aime», o verbo mantém a forma básica: -er, não -e.',
+      quipInf: 'Depois de «j’aime», o verbo fica no infinitivo: -er, não -e.',
       quipApostrophe: 'Quase! Não se esqueça do apóstrofo.',
       quipAimePoutine: 'Ela gosta de poutine. Nota-se pelo entusiasmo. Bem, adivinha-se.',
       quipAimeManger: 'Comer. Uma constante nela.',
@@ -1459,7 +1498,7 @@
       c_ordre: 'El record s’esvaeix… Posa les paraules en ordre.',
       c_ecrire_part: 'Completa les paraules que falten.',
       c_ecrire: 'Escriu la frase en francès.',
-      c_image: 'Ets la Bek. Què fas ara?',
+      c_image: 'Ets la Bek. Què *fas* ara?',
       c_audio: 'Escolta i tria les paraules correctes.',
       reecouter: 'Torna a escoltar',
       bande_voir: 'Veure les paraules', bande_cacher: 'Amagar les paraules', sans_son: 'No sento res',
@@ -1539,6 +1578,8 @@
       fin6: 'Últim fragment recuperat. El record està sencer. El que has escrit es guarda. Pel que fa al que ve després… ja ho veurem.',
       c_dictee: '*Escolta* i després *escriu el que sents*. La llista de paraules és una ajuda: no es pot *tocar*.',
       c_ecoute_ecris: '*Escolta* i després *escriu el que sents*.',
+      val_bouton: 'Demanar la validació d’un professor', val_envoyee: 'Enviat! Un professor revisarà les teves respostes, encara que no hi siguis. Estan guardades.', val_pas_abonne: 'Aquesta opció és per als alumnes que fan classes amb un professor.', val_expire: 'La teva assistència en línia ha acabat. El teu professor la pot renovar amb tu.', val_invite: 'Crea un compte per demanar una validació.', val_erreur: 'Ara no és possible. Les teves respostes estan guardades: torna-ho a provar una mica més tard.',
+      rev_offre: 'Abans de la prova, vols una *revisió*? Et preparo un resum del que has après.', rev_oui: 'Sí, gràcies', rev_non: 'No, així està bé', rev_titre: 'La meva revisió', rev_phrases: 'Frases per recordar', rev_regles: 'Convé saber', rev_obs: 'Fixa-t’hi bé! T’has fixat en el que menja la Bek? Pot ser important.', rev_pret: 'Començar la prova',
       noteG_titre: 'Masculí i femení',
       noteG: 'Com en català, tots els noms francesos són masculins o femenins. Però el gènere no sempre coincideix amb el del català. Aprèn cada paraula amb el seu article (un, une): “un sandwich” (masculí), “une poutine” (femení).',
       c_rappel: 'Ja has vist aquesta frase. *Construeix-la* de memòria.', c_finale: 'Completa el *final* del verb.',
@@ -1595,9 +1636,9 @@
       fin4: 'Quart fragment recuperat. Ja saps dir què menges, què mires i què t’agrada. El record va agafant forma.',
       sens_j: 'jo («je» davant de vocal)',
       sens_aime: 'agradar / estimar',
-      sens_manger: 'menjar (forma bàsica)',
-      sens_regarder: 'mirar (forma bàsica)',
-      sens_jouer: 'jugar (forma bàsica)',
+      sens_manger: 'menjar (infinitiu)',
+      sens_regarder: 'mirar (infinitiu)',
+      sens_jouer: 'jugar (infinitiu)',
       sens_tele: 'tele (abreviatura de télévision)',
       tr_aimepoutine: 'M’agrada la poutine.',
       tr_aimemanger: 'M’agrada menjar.',
@@ -1608,9 +1649,9 @@
       noteJ_titre: 'Observació',
       noteJ: '«je» davant de vocal es converteix en «j’», com «el» → «l’» en català: je + aime → j’aime. Davant de consonant no canvia res: je mange. Passa també amb «le» i «la».',
       noteI_titre: 'Observació',
-      noteI: 'Després d’«aimer», el verb es queda en la seva forma bàsica: l’infinitiu. Acaba en -er: mang-er, regard-er, jou-er. És el verb sense «je».',
+      noteI: 'Després d’«aimer», el verb es queda en infinitiu, la forma que surt al diccionari. Acaba en -er: mang-er, regard-er, jou-er. És el verb sense «je».',
       quipJe: 'Davant d’«aime», «je» es converteix en «j’». Les vocals mereixen respecte.',
-      quipInf: 'Després de «j’aime», el verb conserva la forma bàsica: -er, no -e.',
+      quipInf: 'Després de «j’aime», el verb va en infinitiu: -er, no -e.',
       quipApostrophe: 'Gairebé! No oblidis l’apòstrof.',
       quipAimePoutine: 'Li agrada la poutine. Es nota en el seu entusiasme. Bé, s’endevina.',
       quipAimeManger: 'Menjar. Una constant en ella.',
@@ -1650,7 +1691,7 @@
       c_ordre: 'La memoraĵo paliĝas… Metu la vortojn en la ĝustan ordon.',
       c_ecrire_part: 'Plenigu la mankantajn vortojn.',
       c_ecrire: 'Skribu la frazon france.',
-      c_image: 'Vi estas Bek. Kion vi faras nun?',
+      c_image: 'Vi estas Bek. Kion vi *faras* nun?',
       c_audio: 'Aŭskultu, poste elektu la ĝustajn vortojn.',
       reecouter: 'Aŭskulti denove',
       bande_voir: 'Montri la vortojn', bande_cacher: 'Kaŝi la vortojn', sans_son: 'Mi nenion aŭdas',
@@ -1730,6 +1771,8 @@
       fin6: 'Lasta peco rehavita. La memoraĵo estas tuta. Tio, kion vi skribis, estas konservita. Kaj kio sekvas… ni vidos.',
       c_dictee: '*Aŭskultu*, poste *skribu tion, kion vi aŭdas*. La vortlisto estas helpo: oni ne povas *tuŝi* ĝin.',
       c_ecoute_ecris: '*Aŭskultu*, poste *skribu tion, kion vi aŭdas*.',
+      val_bouton: 'Peti validigon de instruisto', val_envoyee: 'Sendita! Instruisto kontrolos viajn respondojn, eĉ se vi ne ĉeestas. Ili estas konservitaj.', val_pas_abonne: 'Ĉi tiu opcio estas por lernantoj, kiuj havas lecionojn kun instruisto.', val_expire: 'Via reta asisto finiĝis. Via instruisto povas renovigi ĝin kun vi.', val_invite: 'Kreu konton por peti validigon.', val_erreur: 'Nun ne eblas. Viaj respondoj estas konservitaj: provu denove iom pli poste.',
+      rev_offre: 'Antaŭ la provo, ĉu vi volas *ripetadon*? Mi pretigos resumon de tio, kion vi lernis.', rev_oui: 'Jes, dankon', rev_non: 'Ne, bone', rev_titre: 'Mia ripetado', rev_phrases: 'Frazoj por memori', rev_regles: 'Bone scii', rev_obs: 'Atentu! Ĉu vi rimarkis, kion Bek manĝas? Tio povus esti grava.', rev_pret: 'Komenci la provon',
       noteG_titre: 'Vira kaj ina',
       noteG: 'En la franca, ĉiu substantivo estas vira aŭ ina, eĉ la aĵoj (Esperanto ne havas tian distingon). La vorteto antaŭ ĝi (un, une) ankaŭ ŝanĝiĝas: “un sandwich” (vira), “une poutine” (ina). Tio estas nur gramatiko, senrilata al viro aŭ virino, kaj ne diveneblas laŭ la senco. Do lernu ĉiun vorton kune kun la vorteto antaŭ ĝi.',
       c_rappel: 'Vi jam vidis ĉi tiun frazon. *Konstruu ĝin* el memoro.', c_finale: 'Kompletigu la *finaĵon* de la verbo.',
@@ -1786,9 +1829,9 @@
       fin4: 'Kvara fragmento rehavita. Vi scias diri, kion vi manĝas, kion vi rigardas kaj kion vi ŝatas. La memoraĵo ekformiĝas.',
       sens_j: 'mi («je» antaŭ vokalo)',
       sens_aime: 'ŝati / ami',
-      sens_manger: 'manĝi (baza formo)',
-      sens_regarder: 'rigardi (baza formo)',
-      sens_jouer: 'ludi (baza formo)',
+      sens_manger: 'manĝi (infinitivo)',
+      sens_regarder: 'rigardi (infinitivo)',
+      sens_jouer: 'ludi (infinitivo)',
       sens_tele: 'televido (mallongigo de télévision)',
       tr_aimepoutine: 'Mi ŝatas poutinon.',
       tr_aimemanger: 'Mi ŝatas manĝi.',
@@ -1799,9 +1842,9 @@
       noteJ_titre: 'Rimarko',
       noteJ: '«je» antaŭ vokalo fariĝas «j’»: je + aime → j’aime. Antaŭ konsonanto nenio ŝanĝiĝas: je mange. Tio okazas ankaŭ kun aliaj vortetoj, kiel «le» kaj «la».',
       noteI_titre: 'Rimarko',
-      noteI: 'Post «aimer», la verbo restas en sia baza formo: la infinitivo. Ĝi finiĝas per -er: mang-er, regard-er, jou-er. Ĝi estas la verbo sen «je».',
+      noteI: 'Post «aimer», la verbo restas infinitivo, la formo, kiun oni trovas en vortaro. Ĝi finiĝas per -er: mang-er, regard-er, jou-er. Ĝi estas la verbo sen «je».',
       quipJe: 'Antaŭ «aime», «je» fariĝas «j’». Vokaloj meritas respekton.',
-      quipInf: 'Post «j’aime», la verbo konservas sian bazan formon: -er, ne -e.',
+      quipInf: 'Post «j’aime», la verbo restas infinitivo: -er, ne -e.',
       quipApostrophe: 'Preskaŭ! Ne forgesu la apostrofon.',
       quipAimePoutine: 'Ŝi ŝatas poutinon. Oni rimarkas tion laŭ ŝia entuziasmo. Nu, oni divenas.',
       quipAimeManger: 'Manĝi. Konstanto ĉe ŝi.',
@@ -1841,7 +1884,7 @@
       c_ordre: '记忆正在消退……请把词按顺序放回去。',
       c_ecrire_part: '把缺少的词补上。',
       c_ecrire: '请用法语写出这句话。',
-      c_image: '你是 Bek。你现在在做什么？',
+      c_image: '你是 Bek。你现在在*做*什么？',
       c_audio: '先听，再选出正确的词。',
       reecouter: '再听一遍',
       bande_voir: '看看单词', bande_cacher: '隐藏单词', sans_son: '我听不到声音',
@@ -1921,6 +1964,8 @@
       fin6: '最后一个片段已找回。记忆完整了。你写的内容已保存。至于接下来会怎样……再看吧。',
       c_dictee: '*听*，然后*写下你听到的*。词表是个帮助：它*不能点*。',
       c_ecoute_ecris: '*听*，然后*写下你听到的*。',
+      val_bouton: '请老师确认我的答案', val_envoyee: '已发送！老师会检查你的答案，即使你不在场。答案已保存。', val_pas_abonne: '此功能适用于跟老师上课的学生。', val_expire: '你的在线协助已结束。老师可以和你一起续期。', val_invite: '请先创建账号，再申请确认。', val_erreur: '暂时无法完成。你的答案已保存，请稍后再试。',
+      rev_offre: '测验之前，要不要先*复习*一下？我来帮你整理一份学过内容的小结。', rev_oui: '好的，谢谢', rev_non: '不用了', rev_titre: '我的复习', rev_phrases: '要记住的句子', rev_regles: '需要知道的', rev_obs: '仔细看！你注意到 Bek 在吃什么了吗？这可能很重要。', rev_pret: '开始测验',
       noteG_titre: '阳性和阴性',
       noteG: '法语的每个名词都分为“阳性”或“阴性”，连物品也一样（汉语没有这种区分）。名词前面的词（un、une）也会随之变化：“un sandwich”（阳性），“une poutine”（阴性）。这只是语法，跟是男是女无关，也无法靠意思猜出来。所以要把每个词和它前面的词一起记。',
       c_rappel: '这个句子你见过。请*凭记忆*把它拼出来。', c_finale: '补全动词的*结尾*。',
@@ -1977,9 +2022,9 @@
       fin4: '第四个片段已找回。你会说自己吃什么、看什么、喜欢什么了。记忆正在成形。',
       sens_j: '我（元音前的“je”）',
       sens_aime: '喜欢 / 爱',
-      sens_manger: '吃（基本形式）',
-      sens_regarder: '看（基本形式）',
-      sens_jouer: '玩（基本形式）',
+      sens_manger: '吃（动词原形）',
+      sens_regarder: '看（动词原形）',
+      sens_jouer: '玩（动词原形）',
       sens_tele: '电视（télévision 的简称）',
       tr_aimepoutine: '我喜欢 poutine。',
       tr_aimemanger: '我喜欢吃东西。',
@@ -1990,9 +2035,9 @@
       noteJ_titre: '提示',
       noteJ: '元音前的“je”变成“j’”：je + aime → j’aime。撇号“’”代替消失的“e”，两个词连着读，像一个词。辅音前不变：je mange。其他短词也会这样，比如“le”和“la”。',
       noteI_titre: '提示',
-      noteI: '“aimer”后面，动词保持基本形式：不定式。以 -er 结尾：mang-er、regard-er、jou-er。就是去掉“je”的那个动词。',
+      noteI: '“aimer”后面，动词用原形，也就是词典里查到的样子，叫不定式。以 -er 结尾：mang-er、regard-er、jou-er。就是去掉“je”的那个动词。',
       quipJe: '在“aime”前面，“je”变成“j’”。元音值得尊重。',
-      quipInf: '在“j’aime”后面，动词保持基本形式：-er，不是 -e。',
+      quipInf: '在“j’aime”后面，动词用原形：-er，不是 -e。',
       quipApostrophe: '差一点！别忘了撇号。',
       quipAimePoutine: '她喜欢 poutine。从她的热情就看得出来。嗯，猜得出来。',
       quipAimeManger: '吃。对她来说是常态。',
@@ -2119,9 +2164,9 @@
       fin4: '四つ目のかけらを取り戻しました。食べるもの、見るもの、好きなものが言えますね。記憶が形になってきました。',
       sens_j: '私（母音の前の「je」）',
       sens_aime: '好き',
-      sens_manger: '食べる（基本の形）',
-      sens_regarder: '見る（基本の形）',
-      sens_jouer: '遊ぶ（基本の形）',
+      sens_manger: '食べる（辞書形）',
+      sens_regarder: '見る（辞書形）',
+      sens_jouer: '遊ぶ（辞書形）',
       sens_tele: 'テレビ（télévision を短くした言い方）',
       tr_aimepoutine: 'プーティンが好きです。',
       tr_aimemanger: '食べるのが好きです。',
@@ -2132,9 +2177,9 @@
       noteJ_titre: 'ポイント',
       noteJ: '「je」は母音の前で「j’」になります：je + aime → j’aime。アポストロフィ（’）は消えた「e」の代わりで、2つの言葉はひと続きに読みます。子音の前では変わりません：je mange。「le」や「la」など、ほかの短い言葉でも同じことが起こります。',
       noteI_titre: 'ポイント',
-      noteI: '「aimer」のあとの動詞は、基本の形（原形）のままです。語尾は -er：mang-er、regard-er、jou-er。「je」がつかない形の動詞です。',
+      noteI: '「aimer」のあとの動詞は、辞書にのっている形（不定詞）のままです。語尾は -er：mang-er、regard-er、jou-er。「je」がつかない形の動詞です。',
       quipJe: '「aime」の前では、「je」は「j’」になります。母音は大事にしてあげましょう。',
-      quipInf: '「j’aime」のあとの動詞は、基本の形のままです。-e ではなく -er です。',
+      quipInf: '「j’aime」のあとの動詞は、辞書の形のままです。-e ではなく -er です。',
       quipApostrophe: '惜しい！アポストロフィを忘れずに。',
       quipAimePoutine: 'プーティンが好きなのですね。あの熱意を見れば分かります。……いえ、察しがつく程度ですが。',
       quipAimeManger: '食べること。彼女のいつものことです。',
@@ -2164,6 +2209,8 @@
       fin6: '最後のかけらを取り戻しました。記憶はひとつにそろいました。あなたが書いたものは保存されています。この先のことは……そのうち、わかるでしょう。',
       c_dictee: '*聞いて*、聞こえたとおりに*書き*ましょう。単語リストはヒントです。*触る*ことはできません。',
       c_ecoute_ecris: '*聞いて*、聞こえたとおりに*書き*ましょう。',
+      val_bouton: '先生に確認をお願いする', val_envoyee: '送信しました！あなたがいなくても、先生が答えを確認します。答えは保存されています。', val_pas_abonne: 'この機能は、先生のレッスンを受けている生徒向けです。', val_expire: 'オンラインのサポート期間が終わりました。先生と一緒に更新できます。', val_invite: '確認をお願いするには、アカウントを作ってください。', val_erreur: '今はできません。答えは保存されています。少しあとでもう一度試してください。',
+      rev_offre: 'テストの前に、*復習*をしますか？これまで学んだことをまとめます。', rev_oui: 'はい、お願いします', rev_non: 'いいえ、大丈夫です', rev_titre: '私の復習', rev_phrases: '覚えておきたい文', rev_regles: '知っておくこと', rev_obs: 'よく見てください！Bek が何を食べていたか、覚えていますか？大切かもしれません。', rev_pret: 'テストを始める',
       noteG_titre: '男性と女性',
       noteG: 'フランス語では、物も含めてすべての名詞が「男性」か「女性」に分かれます（日本語にはない区別です）。名詞の前につく言葉（un、une）も変わります：“un sandwich”（男性）、“une poutine”（女性）。男か女かという意味とは関係のない文法上の決まりで、意味から当てることもできません。だから、単語は前につく言葉と一緒に覚えましょう。',
       c_rappel: 'この文は前に見ました。*思い出して*組み立てましょう。', c_finale: '動詞の*語尾*を書きましょう。',
@@ -2210,7 +2257,7 @@
       c_ordre: '기억이 흐려지고 있어요… 단어를 순서대로 다시 놓아 보세요.',
       c_ecrire_part: '빠진 단어를 채워 보세요.',
       c_ecrire: '이 문장을 프랑스어로 써 보세요.',
-      c_image: '너는 Bek이에요. 지금 뭘 하고 있나요?',
+      c_image: '너는 Bek이에요. 지금 뭘 *하고 있나요*?',
       c_audio: '듣고 나서 알맞은 단어를 골라 보세요.',
       reecouter: '다시 듣기',
       bande_voir: '단어 보기', bande_cacher: '단어 숨기기', sans_son: '아무 소리도 안 들려요',
@@ -2290,6 +2337,8 @@
       fin6: '마지막 조각을 되찾았어요. 기억이 온전해졌어요. 쓴 내용은 저장돼요. 그다음 일은… 두고 봐요.',
       c_dictee: '*듣고*, *들은 것을 써 보세요*. 단어 목록은 도움이에요: *누를 수는* 없어요.',
       c_ecoute_ecris: '*듣고*, *들은 것을 써 보세요*.',
+      val_bouton: '선생님께 확인 요청하기', val_envoyee: '보냈어요! 선생님이 답을 확인해 줄 거예요. 지금 없어도 괜찮아요. 답은 저장되어 있어요.', val_pas_abonne: '이 기능은 선생님과 수업을 하는 학생을 위한 거예요.', val_expire: '온라인 지원 기간이 끝났어요. 선생님과 함께 연장할 수 있어요.', val_invite: '확인을 요청하려면 계정을 만드세요.', val_erreur: '지금은 할 수 없어요. 답은 저장되어 있으니 잠시 후에 다시 해 보세요.',
+      rev_offre: '시험 전에 *복습*을 할까요? 지금까지 배운 내용을 정리해 드릴게요.', rev_oui: '네, 좋아요', rev_non: '아니요, 괜찮아요', rev_titre: '나의 복습', rev_phrases: '기억할 문장', rev_regles: '알아 두면 좋은 것', rev_obs: '잘 보세요! Bek이 무엇을 먹는지 봤나요? 중요할 수 있어요.', rev_pret: '시험 시작',
       noteG_titre: '남성과 여성',
       noteG: '프랑스어에서는 사물까지 포함해 모든 명사가 남성 또는 여성이에요(한국어에는 없는 구분이에요). 명사 앞에 붙는 말(un, une)도 달라져요: “un sandwich”(남성), “une poutine”(여성). 실제 남자·여자와는 상관없는 문법 규칙이고, 뜻으로 짐작할 수도 없어요. 그래서 단어는 앞에 붙는 말과 함께 외우세요.',
       c_rappel: '이 문장은 이미 봤어요. *기억을 떠올려* 만들어 보세요.', c_finale: '동사의 *끝부분*을 완성하세요.',
@@ -2401,7 +2450,7 @@
       c_ordre: 'Ký ức đang mờ dần… Hãy xếp các từ lại cho đúng thứ tự.',
       c_ecrire_part: 'Điền các từ còn thiếu.',
       c_ecrire: 'Viết câu này bằng tiếng Pháp.',
-      c_image: 'Bạn là Bek. Bây giờ bạn đang làm gì?',
+      c_image: 'Bạn là Bek. Bây giờ bạn đang *làm* gì?',
       c_audio: 'Nghe rồi chọn đúng các từ.',
       reecouter: 'Nghe lại',
       bande_voir: 'Xem các từ', bande_cacher: 'Ẩn các từ', sans_son: 'Mình không nghe thấy gì',
@@ -2481,6 +2530,8 @@
       fin6: 'Đã tìm lại mảnh cuối cùng. Ký ức đã trọn vẹn. Những gì bạn viết được lưu lại. Còn chuyện tiếp theo… rồi sẽ thấy.',
       c_dictee: '*Nghe*, rồi *viết những gì bạn nghe được*. Danh sách từ là một sự hỗ trợ: bạn không thể *chạm* vào nó.',
       c_ecoute_ecris: '*Nghe*, rồi *viết những gì bạn nghe được*.',
+      val_bouton: 'Nhờ giáo viên xác nhận', val_envoyee: 'Đã gửi! Giáo viên sẽ kiểm tra câu trả lời của bạn, kể cả khi bạn không có mặt. Câu trả lời đã được lưu.', val_pas_abonne: 'Tính năng này dành cho học viên đang học với giáo viên.', val_expire: 'Thời hạn hỗ trợ trực tuyến của bạn đã hết. Giáo viên có thể gia hạn cùng bạn.', val_invite: 'Hãy tạo tài khoản để nhờ xác nhận.', val_erreur: 'Hiện chưa thực hiện được. Câu trả lời của bạn đã được lưu, hãy thử lại sau một chút.',
+      rev_offre: 'Trước bài kiểm tra, bạn có muốn *ôn lại* không? Mình sẽ soạn một bản tóm tắt những gì bạn đã học.', rev_oui: 'Có, cảm ơn', rev_non: 'Không, mình ổn', rev_titre: 'Bản ôn tập của mình', rev_phrases: 'Những câu cần nhớ', rev_regles: 'Điều nên biết', rev_obs: 'Hãy quan sát kỹ! Bạn có để ý Bek đang ăn gì không? Điều đó có thể quan trọng.', rev_pret: 'Bắt đầu bài kiểm tra',
       noteG_titre: 'Giống đực và giống cái',
       noteG: 'Trong tiếng Pháp, mọi danh từ đều là giống đực hoặc giống cái, kể cả đồ vật (tiếng Việt không có sự phân biệt này). Từ đứng trước danh từ (un, une) cũng thay đổi: “un sandwich” (giống đực), “une poutine” (giống cái). Đây chỉ là ngữ pháp, không liên quan đến nam hay nữ, và không thể đoán từ nghĩa. Vì vậy hãy học mỗi từ cùng với từ đứng trước nó.',
       c_rappel: 'Bạn đã thấy câu này rồi. Hãy *ghép lại* từ trí nhớ.', c_finale: 'Hãy hoàn thành *phần cuối* của động từ.',
@@ -2537,9 +2588,9 @@
       fin4: 'Đã tìm lại mảnh thứ tư. Bạn đã nói được mình ăn gì, xem gì và thích gì. Ký ức đang thành hình.',
       sens_j: 'mình (“je” trước nguyên âm)',
       sens_aime: 'thích / yêu',
-      sens_manger: 'ăn (dạng cơ bản)',
-      sens_regarder: 'nhìn / xem (dạng cơ bản)',
-      sens_jouer: 'chơi (dạng cơ bản)',
+      sens_manger: 'ăn (nguyên mẫu)',
+      sens_regarder: 'nhìn / xem (nguyên mẫu)',
+      sens_jouer: 'chơi (nguyên mẫu)',
       sens_tele: 'TV (viết tắt của télévision)',
       tr_aimepoutine: 'Mình thích poutine.',
       tr_aimemanger: 'Mình thích ăn.',
@@ -2550,9 +2601,9 @@
       noteJ_titre: 'Ghi chú',
       noteJ: '“je” trước nguyên âm thành “j’”: je + aime → j’aime. Dấu nháy (’) thay cho chữ “e” bị lược bỏ, và hai từ được đọc liền như một từ. Trước phụ âm thì không đổi: je mange. Điều này cũng xảy ra với những từ ngắn khác, như “le” và “la”.',
       noteI_titre: 'Ghi chú',
-      noteI: 'Sau “aimer”, động từ giữ dạng cơ bản: dạng nguyên mẫu. Nó kết thúc bằng -er: mang-er, regard-er, jou-er. Đó là động từ không có “je”.',
+      noteI: 'Sau “aimer”, động từ giữ nguyên mẫu, tức là dạng bạn tra trong từ điển. Nó kết thúc bằng -er: mang-er, regard-er, jou-er. Đó là động từ không có “je”.',
       quipJe: 'Trước “aime”, “je” thành “j’”. Nguyên âm đáng được tôn trọng.',
-      quipInf: 'Sau “j’aime”, động từ giữ dạng cơ bản: -er, không phải -e.',
+      quipInf: 'Sau “j’aime”, động từ giữ nguyên mẫu: -er, không phải -e.',
       quipApostrophe: 'Gần đúng rồi! Đừng quên dấu lược.',
       quipAimePoutine: 'Cô ấy thích poutine. Nhìn sự hào hứng là biết. À, là đoán được.',
       quipAimeManger: 'Ăn. Một hằng số ở cô ấy.',
@@ -2592,7 +2643,7 @@
       c_ordre: 'Souvni a ap disparèt… Remete mo yo nan lòd.',
       c_ecrire_part: 'Ranpli mo ki manke yo.',
       c_ecrire: 'Ekri fraz la an fransè.',
-      c_image: 'Ou se Bek. Kisa w ap fè kounye a?',
+      c_image: 'Ou se Bek. Kisa w ap *fè* kounye a?',
       c_audio: 'Koute, apre sa chwazi bon mo yo.',
       reecouter: 'Koute ankò',
       bande_voir: 'Gade mo yo', bande_cacher: 'Kache mo yo', sans_son: 'Mwen pa tande anyen',
@@ -2672,6 +2723,8 @@
       fin6: 'Dènye moso a jwenn. Souvni a konplè. Sa w ekri a sove. Pou sa k ap vini apre a… n ap wè.',
       c_dictee: '*Koute*, answit *ekri sa w tande a*. Lis mo a se yon èd: ou pa ka *manyen* li.',
       c_ecoute_ecris: '*Koute*, answit *ekri sa w tande a*.',
+      val_bouton: 'Mande pwofesè a valide', val_envoyee: 'Voye ! Yon pwofesè ap tcheke repons ou yo, menm si ou pa la. Yo anrejistre.', val_pas_abonne: 'Opsyon sa a se pou elèv ki pran kou ak yon pwofesè.', val_expire: 'Èd sou entènèt ou a fini. Pwofesè w la ka renouvle l avè w.', val_invite: 'Kreye yon kont pou mande yon validasyon.', val_erreur: 'Sa pa posib kounye a. Repons ou yo anrejistre : eseye ankò yon ti kras pita.',
+      rev_offre: 'Anvan tès la, èske ou vle yon *revizyon*? M ap prepare yon rezime sou sa ou aprann yo.', rev_oui: 'Wi, mèsi', rev_non: 'Non, sa bon', rev_titre: 'Revizyon mwen', rev_phrases: 'Fraz pou sonje', rev_regles: 'Sa ou dwe konnen', rev_obs: 'Gade byen! Èske ou wè sa Bek ap manje a? Sa ka enpòtan.', rev_pret: 'Kòmanse tès la',
       noteG_titre: 'Maskilen ak fenin',
       noteG: 'An fransè, chak non se maskilen oswa fenin, menm bagay yo (kreyòl ayisyen pa fè diferans sa a). Ti mo ki devan an (un, une) chanje tou: “un sandwich” (maskilen), “une poutine” (fenin). Se gramè sèlman, sa pa gen anyen pou wè ak gason oswa fi, e ou pa ka devine l nan sans mo a. Se poutèt sa, aprann chak mo ansanm ak ti mo ki devan l la.',
       c_rappel: 'Ou deja wè fraz sa a. *Konstwi l* de memwa.', c_finale: 'Konplete *bout* vèb la.',
@@ -2728,9 +2781,9 @@
       fin4: 'Katriyèm moso a jwenn. Ou ka di sa w manje, sa w gade ak sa w renmen. Souvni a ap pran fòm.',
       sens_j: 'mwen (« je » devan yon vwayèl)',
       sens_aime: 'renmen / pito',
-      sens_manger: 'manje (fòm debaz)',
-      sens_regarder: 'gade (fòm debaz)',
-      sens_jouer: 'jwe (fòm debaz)',
+      sens_manger: 'manje (enfinitif)',
+      sens_regarder: 'gade (enfinitif)',
+      sens_jouer: 'jwe (enfinitif)',
       sens_tele: 'tele (kout pou télévision)',
       tr_aimepoutine: 'Mwen renmen poutine.',
       tr_aimemanger: 'Mwen renmen manje.',
@@ -2741,9 +2794,9 @@
       noteJ_titre: 'Remak',
       noteJ: '« je » devan yon vwayèl vin « j’ »: je + aime → j’aime. Apostwòf la pran plas « e » ki disparèt la, epi de mo yo li kòm yon sèl mo. Devan yon konsòn, anyen pa chanje: je mange. Sa rive tou ak lòt ti mo, tankou « le » ak « la ».',
       noteI_titre: 'Remak',
-      noteI: 'Apre « aimer », vèb la rete nan fòm debaz li: enfinitif la. Li fini an -er: mang-er, regard-er, jou-er. Se vèb la san « je ».',
+      noteI: 'Apre « aimer », vèb la rete nan enfinitif, se fòm ou jwenn nan diksyonè a. Li fini an -er: mang-er, regard-er, jou-er. Se vèb la san « je ».',
       quipJe: 'Devan « aime », « je » vin « j’ ». Vwayèl yo merite respè.',
-      quipInf: 'Apre « j’aime », vèb la kenbe fòm debaz li: -er, se pa -e.',
+      quipInf: 'Apre « j’aime », vèb la rete nan enfinitif: -er, se pa -e.',
       quipApostrophe: 'Prèske! Pa bliye apostwòf la.',
       quipAimePoutine: 'Li renmen poutine. Ou ka wè sa nan antouzyasm li. Enben, ou ka devine l.',
       quipAimeManger: 'Manje. Se yon konstan nan li.',
@@ -2783,7 +2836,7 @@
       c_ordre: 'Naglalaho ang alaala… Ibalik ang mga salita sa tamang ayos.',
       c_ecrire_part: 'Kumpletuhin ang mga nawawalang salita.',
       c_ecrire: 'Isulat ang pangungusap sa Pranses.',
-      c_image: 'Ikaw si Bek. Ano ang ginagawa mo ngayon?',
+      c_image: 'Ikaw si Bek. Ano ang *ginagawa* mo ngayon?',
       c_audio: 'Making ka, tapos piliin ang tamang mga salita.',
       reecouter: 'Pakinggan ulit',
       bande_voir: 'Tingnan ang mga salita', bande_cacher: 'Itago ang mga salita', sans_son: 'Wala akong marinig',
@@ -2863,6 +2916,8 @@
       fin6: 'Nabawi na ang huling piraso. Buo na ang alaala. Itinatago ang isinulat mo. Tungkol sa susunod… makikita natin.',
       c_dictee: '*Making*, tapos *isulat ang naririnig mo*. Tulong ang listahan ng mga salita: hindi mo ito maaaring *pindutin*.',
       c_ecoute_ecris: '*Making*, tapos *isulat ang naririnig mo*.',
+      val_bouton: 'Hilingin sa guro na i-validate', val_envoyee: 'Naipadala na! Susuriin ng guro ang mga sagot mo, kahit wala ka. Nakatago ang mga ito.', val_pas_abonne: 'Para ito sa mga estudyanteng may klase sa isang guro.', val_expire: 'Tapos na ang online na tulong mo. Maaari itong i-renew ng guro mo kasama ka.', val_invite: 'Gumawa ng account para humingi ng validation.', val_erreur: 'Hindi pa ito magawa ngayon. Nakatago ang mga sagot mo: subukan ulit mamaya.',
+      rev_offre: 'Bago ang pagsusulit, gusto mo ba ng *rebyu*? Maghahanda ako ng buod ng mga natutuhan mo.', rev_oui: 'Oo, salamat', rev_non: 'Hindi, ayos na', rev_titre: 'Ang aking rebyu', rev_phrases: 'Mga pangungusap na tatandaan', rev_regles: 'Mahalagang malaman', rev_obs: 'Pagmasdan mong mabuti! Napansin mo ba kung ano ang kinakain ni Bek? Maaaring mahalaga ito.', rev_pret: 'Simulan ang pagsusulit',
       noteG_titre: 'Panlalaki at pambabae',
       noteG: 'Sa Pranses, bawat pangngalan ay panlalaki o pambabae, kahit mga bagay (walang ganitong pagkakaiba sa Tagalog). Nagbabago rin ang salitang nasa unahan nito (un, une): “un sandwich” (panlalaki), “une poutine” (pambabae). Tuntunin lang ito ng gramatika, walang kinalaman sa pagiging lalaki o babae, at hindi ito mahuhulaan mula sa kahulugan. Kaya aralin ang bawat salita kasama ng salitang nasa unahan nito.',
       c_rappel: 'Nakita mo na ang pangungusap na ito. *Buuin ito* mula sa alaala.', c_finale: 'Kumpletuhin ang *dulo* ng pandiwa.',
@@ -2919,9 +2974,9 @@
       fin4: 'Nabawi na ang ikaapat na piraso. Kaya mo nang sabihin ang kinakain mo, ang pinapanood mo at ang gusto mo. Nagkakahugis na ang alaala.',
       sens_j: 'ako (“je” bago ang patinig)',
       sens_aime: 'gusto / mahal',
-      sens_manger: 'kumain (batayang anyo)',
-      sens_regarder: 'tumingin / manood (batayang anyo)',
-      sens_jouer: 'maglaro (batayang anyo)',
+      sens_manger: 'kumain (anyo sa diksyunaryo)',
+      sens_regarder: 'tumingin / manood (anyo sa diksyunaryo)',
+      sens_jouer: 'maglaro (anyo sa diksyunaryo)',
       sens_tele: 'TV (maikling anyo ng télévision)',
       tr_aimepoutine: 'Gusto ko ang poutine.',
       tr_aimemanger: 'Gusto kong kumain.',
@@ -2932,9 +2987,9 @@
       noteJ_titre: 'Tala',
       noteJ: 'Ang “je” bago ang patinig ay nagiging “j’”: je + aime → j’aime. Ang apostropo ang pumapalit sa nawalang “e”, at binibigkas na parang isang salita ang dalawa. Bago ang katinig, walang nagbabago: je mange. Nangyayari rin ito sa ibang maiikling salita, tulad ng “le” at “la”.',
       noteI_titre: 'Tala',
-      noteI: 'Pagkatapos ng “aimer”, nananatili ang pandiwa sa batayang anyo nito: ang infinitive. Nagtatapos ito sa -er: mang-er, regard-er, jou-er. Ito ang pandiwa na walang “je”.',
+      noteI: 'Pagkatapos ng “aimer”, nananatili ang pandiwa sa anyong makikita sa diksyunaryo: ang infinitive. Nagtatapos ito sa -er: mang-er, regard-er, jou-er. Ito ang pandiwa na walang “je”.',
       quipJe: 'Bago ang “aime”, nagiging “j’” ang “je”. Dapat igalang ang mga patinig.',
-      quipInf: 'Pagkatapos ng “j’aime”, nananatili ang batayang anyo ng pandiwa: -er, hindi -e.',
+      quipInf: 'Pagkatapos ng “j’aime”, nananatili ang pandiwa sa anyong nasa diksyunaryo: -er, hindi -e.',
       quipApostrophe: 'Malapit na! Huwag kalimutan ang kudlit.',
       quipAimePoutine: 'Gusto niya ang poutine. Makikita sa sigla niya. Sige, mahuhulaan.',
       quipAimeManger: 'Ang kumain. Palagi iyan sa kaniya.',
@@ -2974,7 +3029,7 @@
       c_ordre: 'Kenangannya memudar… Susun kembali kata-katanya dengan urutan yang benar.',
       c_ecrire_part: 'Lengkapi kata yang hilang.',
       c_ecrire: 'Tulis kalimatnya dalam bahasa Prancis.',
-      c_image: 'Kamu adalah Bek. Apa yang kamu lakukan sekarang?',
+      c_image: 'Kamu adalah Bek. Apa yang kamu *lakukan* sekarang?',
       c_audio: 'Dengarkan, lalu pilih kata yang tepat.',
       reecouter: 'Dengarkan lagi',
       bande_voir: 'Lihat kata-kata', bande_cacher: 'Sembunyikan kata-kata', sans_son: 'Aku tidak mendengar apa-apa',
@@ -3054,6 +3109,8 @@
       fin6: 'Potongan terakhir telah ditemukan. Ingatannya utuh. Apa yang kamu tulis tersimpan. Soal apa yang terjadi selanjutnya… kita lihat saja.',
       c_dictee: '*Dengarkan*, lalu *tulis apa yang kamu dengar*. Daftar kata adalah bantuan: kamu tidak bisa *menyentuhnya*.',
       c_ecoute_ecris: '*Dengarkan*, lalu *tulis apa yang kamu dengar*.',
+      val_bouton: 'Minta guru memvalidasi', val_envoyee: 'Terkirim! Seorang guru akan memeriksa jawabanmu, meskipun kamu tidak ada. Jawabanmu sudah tersimpan.', val_pas_abonne: 'Fitur ini untuk siswa yang belajar bersama seorang guru.', val_expire: 'Masa bantuan daringmu sudah berakhir. Gurumu bisa memperpanjangnya bersamamu.', val_invite: 'Buat akun dulu untuk meminta validasi.', val_erreur: 'Belum bisa sekarang. Jawabanmu tersimpan: coba lagi sebentar lagi.',
+      rev_offre: 'Sebelum ujian, mau *mengulang* dulu? Aku siapkan ringkasan dari yang sudah kamu pelajari.', rev_oui: 'Ya, terima kasih', rev_non: 'Tidak, sudah siap', rev_titre: 'Rangkuman belajarku', rev_phrases: 'Kalimat yang perlu diingat', rev_regles: 'Yang perlu diketahui', rev_obs: 'Perhatikan baik-baik! Apakah kamu melihat apa yang Bek makan? Itu bisa penting.', rev_pret: 'Mulai ujian',
       noteG_titre: 'Maskulin dan feminin',
       noteG: 'Dalam bahasa Prancis, setiap kata benda adalah maskulin atau feminin, bahkan untuk benda mati (bahasa Indonesia tidak membedakannya). Kata di depannya (un, une) ikut berubah: “un sandwich” (maskulin), “une poutine” (feminin). Ini hanya aturan tata bahasa, tidak ada hubungannya dengan laki-laki atau perempuan, dan tidak bisa ditebak dari artinya. Jadi pelajari setiap kata bersama kata di depannya.',
       c_rappel: 'Kamu sudah pernah melihat kalimat ini. *Susunlah* dari ingatan.', c_finale: 'Lengkapi *akhiran* kata kerjanya.',
@@ -3110,9 +3167,9 @@
       fin4: 'Potongan keempat telah ditemukan. Kamu sudah bisa mengatakan apa yang kamu makan, apa yang kamu tonton, dan apa yang kamu suka. Ingatan ini mulai terbentuk.',
       sens_j: 'aku (“je” sebelum huruf vokal)',
       sens_aime: 'suka / cinta',
-      sens_manger: 'makan (bentuk dasar)',
-      sens_regarder: 'melihat / menonton (bentuk dasar)',
-      sens_jouer: 'bermain (bentuk dasar)',
+      sens_manger: 'makan (bentuk di kamus)',
+      sens_regarder: 'melihat / menonton (bentuk di kamus)',
+      sens_jouer: 'bermain (bentuk di kamus)',
       sens_tele: 'TV (singkatan dari télévision)',
       tr_aimepoutine: 'Aku suka poutine.',
       tr_aimemanger: 'Aku suka makan.',
@@ -3123,9 +3180,9 @@
       noteJ_titre: 'Catatan',
       noteJ: '“je” sebelum huruf vokal menjadi “j’”: je + aime → j’aime. Apostrof menggantikan huruf “e” yang hilang, dan kedua kata diucapkan seperti satu kata. Sebelum konsonan tidak ada yang berubah: je mange. Hal ini juga terjadi pada kata pendek lain, seperti “le” dan “la”.',
       noteI_titre: 'Catatan',
-      noteI: 'Setelah “aimer”, kata kerja tetap dalam bentuk dasarnya: infinitif. Berakhiran -er: mang-er, regard-er, jou-er. Itu kata kerja tanpa “je”.',
+      noteI: 'Setelah “aimer”, kata kerja tetap dalam bentuk yang ada di kamus: infinitif. Berakhiran -er: mang-er, regard-er, jou-er. Itu kata kerja tanpa “je”.',
       quipJe: 'Sebelum “aime”, “je” menjadi “j’”. Huruf vokal pantas dihormati.',
-      quipInf: 'Setelah “j’aime”, kata kerja tetap dalam bentuk dasar: -er, bukan -e.',
+      quipInf: 'Setelah “j’aime”, kata kerja tetap seperti di kamus: -er, bukan -e.',
       quipApostrophe: 'Hampir! Jangan lupa apostrofnya.',
       quipAimePoutine: 'Dia suka poutine. Kelihatan dari antusiasmenya. Ya, bisa ditebak.',
       quipAimeManger: 'Makan. Hal yang konstan pada dirinya.',
@@ -3165,7 +3222,7 @@
       c_ordre: 'De herinnering vervaagt… Zet de woorden terug in de goede volgorde.',
       c_ecrire_part: 'Vul de ontbrekende woorden in.',
       c_ecrire: 'Schrijf de zin in het Frans.',
-      c_image: 'Jij bent Bek. Wat doe je nu?',
+      c_image: 'Jij bent Bek. Wat *doe* je nu?',
       c_audio: 'Luister en kies de juiste woorden.',
       reecouter: 'Opnieuw luisteren',
       bande_voir: 'Toon de woorden', bande_cacher: 'Verberg de woorden', sans_son: 'Ik hoor niets',
@@ -3245,6 +3302,8 @@
       fin6: 'Laatste stukje teruggevonden. De herinnering is heel. Wat je schreef, wordt bewaard. En wat er daarna komt… dat zien we dan wel.',
       c_dictee: '*Luister*, en *schrijf op wat je hoort*. De woordenlijst is een hulpmiddel: je kunt er niet op *tikken*.',
       c_ecoute_ecris: '*Luister*, en *schrijf op wat je hoort*.',
+      val_bouton: 'Vraag een leraar om te valideren', val_envoyee: 'Verstuurd! Een leraar kijkt je antwoorden na, ook als je er niet bent. Ze zijn bewaard.', val_pas_abonne: 'Deze optie is voor leerlingen die les volgen bij een leraar.', val_expire: 'Je online begeleiding is afgelopen. Je leraar kan die met jou verlengen.', val_invite: 'Maak een account aan om een validatie te vragen.', val_erreur: 'Nu niet mogelijk. Je antwoorden zijn bewaard: probeer het straks opnieuw.',
+      rev_offre: 'Wil je vóór de toets eerst een *herhaling*? Ik maak een samenvatting van wat je geleerd hebt.', rev_oui: 'Ja, graag', rev_non: 'Nee, het gaat wel', rev_titre: 'Mijn herhaling', rev_phrases: 'Zinnen om te onthouden', rev_regles: 'Goed om te weten', rev_obs: 'Kijk goed! Heb je gezien wat Bek eet? Dat kan belangrijk zijn.', rev_pret: 'Begin de toets',
       noteG_titre: 'Mannelijk en vrouwelijk',
       noteG: 'Zoals in het Nederlands (de/het) hebben Franse zelfstandige naamwoorden een geslacht, maar in het Frans zijn er maar twee: mannelijk en vrouwelijk. Het komt niet altijd overeen met het Nederlands. Leer elk woord samen met het woordje ervoor (un, une): “un sandwich” (mannelijk), “une poutine” (vrouwelijk).',
       c_rappel: 'Je hebt deze zin al gezien. *Bouw hem* uit je hoofd.', c_finale: 'Maak het *einde* van het werkwoord af.',
@@ -3301,9 +3360,9 @@
       fin4: 'Vierde stukje teruggevonden. Je kunt zeggen wat je eet, wat je kijkt en waar je van houdt. De herinnering krijgt vorm.',
       sens_j: 'ik (“je” voor een klinker)',
       sens_aime: 'houden van / graag hebben',
-      sens_manger: 'eten (basisvorm)',
-      sens_regarder: 'kijken (basisvorm)',
-      sens_jouer: 'spelen (basisvorm)',
+      sens_manger: 'eten (infinitief)',
+      sens_regarder: 'kijken (infinitief)',
+      sens_jouer: 'spelen (infinitief)',
       sens_tele: 'tv (afkorting van télévision)',
       tr_aimepoutine: 'Ik hou van poutine.',
       tr_aimemanger: 'Ik eet graag.',
@@ -3314,9 +3373,9 @@
       noteJ_titre: 'Opmerking',
       noteJ: '“je” voor een klinker wordt “j’”: je + aime → j’aime. De apostrof vervangt de weggevallen “e”, en de twee woorden spreek je uit als één. Voor een medeklinker verandert er niets: je mange. Dat gebeurt ook bij andere woordjes, zoals “le” en “la”.',
       noteI_titre: 'Opmerking',
-      noteI: 'Na “aimer” blijft het werkwoord in zijn basisvorm: de infinitief. Die eindigt op -er: mang-er, regard-er, jou-er. Het is het werkwoord zonder “je”.',
+      noteI: 'Na “aimer” blijft het werkwoord in de infinitief, de vorm die in het woordenboek staat. Die eindigt op -er: mang-er, regard-er, jou-er. Het is het werkwoord zonder “je”.',
       quipJe: 'Voor “aime” wordt “je” “j’”. Klinkers verdienen respect.',
-      quipInf: 'Na “j’aime” behoudt het werkwoord zijn basisvorm: -er, niet -e.',
+      quipInf: 'Na “j’aime” blijft het werkwoord in de infinitief: -er, niet -e.',
       quipApostrophe: 'Bijna! Vergeet de apostrof niet.',
       quipAimePoutine: 'Ze houdt van poutine. Je ziet het aan haar enthousiasme. Nou ja, je kunt het raden.',
       quipAimeManger: 'Eten. Een constante bij haar.',
@@ -3356,7 +3415,7 @@
       c_ordre: 'Die Erinnerung verblasst… Bring die Wörter wieder in die richtige Reihenfolge.',
       c_ecrire_part: 'Ergänze die fehlenden Wörter.',
       c_ecrire: 'Schreibe den Satz auf Französisch.',
-      c_image: 'Du bist Bek. Was machst du gerade?',
+      c_image: 'Du bist Bek. Was *machst* du gerade?',
       c_audio: 'Hör zu und wähle dann die richtigen Wörter.',
       reecouter: 'Nochmal anhören',
       bande_voir: 'Wörter anzeigen', bande_cacher: 'Wörter ausblenden', sans_son: 'Ich höre nichts',
@@ -3436,6 +3495,8 @@
       fin6: 'Letztes Stück wiedergefunden. Die Erinnerung ist vollständig. Was du geschrieben hast, wird gespeichert. Was danach kommt … sehen wir dann.',
       c_dictee: '*Hör zu*, dann *schreib auf, was du hörst*. Die Wortliste ist eine Hilfe: Du kannst sie nicht *antippen*.',
       c_ecoute_ecris: '*Hör zu*, dann *schreib auf, was du hörst*.',
+      val_bouton: 'Von einer Lehrkraft prüfen lassen', val_envoyee: 'Gesendet! Eine Lehrkraft schaut sich deine Antworten an, auch wenn du nicht da bist. Sie sind gespeichert.', val_pas_abonne: 'Diese Option ist für Lernende, die Unterricht bei einer Lehrkraft haben.', val_expire: 'Deine Online-Unterstützung ist abgelaufen. Deine Lehrkraft kann sie mit dir verlängern.', val_invite: 'Erstelle ein Konto, um eine Prüfung anzufragen.', val_erreur: 'Gerade nicht möglich. Deine Antworten sind gespeichert: Versuche es später noch einmal.',
+      rev_offre: 'Möchtest du vor dem Test eine *Wiederholung*? Ich bereite dir eine Zusammenfassung dessen vor, was du gelernt hast.', rev_oui: 'Ja, gern', rev_non: 'Nein, passt schon', rev_titre: 'Meine Wiederholung', rev_phrases: 'Sätze zum Merken', rev_regles: 'Gut zu wissen', rev_obs: 'Schau genau hin! Hast du gesehen, was Bek isst? Das könnte wichtig sein.', rev_pret: 'Test beginnen',
       noteG_titre: 'Männlich und weiblich',
       noteG: 'Wie im Deutschen hat jedes französische Nomen ein Geschlecht, aber nur zwei: männlich und weiblich (kein „sächlich“). Es stimmt oft nicht mit dem deutschen überein. Lerne jedes Wort mit seinem kleinen Wort davor (un, une): „un sandwich“ (männlich), „une poutine“ (weiblich).',
       c_rappel: 'Diesen Satz hast du schon gesehen. *Bau ihn* aus dem Gedächtnis.', c_finale: 'Ergänze das *Ende* des Verbs.',
@@ -3492,9 +3553,9 @@
       fin4: 'Viertes Stück wiedergefunden. Du kannst sagen, was du isst, was du anschaust und was du magst. Die Erinnerung nimmt Gestalt an.',
       sens_j: 'ich („je“ vor einem Vokal)',
       sens_aime: 'mögen / lieben',
-      sens_manger: 'essen (Grundform)',
-      sens_regarder: 'anschauen (Grundform)',
-      sens_jouer: 'spielen (Grundform)',
+      sens_manger: 'essen (Infinitiv)',
+      sens_regarder: 'anschauen (Infinitiv)',
+      sens_jouer: 'spielen (Infinitiv)',
       sens_tele: 'Fernseher (kurz für télévision)',
       tr_aimepoutine: 'Ich mag Poutine.',
       tr_aimemanger: 'Ich esse gern.',
@@ -3505,9 +3566,9 @@
       noteJ_titre: 'Hinweis',
       noteJ: '„je“ wird vor einem Vokal zu „j’“: je + aime → j’aime. Der Apostroph steht für das weggefallene „e“, und beide Wörter werden wie eines gesprochen. Vor einem Konsonanten ändert sich nichts: je mange. Das passiert auch bei anderen kleinen Wörtern, etwa „le“ und „la“.',
       noteI_titre: 'Hinweis',
-      noteI: 'Nach „aimer“ bleibt das Verb in seiner Grundform: dem Infinitiv. Er endet auf -er: mang-er, regard-er, jou-er. Es ist das Verb ohne „je“.',
+      noteI: 'Nach „aimer“ bleibt das Verb im Infinitiv, so wie es im Wörterbuch steht. Er endet auf -er: mang-er, regard-er, jou-er. Es ist das Verb ohne „je“.',
       quipJe: 'Vor „aime“ wird „je“ zu „j’“. Vokale verdienen Respekt.',
-      quipInf: 'Nach „j’aime“ behält das Verb seine Grundform: -er, nicht -e.',
+      quipInf: 'Nach „j’aime“ bleibt das Verb im Infinitiv: -er, nicht -e.',
       quipApostrophe: 'Fast! Vergiss den Apostroph nicht.',
       quipAimePoutine: 'Sie mag Poutine. Man merkt es an ihrer Begeisterung. Na ja, man ahnt es.',
       quipAimeManger: 'Essen. Eine Konstante bei ihr.',
@@ -3547,7 +3608,7 @@
       c_ordre: 'خاطره دارد محو می‌شود… کلمه‌ها را به ترتیب درست برگردان.',
       c_ecrire_part: 'کلمه‌های جاافتاده را کامل کن.',
       c_ecrire: 'جمله را به فرانسوی بنویس.',
-      c_image: 'تو Bek هستی. الان چه‌کار می‌کنی؟',
+      c_image: 'تو Bek هستی. الان چه‌کار *می‌کنی*؟',
       c_audio: 'گوش بده، بعد کلمه‌های درست را انتخاب کن.',
       reecouter: 'دوباره گوش بده',
       bande_voir: 'دیدن واژه‌ها', bande_cacher: 'پنهان کردن واژه‌ها', sans_son: 'چیزی نمی‌شنوم',
@@ -3627,6 +3688,8 @@
       fin6: 'آخرین تکه پیدا شد. خاطره کامل است. آنچه نوشتی ذخیره می‌شود. اما آنچه بعد از این می‌آید… خواهیم دید.',
       c_dictee: '*گوش کن* و بعد *آنچه می‌شنوی را بنویس*. فهرست کلمه‌ها یک کمک است: نمی‌توانی *لمسش* کنی.',
       c_ecoute_ecris: '*گوش کن* و بعد *آنچه می‌شنوی را بنویس*.',
+      val_bouton: 'درخواست تأیید از معلم', val_envoyee: 'ارسال شد! معلم پاسخ‌های تو را بررسی می‌کند، حتی اگر حاضر نباشی. پاسخ‌ها ذخیره شده‌اند.', val_pas_abonne: 'این گزینه برای زبان‌آموزانی است که با یک معلم کلاس دارند.', val_expire: 'مدت پشتیبانی آنلاین تو تمام شده است. معلمت می‌تواند آن را با تو تمدید کند.', val_invite: 'برای درخواست تأیید، یک حساب بساز.', val_erreur: 'فعلاً ممکن نیست. پاسخ‌هایت ذخیره شده‌اند؛ کمی بعد دوباره تلاش کن.',
+      rev_offre: 'پیش از آزمون، می‌خواهی یک *مرور* داشته باشی؟ خلاصه‌ای از چیزهایی که یاد گرفته‌ای آماده می‌کنم.', rev_oui: 'بله، ممنون', rev_non: 'نه، خوب است', rev_titre: 'مرور من', rev_phrases: 'جمله‌هایی که باید به خاطر بسپاری', rev_regles: 'چیزهایی که باید بدانی', rev_obs: 'خوب دقت کن! دیدی Bek چه می‌خورد؟ ممکن است مهم باشد.', rev_pret: 'شروع آزمون',
       noteG_titre: 'مذکر و مؤنث',
       noteG: 'در فرانسه هر اسمی مذکر یا مؤنث است، حتی اسم چیزها (در فارسی چنین تفاوتی وجود ندارد). کلمهٔ کوتاهی که پیش از اسم می‌آید (un، une) هم تغییر می‌کند: «un sandwich» (مذکر)، «une poutine» (مؤنث). این فقط قاعدهٔ دستور زبان است و ربطی به مرد یا زن بودن ندارد و از روی معنی هم قابل حدس نیست. پس هر واژه را همراه با کلمهٔ پیش از آن یاد بگیر.',
       c_rappel: 'این جمله را قبلاً دیده‌ای. *آن را از حافظه بساز*.', c_finale: '*پایان* فعل را کامل کن.',
@@ -3683,9 +3746,9 @@
       fin4: 'تکهٔ چهارم پیدا شد. می‌توانی بگویی چه می‌خوری، چه می‌بینی و چه دوست داری. خاطره دارد شکل می‌گیرد.',
       sens_j: 'من («je» پیش از مصوت)',
       sens_aime: 'دوست داشتن / عاشق بودن',
-      sens_manger: 'خوردن (شکل پایه)',
-      sens_regarder: 'نگاه کردن (شکل پایه)',
-      sens_jouer: 'بازی کردن (شکل پایه)',
+      sens_manger: 'خوردن (مصدر)',
+      sens_regarder: 'نگاه کردن (مصدر)',
+      sens_jouer: 'بازی کردن (مصدر)',
       sens_tele: 'تلویزیون (کوتاه‌شدهٔ télévision)',
       tr_aimepoutine: 'من poutine دوست دارم.',
       tr_aimemanger: 'من خوردن را دوست دارم.',
@@ -3696,9 +3759,9 @@
       noteJ_titre: 'نکته',
       noteJ: '«je» پیش از مصوت به «j’» تبدیل می‌شود: je + aime → j’aime. آپوستروف جای «e»ی حذف‌شده را می‌گیرد و دو کلمه مثل یک کلمه خوانده می‌شوند. پیش از صامت چیزی عوض نمی‌شود: je mange. این برای کلمه‌های کوتاه دیگر هم پیش می‌آید، مثل «le» و «la».',
       noteI_titre: 'نکته',
-      noteI: 'بعد از «aimer»، فعل به شکل پایهٔ خود می‌ماند: مصدر. به -er ختم می‌شود: mang-er، regard-er، jou-er. فعلی است بدون «je».',
+      noteI: 'بعد از «aimer»، فعل به صورت مصدر می‌ماند، همان شکلی که در فرهنگ لغت می‌بینی. به -er ختم می‌شود: mang-er، regard-er، jou-er. فعلی است بدون «je».',
       quipJe: 'پیش از «aime»، «je» به «j’» تبدیل می‌شود. مصوت‌ها شایستهٔ احترام‌اند.',
-      quipInf: 'بعد از «j’aime»، فعل شکل پایهٔ خود را نگه می‌دارد: -er، نه -e.',
+      quipInf: 'بعد از «j’aime»، فعل به صورت مصدر می‌ماند: -er، نه -e.',
       quipApostrophe: 'نزدیک بود! آپوستروف را فراموش نکن.',
       quipAimePoutine: 'او poutine دوست دارد. از شور و شوقش پیداست. خب، می‌شود حدس زد.',
       quipAimeManger: 'خوردن. در او یک ثابت است.',
@@ -3738,7 +3801,7 @@
       c_ordre: 'Minnet bleknar… Lägg orden i rätt ordning igen.',
       c_ecrire_part: 'Fyll i orden som saknas.',
       c_ecrire: 'Skriv meningen på franska.',
-      c_image: 'Du är Bek. Vad gör du nu?',
+      c_image: 'Du är Bek. Vad *gör* du nu?',
       c_audio: 'Lyssna och välj sedan rätt ord.',
       reecouter: 'Lyssna igen',
       bande_voir: 'Visa orden', bande_cacher: 'Dölj orden', sans_son: 'Jag hör ingenting',
@@ -3818,6 +3881,8 @@
       fin6: 'Sista biten återfunnen. Minnet är helt. Det du skrev sparas. Vad som kommer sedan… får vi se.',
       c_dictee: '*Lyssna*, och *skriv det du hör*. Ordlistan är ett stöd: du kan inte *trycka* på den.',
       c_ecoute_ecris: '*Lyssna*, och *skriv det du hör*.',
+      val_bouton: 'Be en lärare bekräfta', val_envoyee: 'Skickat! En lärare tittar på dina svar, även om du inte är där. De är sparade.', val_pas_abonne: 'Det här alternativet är för elever som har lektioner med en lärare.', val_expire: 'Ditt stöd online har tagit slut. Din lärare kan förnya det tillsammans med dig.', val_invite: 'Skapa ett konto för att be om bekräftelse.', val_erreur: 'Det går inte just nu. Dina svar är sparade: försök igen lite senare.',
+      rev_offre: 'Vill du ha en *repetition* före provet? Jag gör en sammanfattning av det du har lärt dig.', rev_oui: 'Ja tack', rev_non: 'Nej, det är lugnt', rev_titre: 'Min repetition', rev_phrases: 'Meningar att minnas', rev_regles: 'Bra att veta', rev_obs: 'Titta noga! Såg du vad Bek äter? Det kan vara viktigt.', rev_pret: 'Starta provet',
       noteG_titre: 'Maskulinum och femininum',
       noteG: 'Som på svenska (en/ett) har franska substantiv ett genus, men på franska finns det bara två: maskulinum och femininum. Det stämmer inte alltid med svenskan. Lär dig varje ord tillsammans med det lilla ordet framför (un, une): “un sandwich” (maskulinum), “une poutine” (femininum).',
       c_rappel: 'Du har redan sett den här meningen. *Bygg den* från minnet.', c_finale: 'Fyll i *slutet* på verbet.',
@@ -3874,9 +3939,9 @@
       fin4: 'Fjärde biten återfunnen. Du kan säga vad du äter, vad du tittar på och vad du gillar. Minnet tar form.',
       sens_j: 'jag (”je” framför vokal)',
       sens_aime: 'gilla / älska',
-      sens_manger: 'äta (grundform)',
-      sens_regarder: 'titta (grundform)',
-      sens_jouer: 'spela (grundform)',
+      sens_manger: 'äta (infinitiv)',
+      sens_regarder: 'titta (infinitiv)',
+      sens_jouer: 'spela (infinitiv)',
       sens_tele: 'tv (kort för télévision)',
       tr_aimepoutine: 'Jag gillar poutine.',
       tr_aimemanger: 'Jag gillar att äta.',
@@ -3887,9 +3952,9 @@
       noteJ_titre: 'Anmärkning',
       noteJ: '”je” framför vokal blir ”j’”: je + aime → j’aime. Apostrofen ersätter det ”e” som faller bort, och de två orden uttalas som ett. Framför konsonant ändras ingenting: je mange. Det händer också med andra små ord, som ”le” och ”la”.',
       noteI_titre: 'Anmärkning',
-      noteI: 'Efter ”aimer” behåller verbet sin grundform: infinitiv. Den slutar på -er: mang-er, regard-er, jou-er. Det är verbet utan ”je”.',
+      noteI: 'Efter ”aimer” står verbet i infinitiv, så som det står i ordboken. Den slutar på -er: mang-er, regard-er, jou-er. Det är verbet utan ”je”.',
       quipJe: 'Framför ”aime” blir ”je” ”j’”. Vokaler förtjänar respekt.',
-      quipInf: 'Efter ”j’aime” behåller verbet sin grundform: -er, inte -e.',
+      quipInf: 'Efter ”j’aime” står verbet i infinitiv: -er, inte -e.',
       quipApostrophe: 'Nästan! Glöm inte apostrofen.',
       quipAimePoutine: 'Hon gillar poutine. Det märks på hennes entusiasm. Ja, man kan ana det.',
       quipAimeManger: 'Att äta. En konstant hos henne.',
@@ -3929,7 +3994,7 @@
       c_ordre: 'Minnet blekner… Sett ordene tilbake i riktig rekkefølge.',
       c_ecrire_part: 'Fyll inn ordene som mangler.',
       c_ecrire: 'Skriv setningen på fransk.',
-      c_image: 'Du er Bek. Hva gjør du nå?',
+      c_image: 'Du er Bek. Hva *gjør* du nå?',
       c_audio: 'Lytt, og velg så de riktige ordene.',
       reecouter: 'Lytt igjen',
       bande_voir: 'Vis ordene', bande_cacher: 'Skjul ordene', sans_son: 'Jeg hører ingenting',
@@ -4009,6 +4074,8 @@
       fin6: 'Siste stykke funnet. Minnet er helt. Det du skrev, blir lagret. Hva som kommer etterpå … får vi se.',
       c_dictee: '*Lytt*, og *skriv det du hører*. Ordlisten er en hjelp: du kan ikke *trykke* på den.',
       c_ecoute_ecris: '*Lytt*, og *skriv det du hører*.',
+      val_bouton: 'Be en lærer bekrefte', val_envoyee: 'Sendt! En lærer ser over svarene dine, selv om du ikke er der. De er lagret.', val_pas_abonne: 'Dette alternativet er for elever som har undervisning med en lærer.', val_expire: 'Den digitale hjelpen din er over. Læreren din kan fornye den sammen med deg.', val_invite: 'Opprett en konto for å be om bekreftelse.', val_erreur: 'Det går ikke akkurat nå. Svarene dine er lagret: prøv igjen litt senere.',
+      rev_offre: 'Vil du ha en *repetisjon* før prøven? Jeg lager et sammendrag av det du har lært.', rev_oui: 'Ja takk', rev_non: 'Nei, det går bra', rev_titre: 'Min repetisjon', rev_phrases: 'Setninger å huske', rev_regles: 'Greit å vite', rev_obs: 'Se godt etter! La du merke til hva Bek spiser? Det kan være viktig.', rev_pret: 'Start prøven',
       noteG_titre: 'Maskulin og feminin',
       noteG: 'Som på norsk (en/ei/et) har franske substantiv et kjønn, men på fransk finnes det bare to: maskulin og feminin. Det stemmer ikke alltid med norsk. Lær hvert ord sammen med det lille ordet foran (un, une): “un sandwich” (maskulin), “une poutine” (feminin).',
       c_rappel: 'Du har allerede sett denne setningen. *Bygg den* fra hukommelsen.', c_finale: 'Fullfør *slutten* av verbet.',
@@ -4065,9 +4132,9 @@
       fin4: 'Fjerde stykke funnet. Du kan si hva du spiser, hva du ser på og hva du liker. Minnet tar form.',
       sens_j: 'jeg («je» foran vokal)',
       sens_aime: 'like / elske',
-      sens_manger: 'spise (grunnform)',
-      sens_regarder: 'se på (grunnform)',
-      sens_jouer: 'spille (grunnform)',
+      sens_manger: 'spise (infinitiv)',
+      sens_regarder: 'se på (infinitiv)',
+      sens_jouer: 'spille (infinitiv)',
       sens_tele: 'tv (kort for télévision)',
       tr_aimepoutine: 'Jeg liker poutine.',
       tr_aimemanger: 'Jeg liker å spise.',
@@ -4078,9 +4145,9 @@
       noteJ_titre: 'Merknad',
       noteJ: '«je» foran vokal blir «j’»: je + aime → j’aime. Apostrofen erstatter den «e»-en som faller bort, og de to ordene uttales som ett. Foran konsonant endres ingenting: je mange. Det skjer også med andre små ord, som «le» og «la».',
       noteI_titre: 'Merknad',
-      noteI: 'Etter «aimer» beholder verbet grunnformen: infinitiv. Den ender på -er: mang-er, regard-er, jou-er. Det er verbet uten «je».',
+      noteI: 'Etter «aimer» står verbet i infinitiv, slik det står i ordboken. Den ender på -er: mang-er, regard-er, jou-er. Det er verbet uten «je».',
       quipJe: 'Foran «aime» blir «je» til «j’». Vokaler fortjener respekt.',
-      quipInf: 'Etter «j’aime» beholder verbet grunnformen: -er, ikke -e.',
+      quipInf: 'Etter «j’aime» står verbet i infinitiv: -er, ikke -e.',
       quipApostrophe: 'Nesten! Ikke glem apostrofen.',
       quipAimePoutine: 'Hun liker poutine. Man merker det på entusiasmen hennes. Vel, man aner det.',
       quipAimeManger: 'Å spise. En konstant hos henne.',
@@ -4120,7 +4187,7 @@
       c_ordre: 'Воспоминание стирается… Верни слова в правильный порядок.',
       c_ecrire_part: 'Впиши недостающие слова.',
       c_ecrire: 'Напиши предложение по-французски.',
-      c_image: 'Ты — Bek. Что ты делаешь сейчас?',
+      c_image: 'Ты — Bek. Что ты *делаешь* сейчас?',
       c_audio: 'Послушай и выбери правильные слова.',
       reecouter: 'Послушать ещё раз',
       bande_voir: 'Показать слова', bande_cacher: 'Скрыть слова', sans_son: 'Я ничего не слышу',
@@ -4200,6 +4267,8 @@
       fin6: 'Последний фрагмент найден. Воспоминание целое. То, что ты написал(а), сохранено. А что будет дальше… посмотрим.',
       c_dictee: '*Слушай*, а потом *пиши то, что слышишь*. Список слов — это подсказка: на него *нельзя нажимать*.',
       c_ecoute_ecris: '*Слушай*, а потом *пиши то, что слышишь*.',
+      val_bouton: 'Попросить преподавателя проверить', val_envoyee: 'Отправлено! Преподаватель проверит твои ответы, даже если тебя не будет рядом. Они сохранены.', val_pas_abonne: 'Эта функция — для тех, кто занимается с преподавателем.', val_expire: 'Срок онлайн-помощи закончился. Преподаватель может продлить его вместе с тобой.', val_invite: 'Создай аккаунт, чтобы попросить проверку.', val_erreur: 'Сейчас не получается. Ответы сохранены: попробуй чуть позже.',
+      rev_offre: 'Перед проверкой хочешь *повторение*? Я подготовлю краткое изложение того, что мы прошли.', rev_oui: 'Да, пожалуйста', rev_non: 'Нет, всё в порядке', rev_titre: 'Моё повторение', rev_phrases: 'Предложения, которые надо запомнить', rev_regles: 'Что полезно знать', rev_obs: 'Смотри внимательно! Что ест Bek? Это может быть важно.', rev_pret: 'Начать проверку',
       noteG_titre: 'Мужской и женский род',
       noteG: 'Как и в русском, у французских существительных есть род, но только два: мужской и женский (среднего нет). Род часто не совпадает с русским. Учи каждое слово вместе с маленьким словом перед ним (un, une): “un sandwich” (мужской), “une poutine” (женский).',
       c_rappel: 'Это предложение уже встречалось. *Составь его* по памяти.', c_finale: 'Допиши *окончание* глагола.',
@@ -4415,6 +4484,7 @@
       '</div>';
     conteneur.innerHTML = '';
     conteneur.appendChild(scene);
+    injecterStyle('m1-mise-en-page', MISE_EN_PAGE_CSS);
     planifier(function () { scene.classList.add('rbek-prete'); }, 30);
 
     const q = function (s) { return scene.querySelector(s); };
@@ -6619,12 +6689,77 @@
       actions.appendChild(boutonCopier(T('toutCopier'), function () {
         return lignes.map(function (r) { return r.question + '\n' + r.reponse; }).join('\n\n');
       }));
+      // 🆕 (07-12-2026) v42 : « Demander la validation par un professeur ». La page hôte fournit callbacks.onDemandeValidation({ epreuve, resultats, bilan }) → Promise
+      // { ok: true } ou { ok: false, raison: 'invite' | 'pas_abonne' | 'expire' | 'erreur' } (voir progression.demanderValidationEpreuve). Sans ce callback, le bouton n'existe pas.
+      if (typeof callbacks.onDemandeValidation === 'function') {
+        const msg = document.createElement('p'); msg.className = 'm1-sens'; msg.setAttribute('role', 'status'); zone.appendChild(msg);
+        const bVal = document.createElement('button');
+        bVal.type = 'button'; bVal.className = 'lect-btn lect-btn-clair m1-btn'; bVal.textContent = T('val_bouton');
+        let envoye = false;
+        bVal.addEventListener('click', async function () {
+          if (envoye) return;
+          bVal.disabled = true; msg.textContent = '';
+          let rep;
+          try { rep = await callbacks.onDemandeValidation({ epreuve: 'm1_epreuve', resultats: JSON.parse(JSON.stringify(resultats)), bilan: bilan() }); }
+          catch (e) { rep = { ok: false, raison: 'erreur' }; }
+          if (rep && rep.ok) { envoye = true; msg.textContent = T('val_envoyee'); bVal.textContent = '\u2713 ' + T('val_bouton'); return; }
+          const cle = { invite: 'val_invite', pas_abonne: 'val_pas_abonne', expire: 'val_expire' }[rep && rep.raison] || 'val_erreur';
+          msg.textContent = T(cle); bVal.disabled = false;
+        });
+        actions.appendChild(bVal);
+      }
+    }
+
+    // ---------- 🆕 (07-12-2026) v42 : RÉVISION proposée avant l'épreuve ----------
+    // Le Lecteur propose un « document » préparé : les phrases à retenir (touchables : on les entend), les règles déjà vues (les textes des cartes « Remarque », donc déjà traduits),
+    // et, pour ce qu'il faut OBSERVER (ce que Bek mange…), seulement un rappel : « As-tu bien vu ce qu'elle mange ? ». Refuser est toujours possible et ne coûte rien.
+    const REV_PHRASES = ['mange', 'sandwich', 'poutine', 'sandwichle', 'poutinela', 'pizzala', 'film', 'regfilmle', 'aimemanger', 'aimetele', 'aimejouer'];
+    const REV_REGLES = ['noteE', 'noteJ', 'noteG', 'noteL', 'noteR', 'noteI'];
+    async function offreRevision() {
+      vider(); etal(null); montrer('bek-observe');
+      injecterStyle('m1-revision-style', REVISION_CSS);
+      zone.setAttribute('data-mode', 'revision');
+      consigne(T('rev_offre'));
+      const veut = await new Promise(function (resolve) {
+        const bOui = document.createElement('button'); bOui.type = 'button'; bOui.className = 'lect-btn m1-btn'; bOui.textContent = T('rev_oui');
+        const bNon = document.createElement('button'); bNon.type = 'button'; bNon.className = 'm1-lien'; bNon.textContent = T('rev_non');
+        bOui.addEventListener('click', function () { resolve(true); });
+        bNon.addEventListener('click', function () { resolve(false); });
+        actions.appendChild(bOui); actions.appendChild(bNon);
+      });
+      actions.innerHTML = '';
+      if (!veut) return;
+      vider(); consigne(T('rev_titre'));
+      zone.setAttribute('data-mode', 'revision');
+      const doc = document.createElement('div'); doc.className = 'm1-rev';
+      const h1 = document.createElement('h3'); h1.textContent = T('rev_phrases'); doc.appendChild(h1);
+      REV_PHRASES.forEach(function (k) {
+        const ph = PHRASES[k]; if (!ph) return;
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'm1-rev-phrase';
+        const fr = document.createElement('span'); fr.className = 'm1-rev-fr'; fr.textContent = ph.texte;
+        b.appendChild(fr);
+        const tr = T(ph.tr); if (tr && tr !== ph.tr) { const t = document.createElement('span'); t.className = 'm1-rev-tr'; t.textContent = tr; b.appendChild(t); }
+        b.addEventListener('click', function () { reactiverSon(); direPhrase(ph); });
+        doc.appendChild(b);
+      });
+      const h2 = document.createElement('h3'); h2.textContent = T('rev_regles'); doc.appendChild(h2);
+      REV_REGLES.forEach(function (n) {
+        const texte = T(n); if (!texte || texte === n) return;
+        const r = document.createElement('p'); r.className = 'm1-rev-regle';
+        const t = T(n + '_titre'); if (t && t !== n + '_titre') { const b = document.createElement('b'); b.textContent = t; r.appendChild(b); }
+        const sp = document.createElement('span'); sp.textContent = texte; r.appendChild(sp);
+        doc.appendChild(r);
+      });
+      const obs = document.createElement('p'); obs.className = 'm1-rev-obs'; obs.textContent = T('rev_obs'); doc.appendChild(obs);
+      zone.appendChild(doc);
+      await boutonAction(T('rev_pret'));
     }
 
     // Les segments du fragment 6
     const LISTE_DICTEE = ['aime', 'j', 'je', 'film', 'jouer', 'joue', 'la', 'le', 'manger', 'mange', 'pizza', 'poutine', 'regarde', 'regarder', 'sandwich', 'tele', 'un', 'une'];
     function segDictee(n, cle) {
       return async function () {
+        if (n === 0) await offreRevision();       // 🆕 v42 : « veux-tu une révision avant l'épreuve ? »
         etape(n); etal(null); montrer('bek-observe');
         consigne(T('c_dictee'));
         const phrase = PHRASES[cle];
@@ -6696,7 +6831,8 @@
       if (fragment === 6) return [
         segDictee(0, 'pizzaune'), segDictee(1, 'regsandwichle'), segDictee(2, 'aimetele'), segDictee(3, 'aimemangerpoutine'),
         segImage(4, 'poutine', 'bek-mange-poutine', PHRASES.poutine, ['Je mange une poutine.', 'Je mange la poutine.', 'Je mange de la poutine.'], 'c_image', { manger: 'poutine' }),
-        segImage(5, 'tele', 'bek-regarde-film', PHRASES.aimetele, ['J’aime regarder la télé.', 'J’aime regarder un film.', 'J’aime regarder le film.'], 'c_aimeq', { coeur: true }),
+        segImage(5, 'tele', 'bek-regarde-film', PHRASES.aimetele, ['J’aime regarder la télé.', 'J’aime regarder un film.', 'J’aime regarder le film.',
+          'J’aime regarder la télévision.', 'J’aime la télé.', 'J’aime la télévision.'], 'c_aimeq', { coeur: true }),   // 🆕 v42 : + synonyme standard et nom au lieu du verbe (répondent à « qu'est-ce que Bek aime faire ? »)
         segImage(6, 'jouer', 'bek-aime-jouer', PHRASES.aimejouer, ['J’aime jouer.'], 'c_aimeq', { coeur: true }),
         segComprehension(7), segLibre(8), segDefi(9, 1), segDefi(10, 2)
       ];
@@ -6903,6 +7039,6 @@
     return { arreter: function () { ferme = true; if (courante) courante.arreter(); } };
   }
 
-  try { console.info('sequence-m1 : v41 — rappels : phrase traduite + étal (un / le) ; v40 — pizza : grand sourire puis paire fermée / ouverte (pas d’image à produire) ; v39 — lèvres de la pizza, images manquantes signalées ; v38 — délai avant l’animation un → le, phrase à traduire mise en valeur, remarques adaptées à la langue ; v37 — le genre expliqué (carte avant « un ») ; v36 — six phrases (regarder / j’aime), rappels, fin du verbe ; v35 — écrire au clavier ce qu’on voit et ce qu’on entend (fragments 2 à 4) ; v34 : voix d’ouverture des exercices d’écoute fiabilisée ; v33 : étal « un » (un seul objet) / « le » (trois, un en valeur) ; v32 : bande de mots (fragment 1), repos multiples ; scène d’abord, encadré ensuite ; voix coupée à chaque écran, cœur sur « aime », fragment 6 (épreuve)'); } catch (e) {}
+  try { console.info('sequence-m1 : v42 — mise en page qui défile, révision avant l’épreuve, demande de validation, formulations acceptées ; v41 — rappels : phrase traduite + étal (un / le) ; v40 — pizza : grand sourire puis paire fermée / ouverte (pas d’image à produire) ; v39 — lèvres de la pizza, images manquantes signalées ; v38 — délai avant l’animation un → le, phrase à traduire mise en valeur, remarques adaptées à la langue ; v37 — le genre expliqué (carte avant « un ») ; v36 — six phrases (regarder / j’aime), rappels, fin du verbe ; v35 — écrire au clavier ce qu’on voit et ce qu’on entend (fragments 2 à 4) ; v34 : voix d’ouverture des exercices d’écoute fiabilisée ; v33 : étal « un » (un seul objet) / « le » (trois, un en valeur) ; v32 : bande de mots (fragment 1), repos multiples ; scène d’abord, encadré ensuite ; voix coupée à chaque écran, cœur sur « aime », fragment 6 (épreuve)'); } catch (e) {}
   window.KebBekM1 = { demarrer: demarrer, MOTS_APPRIS_6: MOTS_APPRIS_6, MOTS_APPRIS: MOTS_APPRIS, MOTS_APPRIS_2: MOTS_APPRIS_2, MOTS_APPRIS_3: MOTS_APPRIS_3, MOTS_APPRIS_4: MOTS_APPRIS_4, MOTS_APPRIS_5: MOTS_APPRIS_5, REPARATION: REPARATION };
 })();

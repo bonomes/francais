@@ -79,6 +79,8 @@
        expliquées ailleurs (eo inchangée). noteE (-e muet) : on précise d'abord que le verbe change de terminaison selon le sujet pour en, eo, zh, ja, ko, vi, ht, tl, id, sv, no. Le français ne change pas.
        Restent identiques pour toutes les langues : noteI (infinitif après « aimer ») et noteR (déjà adaptée : elle nomme la préposition de chaque langue).
    🆕 (06-12-2026) v39 :
+   🆕 (06-12-2026) v41 — RAPPELS SANS AMBIGUÏTÉ : « Je mange la pizza. » ne disait pas s'il fallait « la » ou « une ». Les trois rappels (fragments 2, 3, 4) affichent maintenant la phrase dans la langue de
+     l'élève (en évidence, comme les exercices d'écriture) et l'étal de la leçon : un seul objet = « un / une » ; trois objets dont un en valeur = « le / la » (« on parle de CETTE pizza »).
    🆕 (06-12-2026) v40 — CORRECTION DE LA v39 : la paire « bouche fermée / bouche ouverte » de la pizza n'est PAS une pose de repos à compléter : c'est la séquence qui suit le grand sourire
      (même position de la pizza). Aucune image « grand sourire, bouche ouverte » n'est à produire : l'emplacement 'bek-pizza-sourire-ouverte' est retiré (il apparaissait à tort comme « introuvable »
      dans la console). Comportement inchangé : grand sourire → (voix) fermée / ouverte → grand sourire.
@@ -5488,6 +5490,7 @@
       });
       rafraichir();
       if (!options2.sansEcoute) zone.insertBefore(creerEcoute(phrase), zone.firstChild);   // l'exercice audio a déjà son propre bouton
+      if (options2.traduction) { const trad = ligneTraduction(phrase, true); if (trad) zone.insertBefore(trad, plateauPhrase); }   // 🆕 v41 : la phrase à construire, dans la langue de l'élève, en évidence
       saisieOuvrir({
         tuiles: function () { return Array.prototype.slice.call(banque.querySelectorAll('.m1-tuile:not(.m1-tuile-partie)')); },
         cible: function () { return plateauPhrase; },
@@ -5642,11 +5645,17 @@
     }
 
     // 🆕 (10-11-2026) v36 — RAPPEL : une phrase DÉJÀ VUE dans un fragment précédent, à reconstruire de mémoire, au début de l'étape 0 (aucune étape ajoutée).
+    // 🆕 (06-12-2026) v41 : le rappel donne maintenant de quoi choisir entre « un / une » et « le / la » : la phrase dans la langue de l'élève (en évidence) ET l'étal de la leçon
+    //   (un seul objet = « un / une » ; trois objets dont un en valeur = « le / la » : « on parle de CETTE pizza »). Avant, « Je mange la pizza. » ne se distinguait pas de « Je mange une pizza. ».
     async function rappel(cle, pose, banque) {
-      etal(null);
+      const ph = PHRASES[cle];
+      const objet = (ph.mots || []).filter(function (m) { return DESSINS[m] && ETAL_ART[m]; })[0];
+      const indefini = (ph.mots || []).indexOf('un') !== -1 || (ph.mots || []).indexOf('une') !== -1;
+      if (objet) etal(objet, indefini ? 'nouveau' : 'connu'); else etal(null);
       montrer(pose || 'bek-observe');
       consigne(T('c_rappel'));
-      await construire(PHRASES[cle], 'rappel-' + cle, banque ? { banque: banque } : undefined);
+      await construire(ph, 'rappel-' + cle, { banque: banque, traduction: true });
+      etal(null);
     }
     // 🆕 (10-11-2026) v36 — LA FIN DU VERBE : « Je regard_ un film. », « J'aime mang_ la pizza. » L'élève écrit seulement la terminaison :
     // « e » pour « regarde » / « mange » / « joue », « er » pour l'infinitif (« manger »). Tout le reste de la phrase est donné.
@@ -6894,6 +6903,6 @@
     return { arreter: function () { ferme = true; if (courante) courante.arreter(); } };
   }
 
-  try { console.info('sequence-m1 : v40 — pizza : grand sourire puis paire fermée / ouverte (pas d’image à produire) ; v39 — lèvres de la pizza, images manquantes signalées ; v38 — délai avant l’animation un → le, phrase à traduire mise en valeur, remarques adaptées à la langue ; v37 — le genre expliqué (carte avant « un ») ; v36 — six phrases (regarder / j’aime), rappels, fin du verbe ; v35 — écrire au clavier ce qu’on voit et ce qu’on entend (fragments 2 à 4) ; v34 : voix d’ouverture des exercices d’écoute fiabilisée ; v33 : étal « un » (un seul objet) / « le » (trois, un en valeur) ; v32 : bande de mots (fragment 1), repos multiples ; scène d’abord, encadré ensuite ; voix coupée à chaque écran, cœur sur « aime », fragment 6 (épreuve)'); } catch (e) {}
+  try { console.info('sequence-m1 : v41 — rappels : phrase traduite + étal (un / le) ; v40 — pizza : grand sourire puis paire fermée / ouverte (pas d’image à produire) ; v39 — lèvres de la pizza, images manquantes signalées ; v38 — délai avant l’animation un → le, phrase à traduire mise en valeur, remarques adaptées à la langue ; v37 — le genre expliqué (carte avant « un ») ; v36 — six phrases (regarder / j’aime), rappels, fin du verbe ; v35 — écrire au clavier ce qu’on voit et ce qu’on entend (fragments 2 à 4) ; v34 : voix d’ouverture des exercices d’écoute fiabilisée ; v33 : étal « un » (un seul objet) / « le » (trois, un en valeur) ; v32 : bande de mots (fragment 1), repos multiples ; scène d’abord, encadré ensuite ; voix coupée à chaque écran, cœur sur « aime », fragment 6 (épreuve)'); } catch (e) {}
   window.KebBekM1 = { demarrer: demarrer, MOTS_APPRIS_6: MOTS_APPRIS_6, MOTS_APPRIS: MOTS_APPRIS, MOTS_APPRIS_2: MOTS_APPRIS_2, MOTS_APPRIS_3: MOTS_APPRIS_3, MOTS_APPRIS_4: MOTS_APPRIS_4, MOTS_APPRIS_5: MOTS_APPRIS_5, REPARATION: REPARATION };
 })();

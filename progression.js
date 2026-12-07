@@ -709,6 +709,30 @@
     catch (err) { console.warn('progression.js : enregistrerEpreuve (invité) a échoué.', err); return false; }
   }
 
+  // 🆕 (07-12-2026) ASSISTANCE EN LIGNE : un élève qui a un abonnement avec un professeur (heures + date de validité) peut demander que ses réponses d'épreuve soient VALIDÉES,
+  // en direct ou non. Serveur : RPC lire_assistance_eleve, demander_validation_epreuve (voir migration_validation_abonnements_BROUILLON.sql). Best-effort comme le reste : ne lève jamais.
+  //   lireAssistance()  → { actif: bool, raison: null | 'pas_abonne' | 'expire' | 'invite' | 'erreur', heures_restantes, valide_jusqu_au }
+  //   demanderValidationEpreuve(epreuveId, resultats, bilan) → { ok: bool, raison } : sauvegarde d'abord la passation (le professeur la lira aussi dans la fiche de l'élève), puis envoie la demande.
+  async function lireAssistance() {
+    if (!sessionActuelle || !profilActifId || !clientSupabase) return { actif: false, raison: 'invite' };
+    try {
+      const { data, error } = await clientSupabase.rpc('lire_assistance_eleve', { p_eleve_id: profilActifId });
+      if (error || !data) return { actif: false, raison: 'erreur' };
+      return data;
+    } catch (e) { console.warn('progression.js : lireAssistance a échoué.', e); return { actif: false, raison: 'erreur' }; }
+  }
+  async function demanderValidationEpreuve(epreuveId, resultats, bilan) {
+    if (!sessionActuelle || !profilActifId || !clientSupabase) return { ok: false, raison: 'invite' };
+    const sauvee = await enregistrerEpreuve(epreuveId, resultats, bilan);
+    if (!sauvee) return { ok: false, raison: 'erreur' };
+    try {
+      const { data, error } = await clientSupabase.rpc('demander_validation_epreuve', { p_eleve_id: profilActifId, p_epreuve_id: epreuveId });
+      if (error) { console.warn('progression.js : demanderValidationEpreuve refusée.', error); return { ok: false, raison: 'erreur' }; }
+      if (data && typeof data === 'object') return data;
+      return data === true ? { ok: true } : { ok: false, raison: 'erreur' };
+    } catch (e) { console.warn('progression.js : demanderValidationEpreuve a échoué.', e); return { ok: false, raison: 'erreur' }; }
+  }
+
   // À appeler juste après un creerProfil() réussi (déjà chaîné depuis migrerPositionsLeconInviteVersCompte, donc rien à changer dans les pages).
   async function migrerEpreuvesInviteVersCompte(eleveId) {
     const locales = epreuvesInviteLocales();
@@ -931,6 +955,8 @@
     choisirPersonnageInitial,
     lirePersonnageChoisi,
     migrerPersonnageInviteVersCompte,
+    lireAssistance,
+    demanderValidationEpreuve,
     enregistrerPositionLecon,
     lirePositionLecon,
     effacerPositionLecon,

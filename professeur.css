@@ -257,6 +257,18 @@
 .kbp-copier-tout { margin-top: 2px; }
 .kbp-bouton-commenter { align-self: flex-start; }
 
+/* 🆕 (07-12-2026) Demandes de validation + abonnement */
+.kbp-badge-demandes {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 18px; height: 18px; margin-left: 4px; padding: 0 6px; border-radius: 999px;
+  background: var(--peche-fonce); color: #FFFFFF; font-size: 0.7rem; font-weight: 700;
+}
+.kbp-bouton-valider { align-self: stretch; margin-top: 8px; }
+.kbp-message-valid { margin-top: 4px; }
+.kbp-abo { margin-top: 10px; padding-top: 8px; border-top: 1.5px dashed rgba(224, 136, 103, 0.45); display: flex; flex-direction: column; gap: 6px; }
+.kbp-abo-titre { margin: 0; font-weight: 700; font-size: 0.8rem; color: var(--brun-fonce, var(--brun)); }
+.kbp-abo .kbp-bouton-resultats { margin-top: 2px; }
+
 @media (max-width: 460px) {
   .kbp-carte { padding: 16px 14px 14px; border-radius: 22px; }
   .kbp-titre { font-size: 1rem; }

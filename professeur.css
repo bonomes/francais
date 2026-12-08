@@ -269,6 +269,14 @@
 .kbp-abo-titre { margin: 0; font-weight: 700; font-size: 0.8rem; color: var(--brun-fonce, var(--brun)); }
 .kbp-abo .kbp-bouton-resultats { margin-top: 2px; }
 
+/* 🆕 (08-12-2026) Liste « Mes élèves » + état d'abonnement */
+.kbp-liste-eleves { display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto; padding-right: 2px; }
+.kbp-eleve-ligne { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--peche-pale, rgba(240, 169, 139, 0.16)); border-radius: 14px; padding: 9px 12px; }
+.kbp-eleve-infos { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.kbp-eleve-infos .kbp-fiche-nom { margin: 0; }
+.kbp-eleve-infos .kbp-fiche-detail { overflow-wrap: anywhere; }
+.kbp-eleve-ligne .kbp-bouton-resultats { margin-top: 0; flex-shrink: 0; }
+
 @media (max-width: 460px) {
   .kbp-carte { padding: 16px 14px 14px; border-radius: 22px; }
   .kbp-titre { font-size: 1rem; }

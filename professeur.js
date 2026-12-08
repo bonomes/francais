@@ -127,6 +127,18 @@
           '<p class="kbp-message" id="kbpMessageDemandes"></p>' +
         '</div>' +
 
+        '<div class="kbp-section" id="kbpSectionMesEleves">' +
+          '<p class="kbp-etiquette">Mes \u00e9l\u00e8ves <span class="kbp-badge-demandes kbp-section-cachee" id="kbpBadgeEleves"></span></p>' +
+          '<select id="kbpFiltreEleves" class="kbp-champ" aria-label="Filtrer les \u00e9l\u00e8ves">' +
+            '<option value="tous">Tous les \u00e9l\u00e8ves</option>' +
+            '<option value="actif">Abonnement actif</option>' +
+            '<option value="expire">Abonnement expir\u00e9</option>' +
+            '<option value="aucun">Sans abonnement</option>' +
+          '</select>' +
+          '<div class="kbp-liste-eleves" id="kbpListeMesEleves"></div>' +
+          '<p class="kbp-message" id="kbpMessageMesEleves"></p>' +
+        '</div>' +
+
         '<div class="kbp-section">' +
           '<label class="kbp-etiquette" for="kbpCourriel">Courriel du compte \u00e9l\u00e8ve</label>' +
           '<div class="kbp-ligne-recherche">' +
@@ -552,6 +564,7 @@
       } catch (e) { c.msg = ''; c.msgErreur = 'Enregistrement impossible \u2014 r\u00e9essaie.'; rendreFichesEleves(); return; }
       await chargerAbonnement(id);
       abonnementParEleve[id].msg = 'Abonnement enregistr\u00e9 \u2713'; rendreFichesEleves();
+      chargerEleves();
     }
     async function ajouterSeance(id, bloc) {
       const h = parseFloat(bloc.querySelector('.kbp-abo-donnees').value);
@@ -563,6 +576,7 @@
       } catch (e) { c.msg = ''; c.msgErreur = 'Ajout impossible \u2014 r\u00e9essaie.'; rendreFichesEleves(); return; }
       await chargerAbonnement(id);
       abonnementParEleve[id].msg = 'Heures ajout\u00e9es \u2713'; rendreFichesEleves();
+      chargerEleves();
     }
 
     // ---------- 🆕 DEMANDES DE VALIDATION (réponses d'épreuve que l'élève veut faire certifier) ----------
@@ -618,6 +632,7 @@
           demandes = demandes.filter(function (d) { return String(d.id) !== String(id); }); delete demandesOuvertes[id];
           messageDemandes.textContent = 'R\u00e9ponses valid\u00e9es \u2713'; messageDemandes.className = 'kbp-message kbp-message-succes';
           rendreDemandes();
+          chargerEleves();
         } catch (err) { msg.textContent = 'Validation impossible \u2014 r\u00e9essaie.'; msg.classList.add('kbp-message-erreur'); val.disabled = false; }
         return;
       }
@@ -625,6 +640,65 @@
     }
     listeDemandes.addEventListener('click', surClicDemandes);
     chargerDemandes();
+
+    // ---------- 🆕 MES ÉLÈVES (08-12-2026) : tous les élèves liés à ce professeur, avec l'état de leur abonnement ----------
+    // RPC lire_eleves_enseignant. « Ouvrir la fiche » ajoute l'élève au panier (même fiche : résultats, abonnement, attribution).
+    const listeMesEleves = document.getElementById('kbpListeMesEleves');
+    const messageMesEleves = document.getElementById('kbpMessageMesEleves');
+    const badgeEleves = document.getElementById('kbpBadgeEleves');
+    const filtreEleves = document.getElementById('kbpFiltreEleves');
+    let mesEleves = [];
+    function puceAbonnement(e) {
+      if (e.abonnement === 'actif') {
+        const reste = Math.max(0, (parseFloat(e.heures_total) || 0) - (parseFloat(e.heures_utilisees) || 0));
+        return '<span class="kbp-puce kbp-puce-ok">Actif jusqu\u2019au ' + echapper(formaterDate(e.valide_jusqu_au)) + ' \u00b7 ' + reste + ' h</span>';
+      }
+      if (e.abonnement === 'expire') return '<span class="kbp-puce kbp-puce-non">Expir\u00e9 le ' + echapper(formaterDate(e.valide_jusqu_au)) + '</span>';
+      return '<span class="kbp-puce">Sans abonnement</span>';
+    }
+    function rendreMesEleves() {
+      const f = filtreEleves.value;
+      const vus = mesEleves.filter(function (e) { return f === 'tous' || e.abonnement === f; });
+      badgeEleves.textContent = mesEleves.length ? String(mesEleves.length) : '';
+      badgeEleves.classList.toggle('kbp-section-cachee', !mesEleves.length);
+      if (!mesEleves.length) { listeMesEleves.innerHTML = ''; return; }
+      if (!vus.length) { listeMesEleves.innerHTML = '<p class="kbp-fiche-detail">Aucun \u00e9l\u00e8ve dans cette cat\u00e9gorie.</p>'; return; }
+      listeMesEleves.innerHTML = vus.map(function (e) {
+        const dem = parseInt(e.demandes_en_attente, 10) || 0;
+        return '<div class="kbp-eleve-ligne">' +
+          '<div class="kbp-eleve-infos">' +
+            '<p class="kbp-fiche-nom">' + echapper(e.prenom || 'Sans pr\u00e9nom') + (dem ? ' <span class="kbp-badge-demandes">' + dem + '</span>' : '') + '</p>' +
+            (e.courriel ? '<p class="kbp-fiche-detail">' + echapper(e.courriel) + '</p>' : '') +
+            '<div class="kbp-puces">' + puceAbonnement(e) + '</div>' +
+          '</div>' +
+          '<button type="button" class="kbp-bouton-resultats kbp-bouton-ouvrir-eleve" data-eleve-id="' + e.id + '">Ouvrir la fiche</button>' +
+        '</div>';
+      }).join('');
+    }
+    async function chargerEleves() {
+      messageMesEleves.textContent = '';
+      try {
+        const { data, error } = await client.rpc('lire_eleves_enseignant');
+        if (error) { mesEleves = []; rendreMesEleves(); console.info('professeur.js : liste des \u00e9l\u00e8ves indisponible.', error.message || error); messageMesEleves.textContent = 'Liste des \u00e9l\u00e8ves indisponible.'; return; }
+        mesEleves = Array.isArray(data) ? data : [];
+        if (!mesEleves.length) messageMesEleves.textContent = 'Aucun \u00e9l\u00e8ve li\u00e9 pour l\u2019instant \u2014 cherche un courriel ci-dessous.';
+        rendreMesEleves();
+      } catch (e) { mesEleves = []; rendreMesEleves(); }
+    }
+    filtreEleves.addEventListener('change', rendreMesEleves);
+    listeMesEleves.addEventListener('click', function (ev) {
+      const b = ev.target.closest('.kbp-bouton-ouvrir-eleve');
+      if (!b) return;
+      const e = mesEleves.find(function (x) { return String(x.id) === b.dataset.eleveId; });
+      if (!e) return;
+      const ajoutes = ajouterAuPanier([{ id: e.id, prenom: e.prenom, niveau: e.niveau, piasses: e.piasses, points_bonis: e.points_bonis }]);
+      rendreFichesEleves();
+      sectionEleve.classList.remove('kbp-section-cachee');
+      messageMesEleves.className = 'kbp-message' + (ajoutes ? ' kbp-message-succes' : '');
+      messageMesEleves.textContent = ajoutes ? 'Fiche ajout\u00e9e \u00e0 la s\u00e9lection (plus bas).' : 'D\u00e9j\u00e0 dans la s\u00e9lection.';
+      sectionEleve.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    chargerEleves();
 
     // ---------- Attribution (à tous les profils sélectionnés) ----------
     const btnAttribuer = document.getElementById('kbpBtnAttribuer');

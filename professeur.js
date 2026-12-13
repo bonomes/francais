@@ -390,7 +390,7 @@
       }).join('');
       return '<div class="kbp-epreuve" data-epreuve="' + echapper(ep.epreuve_id) + '">' +
         '<p class="kbp-epreuve-titre">' + echapper(titre) + '</p>' +
-        '<p class="kbp-epreuve-meta">Termin\u00e9e le ' + formaterDate(ep.termine_le) + ' \u00b7 passation n\u00b0 ' + (ep.passations || 1) + '</p>' +
+        '<p class="kbp-epreuve-meta">Termin\u00e9e le ' + formaterDate(ep.termine_le) + ' \u00b7 passation n\u00b0 ' + (ep.passations || 1) + (ep.bilan && ep.bilan.taux != null ? ' \u00b7 \u00e9valuation du Lecteur\u00a0: ' + echapper(String(ep.bilan.taux)) + '\u00a0%' : '') + (ep.bilan && ep.bilan.version ? ' \u00b7 contenu v' + echapper(String(ep.bilan.version)) : '') + '</p>' +
         (puces ? '<div class="kbp-puces">' + puces + '</div>' : '') +
         questions +
         '<button type="button" class="kbp-bouton-copier kbp-copier-tout" data-eleve-id="' + el.id + '" data-epreuve="' + echapper(ep.epreuve_id) + '" data-q="tout">Tout copier</button>' +

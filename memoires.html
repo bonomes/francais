@@ -325,6 +325,7 @@ header, .chemin { position: relative; z-index: 1; }
   <div class="fichiers" id="pFichiers"></div>
   <button type="button" class="bouton" id="pBouton"></button>
   <button type="button" class="bouton bouton-eval" id="pEval" style="display:none"></button>
+  <button type="button" class="bouton bouton-eval" id="pSaut" style="display:none"></button>
   <p class="indice" id="pIndice"></p>
 </aside>
 
@@ -407,6 +408,12 @@ header, .chemin { position: relative; z-index: 1; }
   // 🆕 (07-11-2026) Langue : localStorage « kebbek_langue » (comme sequence-m1.js). Textes : memoires-textes.js ; repli : anglais, puis français (ci-dessus).
   const langue = (function () { try { return localStorage.getItem('kebbek_langue') || 'fr'; } catch (e) { return 'fr'; } })();
   const TEXTES = window.KebBekMemoiresTextes || {};
+  const SAUTS = {
+    fr: { bouton: 'Passer à l’évaluation', avis: 'Il est fortement recommandé de faire les exercices de la mémoire avant l’évaluation.\n\nTon tout premier résultat est conservé pour de bon, même si tu refais l’évaluation. Quitter en cours de route compte aussi : les réponses non données sont des erreurs.\n\nContinuer ?' },
+    en: { bouton: 'Skip to the assessment', avis: 'We strongly recommend doing the memory’s exercises before the assessment.\n\nYour very first result is kept for good, even if you take the assessment again. Leaving partway also counts: unanswered questions are mistakes.\n\nContinue?' },
+    es: { bouton: 'Ir a la evaluación', avis: 'Te recomendamos mucho hacer los ejercicios de la memoria antes de la evaluación.\n\nTu primer resultado se guarda para siempre, aunque repitas la evaluación. Salir a mitad también cuenta: las respuestas sin dar son errores.\n\n¿Continuar?' }
+  };
+  const SAUT = SAUTS[langue] || SAUTS.en;
   function chercher(lang, chemin) {
     let v = TEXTES[lang];
     for (let i = 0; i < chemin.length; i++) { if (v === undefined || v === null) return undefined; v = v[chemin[i]]; }
@@ -688,6 +695,13 @@ header, .chemin { position: relative; z-index: 1; }
     el.eval.style.display = aEval ? '' : 'none';
     el.eval.textContent = T.evaluation;
     el.eval.onclick = function () { if (m.evaluation) window.location.href = m.evaluation; };
+    // 🆕 « Passer à l'évaluation » : mémoire ouverte, non terminée, réparation pas encore faite
+    const saut = document.getElementById('pSaut');
+    let repare = false;
+    try { repare = localStorage.getItem('kebbek_m1_f5') !== null; } catch (e) {}
+    saut.style.display = (m.id === 'm1' && m.page && !verrouillee && etat !== 'complete' && !repare) ? '' : 'none';
+    saut.textContent = SAUT.bouton;
+    saut.onclick = function () { if (window.confirm(SAUT.avis)) window.location.href = m.page + '?f=6'; };
     el.indice.textContent = verrouillee ? T.verrouille : (enCours ? T.fragmentSur.replace('{k}', Math.min(nbFaits + 1, frs.length)).replace('{n}', frs.length) : '');
     panneau.classList.add('ouvert');
     ajusterPersonnages();

@@ -738,6 +738,26 @@
       return data;
     } catch (e) { console.warn('progression.js : lireAssistance a échoué.', e); return { actif: false, raison: 'erreur' }; }
   }
+    // 🆕 (13-12-2026) ENTRAIDE ENTRE PROFESSEURS : l'élève accepte (ou non) que d'autres professeurs de la communauté lisent et valident ses réponses quand son professeur les met « en commun ».
+  //   lireAccordEntraide()          → { ok, accord: null (jamais demandé) | true | false }  (invité : { ok: false, accord: null })
+  //   definirAccordEntraide(bool)   → { ok } ; refuser retire aussitôt de l'entraide les demandes en attente. Serveur : sql/migration_entraide_BROUILLON.sql. Ne lève jamais.
+  async function lireAccordEntraide() {
+    if (!sessionActuelle || !profilActifId || !clientSupabase) return { ok: false, accord: null };
+    try {
+      const { data, error } = await clientSupabase.rpc('lire_accord_entraide', { p_eleve_id: profilActifId });
+      if (error || !data || data.ok === false) return { ok: false, accord: null };
+      return { ok: true, accord: data.accord === true ? true : (data.accord === false ? false : null) };
+    } catch (e) { return { ok: false, accord: null }; }
+  }
+  async function definirAccordEntraide(accord) {
+    if (!sessionActuelle || !profilActifId || !clientSupabase) return { ok: false, raison: 'invite' };
+    try {
+      const { data, error } = await clientSupabase.rpc('definir_accord_entraide', { p_eleve_id: profilActifId, p_accord: !!accord });
+      if (error || !data) return { ok: false, raison: 'erreur' };
+      return data;
+    } catch (e) { return { ok: false, raison: 'erreur' }; }
+  }
+
   async function demanderValidationEpreuve(epreuveId, resultats, bilan) {
     if (!sessionActuelle || !profilActifId || !clientSupabase) return { ok: false, raison: 'invite' };
     const sauvee = await enregistrerEpreuve(epreuveId, resultats, bilan);
@@ -1008,6 +1028,8 @@
     lireAssistance,
     lireEpreuveEleve,
     demanderValidationEpreuve,
+    lireAccordEntraide,
+    definirAccordEntraide,
     enregistrerAbandonEpreuve,
     envoyerSignalement,
     enregistrerPositionLecon,

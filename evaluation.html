@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Évaluation et résultats — Le français avec Keb &amp; Bek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==================================================================
+   evaluation.html — « Évaluation et résultats » d'une mémoire (13-12-2026).
+   Accessible depuis memoires.html une fois la mémoire terminée : ?m=m1
+   Le Lecteur rend compte de ce qu'IL a pu corriger. Ce qu'il ne peut pas corriger
+   (la question libre) reste « en attente » d'un professeur humain.
+   Données : progression.js → lireEpreuveEleve('m1_epreuve') (compte : RPC lire_epreuve_eleve ; invité : copie locale).
+   Textes en français (les 19 autres langues restent à faire, comme pour les nouveaux textes de l'épreuve).
+   ================================================================== */
+:root {
+  --beige: #FFF5E8; --brun-fonce: #4A3B33; --brun-clair: #8A7364;
+  --peche: #F0A98B; --peche-fonce: #E08867; --peche-pale: rgba(240,169,139,.16);
+  --ombre: rgba(102,80,69,.18); --vert: #3d5c2c; --vert-pale: rgba(111,174,123,.18); --rouge: #b0402c; --rouge-pale: rgba(176,64,44,.12);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: 'Baloo 2', sans-serif; color: var(--brun-fonce); background: var(--beige);
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+}
+.retour {
+  position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); left: 14px; z-index: 30; width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 1.6rem; line-height: 1; color: var(--peche-fonce);
+  background: rgba(255,255,255,.8); border: 1.5px solid var(--peche); border-radius: 50%; box-shadow: 2px 2px 8px var(--ombre);
+}
+main { max-width: 640px; margin: 0 auto; padding: 64px 16px 40px; display: flex; flex-direction: column; gap: 18px; }
+h1 { margin: 0; font-size: 1.5rem; text-align: center; }
+h2 { margin: 0 0 8px; font-size: 1.05rem; }
+.carte { background: #fff; border: 2px solid var(--peche); border-radius: 22px; padding: 16px 16px 14px; box-shadow: 6px 6px 20px var(--ombre); }
+.lecteur { display: flex; gap: 12px; align-items: flex-end; }
+.lecteur img { width: 96px; height: auto; flex-shrink: 0; }
+.bulle { position: relative; background: var(--peche-pale); border-radius: 18px; padding: 12px 14px; font-size: 1rem; line-height: 1.35; flex: 1; }
+.bulle small { display: block; margin-top: 6px; color: var(--brun-clair); font-size: .8rem; }
+.taux { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-top: 4px; }
+.taux b { font-size: 3rem; line-height: 1; color: var(--peche-fonce); }
+.taux span { color: var(--brun-clair); font-size: .9rem; }
+.sections { display: flex; flex-direction: column; gap: 8px; }
+.sec { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; }
+.sec-nom { font-weight: 700; font-size: .92rem; }
+.sec-score { font-size: .8rem; color: var(--brun-clair); }
+.barre { grid-column: 1 / -1; height: 9px; border-radius: 999px; background: var(--peche-pale); overflow: hidden; }
+.barre i { display: block; height: 100%; border-radius: 999px; background: var(--peche-fonce); }
+.barre i.bien { background: #6FAE7B; } .barre i.faible { background: var(--rouge); }
+.bouton {
+  font-family: inherit; font-weight: 700; font-size: .9rem; border: none; border-radius: 999px; padding: 10px 16px; cursor: pointer; text-decoration: none; display: inline-block; text-align: center;
+  background: var(--peche-fonce); color: #fff; box-shadow: 0 4px 0 0 var(--brun-fonce);
+}
+.bouton:active { transform: translateY(3px); box-shadow: none; }
+.bouton:disabled { background: #D9CFC6; color: var(--brun-clair); box-shadow: 0 4px 0 0 #B9AB9F; cursor: default; }
+.bouton-clair { background: #fff; color: var(--brun-fonce); border: 1.5px solid var(--peche); box-shadow: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.q { border-left: 5px solid var(--peche); background: var(--beige); border-radius: 6px 12px 12px 6px; padding: 8px 12px; margin-top: 8px; display: flex; flex-direction: column; gap: 3px; }
+.q.ok { border-left-color: #6FAE7B; } .q.non { border-left-color: var(--rouge); } .q.attente { border-left-color: #E8B04A; background: #FFF3D6; }
+.q-tete { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .75rem; font-weight: 700; color: var(--brun-clair); }
+.puce { border-radius: 999px; padding: 2px 10px; font-size: .72rem; font-weight: 700; background: var(--peche-pale); color: var(--brun-fonce); white-space: nowrap; }
+.puce.ok { background: var(--vert-pale); color: var(--vert); } .puce.non { background: var(--rouge-pale); color: var(--rouge); } .puce.attente { background: #FBE3A6; color: #7a5a10; }
+.q-texte { margin: 0; font-size: .8rem; color: var(--brun-clair); overflow-wrap: anywhere; }
+.q-rep { margin: 0; font-size: .95rem; font-weight: 700; overflow-wrap: anywhere; white-space: pre-wrap; }
+.q-attendu { margin: 0; font-size: .8rem; color: var(--vert); }
+.note-prof { margin-top: 10px; background: #fff; border: 1.5px dashed var(--peche-fonce); border-radius: 14px; padding: 10px 12px; font-size: .92rem; }
+.msg { margin: 8px 0 0; font-size: .85rem; min-height: 1.1em; } .msg.ok { color: var(--vert); font-weight: 700; } .msg.err { color: var(--rouge); }
+.discret { color: var(--brun-clair); font-size: .85rem; margin: 6px 0 0; }
+.vide { text-align: center; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="progression.js"></script>
+</head>
+<body>
+<a class="retour" href="memoires.html" aria-label="Retour aux mémoires">&#8249;</a>
+<main id="racine"><p class="discret vide">Le Lecteur retrouve tes résultats…</p></main>
+
+<script>
+(function () {
+  'use strict';
+  const prog = window.KebBekProgression || null;
+  const params = new URLSearchParams(location.search);
+  const MEMOIRE = /^m[0-9]+$/.test(params.get('m') || '') ? params.get('m') : 'm1';
+  const EPREUVES = { m1: { id: 'm1_epreuve', page: 'memoire-1.html' } };      // une épreuve par mémoire (m1 pour l'instant)
+  const EPREUVE = EPREUVES[MEMOIRE] || EPREUVES.m1;
+  const racine = document.getElementById('racine');
+
+  // ---- Mêmes règles que l'évaluation du Lecteur (sequence-m1.js, evaluerEpreuve) : à garder alignées si l'épreuve change (VERSION_CONTENU_EPREUVE) ----
+  const SECTIONS = { 1: 'Je mange', 2: 'un / une, le / la', 3: 'Je regarde', 4: 'J’aime…' };
+  const SECTION_DE_QUESTION = { 'dictee-1': [1, 2], 'dictee-2': [3, 2], 'dictee-3': [4, 3], 'dictee-4': [4, 1], 'image-poutine': [1, 2], 'image-tele': [4, 3], 'image-jouer': [4], 'defi-1': [1], 'defi-2': [4] };
+  const POINTS = { ok: 1, presque: 1, partiel: 0.5, non: 0, passe: 0 };
+  function evaluer(liste) {
+    let total = 0, somme = 0, parfait = true; const par = {};
+    liste.forEach(function (r) {
+      if (POINTS[r.statut] === undefined) return;
+      total++; somme += POINTS[r.statut]; if (r.statut !== 'ok') parfait = false;
+      (SECTION_DE_QUESTION[r.cle] || []).forEach(function (n) { const o = par[n] || (par[n] = { n: 0, rates: 0, somme: 0 }); o.n++; o.somme += POINTS[r.statut]; if (POINTS[r.statut] < 0.5) o.rates++; });
+    });
+    if (!total) return null;
+    const taux = somme / total, secs = Object.keys(par).map(Number);
+    const faibles = secs.filter(function (n) { return par[n].n >= 2 && par[n].rates * 2 > par[n].n; }).sort(function (a, b) { return (par[b].rates / par[b].n) - (par[a].rates / par[a].n) || a - b; });
+    const avecErreurs = secs.filter(function (n) { return par[n].rates > 0; }).sort(function (a, b) { return par[b].rates - par[a].rates || a - b; });
+    const pct = Math.round(taux * 100); let niveau, aRevoir = [];
+    if (faibles.length) { niveau = 'ev_rep'; aRevoir = faibles; }
+    else if (taux < 0.6) { niveau = 'ev_bas'; aRevoir = (avecErreurs.length ? avecErreurs : [1, 2, 3, 4]).slice(0, 2); }
+    else if (taux < 0.8 && avecErreurs.length) { niveau = 'ev_60'; aRevoir = avecErreurs.slice(0, 2); }
+    else if (parfait && taux === 1) niveau = 'ev_100';
+    else if (taux >= 0.9) niveau = 'ev_90';
+    else niveau = 'ev_80';
+    return { taux: pct, niveau: niveau, aRevoir: aRevoir, par: par };
+  }
+  const nomCourt = function (n) { return '« ' + SECTIONS[n] + ' »'; };
+  const nomLong = function (n) { return n + ' (« ' + SECTIONS[n] + ' »)'; };
+  const VERDICTS = {
+    ev_100: 'Aucune erreur. Aucune ! Je n’en reviens pas… Bek est entre de très bonnes mains !',
+    ev_90: 'Très bien ! Je suis confiant : Bek peut compter sur toi.',
+    ev_80: 'C’est bien. Je suis satisfait de ton travail.',
+    ev_60: 'Ce n’est pas mal, mais ce n’est pas encore assez solide. Je te suggère de réviser {x} avant de continuer.',
+    ev_rep: 'Il y a trop d’erreurs dans une même section. Je te demande de répéter la section {x} avant de continuer. Les mémoires de Bek sont fragiles : on ne peut pas les abîmer.',
+    ev_bas: 'Ce n’est pas encore assez solide, et je ne veux pas risquer les mémoires de Bek. Je te demande de reprendre {x} avant de continuer.'
+  };
+  const POSES = {   // images/reveil (déjà sur le dépôt)
+    ev_100: 'bek_heureuse_bouche-fermee_01-01.webp', ev_90: 'bek_confiante_01-01.webp', ev_80: 'bek-comprehensive_bouche-fermee_01-01.webp',
+    ev_60: 'bek_penchee_01-01.webp', ev_rep: 'bek_decue_01-01.webp', ev_bas: 'bek_decue_01-01.webp', attente: 'bek-examine_bouche-fermee_01-01.webp'
+  };
+  const PUCES = { ok: ['ok', 'Juste'], presque: ['ok', 'Juste (accent ou apostrophe)'], partiel: ['', 'En partie juste'], non: ['non', 'À revoir'], passe: ['non', 'Passée'] };
+
+  function echapper(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function date(iso) { try { return new Date(iso).toLocaleDateString('fr-CA', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } }
+  function image(nom, alt) { return '<img src="images/reveil/' + nom + '" alt="' + alt + '" onerror="this.style.display=\'none\'">'; }
+
+  function rendre(d, assistance) {
+    const liste = Array.isArray(d.resultats) ? d.resultats : Object.keys(d.resultats || {}).map(function (k) { return d.resultats[k]; });
+    const ev = evaluer(liste);
+    const dem = d.demande || null;
+    const termine = d.termine_le ? new Date(d.termine_le).getTime() : 0;
+    const demandeCourante = dem && new Date(dem.demandee_le).getTime() >= termine - 60000;        // la demande vise-t-elle la passation actuelle ?
+    const validee = !!(dem && dem.statut === 'validee' && demandeCourante);
+    const enAttente = !!(dem && dem.statut === 'en_attente' && demandeCourante);
+    const prof = d.prof_prenom ? d.prof_prenom : 'un professeur';
+    let h = '<h1>Évaluation et résultats</h1>';
+
+    // --- Le verdict du Lecteur ---
+    if (ev) {
+      let texte = VERDICTS[ev.niveau];
+      const x = ev.niveau === 'ev_rep' ? nomLong(ev.aRevoir[0]) : ev.aRevoir.map(nomCourt).join(' / ');
+      texte = texte.replace('{x}', x);
+      h += '<section class="carte"><div class="lecteur">' + image(POSES[ev.niveau], 'Bek') + '<div class="bulle">' + echapper(texte) +
+        '<small>Évaluation du Lecteur · passation n° ' + (d.passations || 1) + (d.termine_le ? ' · ' + echapper(date(d.termine_le)) : '') + (d.bilan && d.bilan.version ? ' · contenu v' + d.bilan.version : '') + '</small></div></div>' +
+        '<div class="taux"><b>' + ev.taux + ' %</b><span>de ce que le Lecteur a pu corriger</span></div>';
+      if (ev.aRevoir.length) {
+        h += '<div class="actions">' + ev.aRevoir.map(function (n) { return '<a class="bouton" href="' + EPREUVE.page + '?f=' + n + '&seul=1">Répéter « ' + echapper(SECTIONS[n]) + ' »</a>'; }).join('') + '</div>';
+      }
+      h += '</section>';
+
+      // --- Par section ---
+      h += '<section class="carte"><h2>Section par section</h2><div class="sections">' + [1, 2, 3, 4].map(function (n) {
+        const o = ev.par[n]; if (!o) return '';
+        const p = Math.round(o.somme / o.n * 100), cl = o.rates * 2 > o.n ? 'faible' : (p >= 80 ? 'bien' : '');
+        return '<div class="sec"><span class="sec-nom">' + n + ' · ' + echapper(SECTIONS[n]) + '</span><span class="sec-score">' + (o.n - o.rates) + ' / ' + o.n + '</span><div class="barre"><i class="' + cl + '" style="width:' + p + '%"></i></div></div>';
+      }).join('') + '</div></section>';
+    } else {
+      h += '<section class="carte"><div class="lecteur">' + image(POSES.attente, 'Bek') + '<div class="bulle">Hmm. Je n’ai rien à corriger dans cette passation. Je ne peux pas évaluer le vide, même si j’ai essayé.</div></div></section>';
+    }
+
+    // --- Questions : ce que le Lecteur a corrigé / ce qui attend un humain ---
+    h += '<section class="carte"><h2>Question par question</h2>' + liste.map(function (r) {
+      if (r.statut === 'libre' || r.type === 'libre') {
+        const etat = validee ? ['ok', 'Lue par ' + echapper(prof)] : (enAttente ? ['attente', 'En attente de ' + echapper(prof)] : ['attente', 'En attente d’un professeur']);
+        return '<div class="q ' + (validee ? 'ok' : 'attente') + '"><div class="q-tete"><span>' + echapper(r.cle) + '</span><span class="puce ' + etat[0] + '">' + etat[1] + '</span></div>' +
+          '<p class="q-texte">' + echapper(r.question) + '</p><p class="q-rep">' + echapper(r.reponse || '(passée)') + '</p></div>';
+      }
+      const p = PUCES[r.statut] || ['', echapper(r.statut)];
+      return '<div class="q ' + (r.statut === 'ok' || r.statut === 'presque' ? 'ok' : (r.statut === 'non' || r.statut === 'passe' ? 'non' : '')) + '"><div class="q-tete"><span>' + echapper(r.cle) + '</span><span class="puce ' + p[0] + '">' + p[1] + '</span></div>' +
+        '<p class="q-texte">' + echapper(r.question) + '</p><p class="q-rep">' + echapper(r.reponse || '(aucune réponse)') + '</p>' +
+        (r.statut !== 'ok' && r.statut !== 'presque' && r.attendu ? '<p class="q-attendu">Attendu : ' + echapper(r.attendu) + '</p>' : '') + '</div>';
+    }).join('') + '</section>';
+
+    // --- Le professeur ---
+    h += '<section class="carte" id="cartePro"><h2>Ce que le Lecteur ne peut pas faire seul</h2>' +
+      '<div class="lecteur">' + image('bek-examine_bouche-fermee_01-01.webp', '') + '<div class="bulle">Je lis le code, pas l’écriture libre. Alors, en coulisse, j’ai ajouté un onglet « Professeur » au menu principal, avec le nom de quelqu’un qui sait lire. Je suis un logiciel gratuit tout neuf : je fais beaucoup de choses, mais pas tout. Et puis, avoir besoin d’un humain, ça fait très sérieux.</div></div>';
+    if (d.commentaire_prof) h += '<div class="note-prof"><b>Mot de ' + echapper(prof) + (d.commentaire_le ? ' · ' + echapper(date(d.commentaire_le)) : '') + '</b><br>' + echapper(d.commentaire_prof) + '</div>';
+    if (validee) {
+      h += '<div class="note-prof"><b>✔ Validé par ' + echapper(prof) + (dem.validee_le ? ' · ' + echapper(date(dem.validee_le)) : '') + '</b>' + (dem.commentaire_prof ? '<br>' + echapper(dem.commentaire_prof) : '') + '</div>';
+    } else if (enAttente) {
+      h += '<p class="discret">⏳ Ta demande est envoyée à ' + echapper(prof) + '. Elle attend sa lecture.</p>';
+    } else if (dem && !demandeCourante) {
+      h += '<p class="discret">Une ancienne passation a déjà été validée. Pour celle-ci, tu peux faire une nouvelle demande.</p>';
+    }
+    if (!validee && !enAttente) {
+      if (assistance && assistance.actif) {
+        h += '<div class="actions"><button type="button" class="bouton" id="btnValider">Demander la validation par un professeur</button></div><p class="msg" id="msgValider"></p>';
+      } else if (assistance && assistance.raison === 'invite') {
+        h += '<p class="discret">Crée un compte pour garder tes réponses : elles seront prêtes si tu choisis un jour d’être accompagné par un professeur.</p>';
+      } else {
+        h += '<p class="discret">Tes réponses sont gardées. Si tu choisis plus tard d’être accompagné par un professeur, il pourra les lire et les valider.</p>' +
+          '<div class="actions"><a class="bouton bouton-clair" href="tarifs.html">Voir les formules</a></div>';
+      }
+    }
+    h += '</section><div class="actions"><a class="bouton bouton-clair" href="memoires.html">Retour aux mémoires</a></div>';
+    racine.innerHTML = h;
+
+    const btn = document.getElementById('btnValider');
+    if (btn) btn.addEventListener('click', async function () {
+      const msg = document.getElementById('msgValider'); btn.disabled = true; msg.className = 'msg'; msg.textContent = '';
+      let r = { ok: false, raison: 'erreur' };
+      try { r = await prog.demanderValidationEpreuve(EPREUVE.id, liste, d.bilan || null); } catch (e) {}
+      if (r && r.ok) { msg.className = 'msg ok'; msg.textContent = 'Demande envoyée. Le Lecteur croise les doigts (il n’en a pas).'; return; }
+      msg.className = 'msg err'; btn.disabled = false;
+      msg.textContent = r && (r.raison === 'pas_abonne' || r.raison === 'expire') ? 'Ton assistance en ligne n’est pas active.' : 'Impossible pour l’instant. Réessaie un peu plus tard.';
+    });
+  }
+
+  async function lancer() {
+    let d = { trouve: false }, assistance = null;
+    try { if (prog) { await prog.restaurerSessionEtProfil(); d = await prog.lireEpreuveEleve(EPREUVE.id); assistance = await prog.lireAssistance(); } } catch (e) { console.warn('Évaluation indisponible.', e); }
+    if (!d || !d.trouve) {
+      // dernier recours : la copie gardée sur cet appareil par memoire-1.html
+      try { const l = JSON.parse(localStorage.getItem('kebbek_m1_epreuve') || 'null'); if (l && l.resultats) d = { trouve: true, resultats: l.resultats, bilan: l.bilan, termine_le: l.date, passations: 1, demande: null }; } catch (e) {}
+    }
+    if (!d || !d.trouve) {
+      racine.innerHTML = '<h1>Évaluation et résultats</h1><section class="carte"><div class="lecteur">' + image(POSES.attente, 'Bek') + '<div class="bulle">Je n’ai encore rien à évaluer. Termine l’épreuve de la mémoire, et je me mets au travail avec mon plus beau sérieux.</div></div><div class="actions"><a class="bouton" href="memoires.html">Retour aux mémoires</a></div></section>';
+      return;
+    }
+    rendre(d, assistance);
+  }
+  lancer();
+})();
+</script>
+</body>
+</html>

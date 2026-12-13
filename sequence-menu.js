@@ -1863,8 +1863,8 @@
               '<button type="button" class="lect-btn lect-btn-clair mns-reglage-btn"></button>' +
             '</div>';
           }).join('') +
+          '<div class="mns-entraide"></div>' +      // accord « entraide entre professeurs » (entraide-accord.js)
         '</div>' +
-        '<div class="mns-entraide"></div>' +      // accord « entraide entre professeurs » (entraide-accord.js)
         '<div class="lect-boutons"><button type="button" class="lect-btn mns-param-fermer">' + echapper(T('fermer')) + '</button></div>',
         'mns-carte-param');
       f.carte.setAttribute('aria-labelledby', 'mnsParamTitre');
@@ -1882,7 +1882,7 @@
       const entraide = f.carte.querySelector('.mns-entraide');
       if (window.KebBekEntraide) {
         Promise.resolve(window.KebBekEntraide.lire()).then(function (etat) {
-          if (etat && etat.ok) window.KebBekEntraide.monterReglage(entraide);
+          if (etat && etat.ok) window.KebBekEntraide.monterReglage(entraide, langue);
         }).catch(function () {});
       }
 

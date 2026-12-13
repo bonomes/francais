@@ -127,6 +127,12 @@
           '<p class="kbp-message" id="kbpMessageDemandes"></p>' +
         '</div>' +
 
+        '<div class="kbp-section" id="kbpSectionSignalements">' +
+          '<p class="kbp-etiquette">Signalements <span class="kbp-badge-demandes kbp-section-cachee" id="kbpBadgeSignalements"></span></p>' +
+          '<div class="kbp-fiches-eleves" id="kbpListeSignalements"></div>' +
+          '<p class="kbp-message" id="kbpMessageSignalements"></p>' +
+        '</div>' +
+
         '<div class="kbp-section" id="kbpSectionMesEleves">' +
           '<p class="kbp-etiquette">Mes \u00e9l\u00e8ves <span class="kbp-badge-demandes kbp-section-cachee" id="kbpBadgeEleves"></span></p>' +
           '<select id="kbpFiltreEleves" class="kbp-champ" aria-label="Filtrer les \u00e9l\u00e8ves">' +
@@ -238,6 +244,7 @@
           eleveSelection.push(p);
           ajoutes++;
           chargerAbonnement(p.id);          // 🆕 abonnement / assistance en ligne de cet élève
+          chargerAbandons(p.id);            // 🆕 abandons de l'épreuve
         }
       });
       return ajoutes;
@@ -517,6 +524,7 @@
     });
 
     // ---------- 🆕 ABONNEMENT (heures + durée de validité de l'assistance en ligne) ----------
+    const abandonsParEleve = {};     // id → { nombre, derniers: [{ cree_le, motif, repondues, total }] } (abandons de l'épreuve, 🆕 08-12-2026)
     const abonnementParEleve = {};   // id → { etat: 'chargement'|'ok'|'erreur', abo: {...}|null, msg }
     function htmlAbonnement(el) {
       const c = abonnementParEleve[el.id];
@@ -532,6 +540,7 @@
       return '<div class="kbp-abo">' +
         '<p class="kbp-abo-titre">Abonnement</p>' +
         '<p class="kbp-fiche-detail">' + echapper(etat) + '</p>' +
+        htmlAbandons(el.id) +
         '<div class="kbp-ligne-valeurs">' +
           '<label class="kbp-etiquette-inline">Heures <input type="number" class="kbp-champ-court kbp-abo-heures" min="1" step="0.5"></label>' +
           '<label class="kbp-etiquette-inline">Semaines <input type="number" class="kbp-champ-court kbp-abo-semaines" min="1" step="1"></label>' +
@@ -543,6 +552,20 @@
         '<button type="button" class="kbp-bouton-resultats kbp-abo-seance" data-eleve-id="' + el.id + '">Ajouter aux heures donn\u00e9es</button>' +
         '<p class="kbp-message' + (c && c.msgErreur ? ' kbp-message-erreur' : (c && c.msg ? ' kbp-message-succes' : '')) + '">' + echapper((c && (c.msg || c.msgErreur)) || '') + '</p>' +
       '</div>';
+    }
+    function htmlAbandons(id) {
+      const a = abandonsParEleve[id];
+      if (!a || !(a.nombre > 0)) return '';
+      const d = a.derniers && a.derniers[0];
+      const detail = d ? ' (dernier le ' + formaterDate(d.cree_le) + ' \u2014 ' + (d.motif === 'fermeture' ? 'page ferm\u00e9e en cours d\u2019\u00e9preuve' : (d.repondues || 0) + '/' + (d.total || '?') + ' r\u00e9ponses donn\u00e9es') + ')' : '';
+      return '<p class="kbp-fiche-detail kbp-abandons">Abandons de l\u2019\u00e9preuve : ' + a.nombre + echapper(detail) + '</p>';
+    }
+    async function chargerAbandons(id) {
+      try {
+        const { data, error } = await client.rpc('lire_abandons_enseignant', { p_eleve_id: id });
+        if (error || !data) return;
+        abandonsParEleve[id] = data; rendreFichesEleves();
+      } catch (e) { /* fonction serveur absente : on n'affiche rien */ }
     }
     async function chargerAbonnement(id) {
       abonnementParEleve[id] = { etat: 'chargement', abo: null };
@@ -640,6 +663,55 @@
     }
     listeDemandes.addEventListener('click', surClicDemandes);
     chargerDemandes();
+
+    // ---------- 🆕 SIGNALEMENTS (08-12-2026) : réponses à accepter, enregistrements qui ne correspondent pas ----------
+    // Envoyés par les élèves avec une assistance active (RPC envoyer_signalement). Rien ne change tout seul : toi seul ajoutes une variante à la liste acceptée (liste fermée).
+    const listeSignalements = document.getElementById('kbpListeSignalements');
+    const messageSignalements = document.getElementById('kbpMessageSignalements');
+    const badgeSignalements = document.getElementById('kbpBadgeSignalements');
+    const TYPES_SIGNALEMENT = { reponse: 'R\u00e9ponse \u00e0 accepter', enregistrement: 'Enregistrement qui ne correspond pas', autre: 'Autre' };
+    let signalements = [];
+    function rendreSignalements() {
+      badgeSignalements.textContent = signalements.length ? String(signalements.length) : '';
+      badgeSignalements.classList.toggle('kbp-section-cachee', !signalements.length);
+      if (!signalements.length) { listeSignalements.innerHTML = ''; return; }
+      listeSignalements.innerHTML = signalements.map(function (s) {
+        return '<div class="kbp-fiche-eleve" data-signalement-id="' + s.id + '">' +
+          '<div class="kbp-fiche-entete"><p class="kbp-fiche-nom">' + echapper(s.prenom || 'Sans pr\u00e9nom') + '</p></div>' +
+          '<p class="kbp-fiche-detail">' + echapper(TYPES_SIGNALEMENT[s.type] || s.type) + ' \u00b7 ' + echapper(EPREUVES[s.epreuve_id] || s.epreuve_id) + ' \u00b7 ' + echapper(formaterDate(s.cree_le)) + (s.langue ? ' \u00b7 ' + echapper(s.langue) : '') + '</p>' +
+          (s.question ? '<p class="kbp-q-texte">' + echapper(s.question) + '</p>' : '') +
+          '<p class="kbp-q-reponse">' + echapper(s.reponse || '(r\u00e9ponse vide)') + '</p>' +
+          (s.attendu ? '<p class="kbp-q-attendu">Attendu : ' + echapper(s.attendu) + '</p>' : '') +
+          (s.message ? '<p class="kbp-fiche-detail">\u00ab ' + echapper(s.message) + ' \u00bb</p>' : '') +
+          '<input type="text" class="kbp-champ kbp-signalement-note" maxlength="300" placeholder="Note pour toi (facultatif)">' +
+          '<button type="button" class="kbp-bouton-resultats kbp-signalement-traite" data-signalement-id="' + s.id + '">Marquer comme trait\u00e9</button>' +
+          '<p class="kbp-message kbp-message-signalement"></p>' +
+        '</div>';
+      }).join('');
+    }
+    async function chargerSignalements() {
+      messageSignalements.textContent = '';
+      try {
+        const { data, error } = await client.rpc('lire_signalements_enseignant');
+        if (error) { signalements = []; rendreSignalements(); console.info('professeur.js : signalements indisponibles.', error.message || error); return; }
+        signalements = Array.isArray(data) ? data : [];
+        if (!signalements.length) messageSignalements.textContent = 'Aucun signalement en attente.';
+        rendreSignalements();
+      } catch (e) { signalements = []; rendreSignalements(); }
+    }
+    listeSignalements.addEventListener('click', async function (e) {
+      const b = e.target.closest('.kbp-signalement-traite'); if (!b) return;
+      const carte = b.closest('.kbp-fiche-eleve'); const msg = carte.querySelector('.kbp-message-signalement'); const note = carte.querySelector('.kbp-signalement-note');
+      b.disabled = true; msg.className = 'kbp-message kbp-message-signalement'; msg.textContent = '';
+      try {
+        const { data, error } = await client.rpc('traiter_signalement', { p_id: b.dataset.signalementId, p_note: note ? note.value : '' });
+        if (error || !data) { msg.textContent = 'Impossible \u2014 r\u00e9essaie.'; msg.classList.add('kbp-message-erreur'); b.disabled = false; return; }
+        signalements = signalements.filter(function (s) { return String(s.id) !== String(b.dataset.signalementId); });
+        messageSignalements.className = 'kbp-message kbp-message-succes'; messageSignalements.textContent = 'Signalement trait\u00e9 \u2713';
+        rendreSignalements();
+      } catch (err) { msg.textContent = 'Impossible \u2014 r\u00e9essaie.'; msg.classList.add('kbp-message-erreur'); b.disabled = false; }
+    });
+    chargerSignalements();
 
     // ---------- 🆕 MES ÉLÈVES (08-12-2026) : tous les élèves liés à ce professeur, avec l'état de leur abonnement ----------
     // RPC lire_eleves_enseignant. « Ouvrir la fiche » ajoute l'élève au panier (même fiche : résultats, abonnement, attribution).

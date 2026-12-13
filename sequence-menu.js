@@ -1376,11 +1376,14 @@
     let forcer = '';
     try { forcer = new URLSearchParams(window.location.search).get('menu') || ''; } catch (e) {}
     if (['annonce', 'reduit', 'complet'].indexOf(forcer) === -1) forcer = '';
-    const persister = !forcer;
+    // compte professeur (options.prof) : menu complet d'emblée, sans visite guidée ni porte, et rien n'est mémorisé
+    // dans ce navigateur (un compte élève ouvert ensuite au même endroit garde son propre parcours).
+    const prof = options.prof === true && !forcer;
+    const persister = !forcer && !prof;
     let etape = forcer === 'complet' ? 'complet' : forcer ? 'autorise' : lireEtape();
-    const jouerTutoriel = !!iconeLecteur && !forcer && (options.visite === true || (options.visite !== false && etape === ''));
+    const jouerTutoriel = !prof && !!iconeLecteur && !forcer && (options.visite === true || (options.visite !== false && etape === ''));
     // porte : menu à une ligne, en attendant la première mémoire (puis annonce du Lecteur)
-    const porte = !jouerTutoriel && !!iconeLecteur && options.visite !== false && etape === 'autorise';
+    const porte = !prof && !jouerTutoriel && !!iconeLecteur && options.visite !== false && etape === 'autorise';
     const lecteurPresent = jouerTutoriel || porte;
 
     // ENTREES : l'ordre d'ici est l'ordre du menu. Paramètres reste la dernière.
@@ -1990,7 +1993,7 @@
       lancer();
     }
     function lancer() { if (!arrete) interne = demarrerMenuSimpleInterne(idConteneur, options, callbacks, relancer); }
-    if (typeof options.visite !== 'boolean' && !visiteUrlForcee() && lireEtape() === '') verifierVisiteFaite().then(lancer, lancer);
+    if (!options.prof && typeof options.visite !== 'boolean' && !visiteUrlForcee() && lireEtape() === '') verifierVisiteFaite().then(lancer, lancer);
     else lancer();
     return { arreter: function () { arrete = true; if (interne) interne.arreter(); } };
   }

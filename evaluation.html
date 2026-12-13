@@ -180,7 +180,7 @@ h2 { margin: 0 0 8px; font-size: 1.05rem; }
 
     // --- Le professeur ---
     h += '<section class="carte" id="cartePro"><h2>Ce que le Lecteur ne peut pas faire seul</h2>' +
-      '<div class="lecteur">' + image('bek-examine_bouche-fermee_01-01.webp', '') + '<div class="bulle">Je lis le code, pas l’écriture libre. Alors, en coulisse, j’ai ajouté un onglet « Professeur » au menu principal, avec le nom de quelqu’un qui sait lire. Je suis un logiciel gratuit tout neuf : je fais beaucoup de choses, mais pas tout. Et puis, avoir besoin d’un humain, ça fait très sérieux.</div></div>';
+      '<div class="lecteur">' + image('bek-examine_bouche-fermee_01-01.webp', '') + '<div class="bulle">Je lis le code, pas l’écriture libre. Alors, en coulisse, j’ai ajouté la ligne « Cours privés » au menu principal, avec le nom de ' + (d.prof_prenom ? echapper(d.prof_prenom) : 'quelqu’un') + ', qui sait lire. Je suis un logiciel gratuit tout neuf : je fais beaucoup de choses, mais pas tout. Et puis, avoir besoin d’un humain, ça fait très sérieux.</div></div>';
     if (d.commentaire_prof) h += '<div class="note-prof"><b>Mot de ' + echapper(prof) + (d.commentaire_le ? ' · ' + echapper(date(d.commentaire_le)) : '') + '</b><br>' + echapper(d.commentaire_prof) + '</div>';
     if (validee) {
       h += '<div class="note-prof"><b>✔ Validé par ' + echapper(prof) + (dem.validee_le ? ' · ' + echapper(date(dem.validee_le)) : '') + '</b>' + (dem.commentaire_prof ? '<br>' + echapper(dem.commentaire_prof) : '') + '</div>';

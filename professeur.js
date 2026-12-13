@@ -616,18 +616,11 @@
       listeDemandes.innerHTML = demandes.map(function (d) {
         const ouverte = !!demandesOuvertes[d.id];
         const el = { id: d.eleve_id, prenom: d.prenom };
-        let corps = '';
-        if (ouverte) {
-          const ep = { epreuve_id: d.epreuve_id, resultats: d.resultats, bilan: d.bilan, termine_le: d.demandee_le, passations: 1, commentaire_prof: null };
-          epreuvesParEleve[d.eleve_id] = { etat: 'ok', lignes: [ep] };          // pour « Copier » et « Commentaire » (gestionnaire partagé)
-          corps = htmlEpreuve(el, ep) +
-            '<button type="button" class="kbp-bouton-action kbp-bouton-valider" data-demande-id="' + d.id + '">Valider ces r\u00e9ponses</button>' +
-            '<p class="kbp-message kbp-message-valid"></p>';
-        }
+        // la correction se fait réponse par réponse sur la page Évaluations (réponses libres seulement)
+        const corps = '<a class="kbp-bouton-action" style="text-decoration:none;text-align:center" href="evaluations-prof.html">Corriger les r\u00e9ponses libres</a>';
         return '<div class="kbp-fiche-eleve" data-demande-id="' + d.id + '">' +
           '<div class="kbp-fiche-entete"><p class="kbp-fiche-nom">' + echapper(d.prenom || 'Sans pr\u00e9nom') + '</p></div>' +
           '<p class="kbp-fiche-detail">' + echapper(EPREUVES[d.epreuve_id] || d.epreuve_id) + ' \u00b7 demand\u00e9e le ' + formaterDate(d.demandee_le) + '</p>' +
-          '<button type="button" class="kbp-bouton-resultats kbp-bouton-voir-demande" data-demande-id="' + d.id + '" aria-expanded="' + (ouverte ? 'true' : 'false') + '">' + (ouverte ? 'Masquer les r\u00e9ponses' : 'Lire les r\u00e9ponses') + '</button>' +
           (ouverte ? '<div class="kbp-resultats">' + corps + '</div>' : '') +
         '</div>';
       }).join('');

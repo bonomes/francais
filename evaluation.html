@@ -259,7 +259,7 @@ h2 { margin: 0 0 8px; font-size: 1.05rem; }
 };
   // Textes de la page : fr / en / es. Les autres langues affichent l'anglais (À TRADUIRE + relecture native).
   const TEXTES = {
- "fr": { "premier": "Premier résultat :", "abandon": "abandon",
+ "fr": { "cor_ok": "Réussi", "cor_revoir": "À revoir", "premier": "Premier résultat :", "abandon": "abandon",
   "titre": "Évaluation et résultats",
   "chargement": "Le Lecteur retrouve tes résultats…",
   "retour": "Retour aux mémoires",
@@ -300,7 +300,7 @@ h2 { margin: 0 0 8px; font-size: 1.05rem; }
   "erreur": "Impossible pour l’instant. Réessaie un peu plus tard.",
   "locale": "fr-CA"
  },
- "en": { "premier": "First result:", "abandon": "left partway",
+ "en": { "cor_ok": "Well done", "cor_revoir": "To review", "premier": "First result:", "abandon": "left partway",
   "titre": "Evaluation and results",
   "chargement": "The Reader is looking for your results…",
   "retour": "Back to the memories",
@@ -341,7 +341,7 @@ h2 { margin: 0 0 8px; font-size: 1.05rem; }
   "erreur": "Not possible right now. Please try again a little later.",
   "locale": "en-CA"
  },
- "es": { "premier": "Primer resultado:", "abandon": "abandonada",
+ "es": { "cor_ok": "Logrado", "cor_revoir": "Para repasar", "premier": "Primer resultado:", "abandon": "abandonada",
   "titre": "Evaluación y resultados",
   "chargement": "El Lector está buscando tus resultados…",
   "retour": "Volver a las memorias",
@@ -472,6 +472,9 @@ h2 { margin: 0 0 8px; font-size: 1.05rem; }
     h += '<section class="carte"><h2>' + echapper(t('par_question')) + '</h2>' + liste.map(function (r) {
       if (r.statut === 'libre' || r.type === 'libre') {
         const etat = validee ? ['ok', t('lue_par', { p: prof })] : (enAttente ? ['attente', t('attente_de', { p: prof })] : ['attente', t('attente_prof')]);
+        const cor = validee && dem.corrections ? dem.corrections[r.cle] : null;
+        if (cor) return '<div class="q ' + (cor.verdict === 'ok' ? 'ok' : 'non') + '"><div class="q-tete"><span>' + echapper(r.cle) + '</span><span class="puce ' + (cor.verdict === 'ok' ? 'ok' : 'non') + '">' + echapper(t(cor.verdict === 'ok' ? 'cor_ok' : 'cor_revoir')) + '</span></div>' +
+          '<p class="q-texte">' + echapper(r.question) + '</p><p class="q-rep">' + echapper(r.reponse || t('passee_rep')) + '</p>' + (cor.commentaire ? '<p class="q-attendu">' + echapper(cor.commentaire) + '</p>' : '') + '</div>';
         return '<div class="q ' + (validee ? 'ok' : 'attente') + '"><div class="q-tete"><span>' + echapper(r.cle) + '</span><span class="puce ' + etat[0] + '">' + etat[1] + '</span></div>' +
           '<p class="q-texte">' + echapper(r.question) + '</p><p class="q-rep">' + echapper(r.reponse || t('passee_rep')) + '</p></div>';
       }

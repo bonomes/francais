@@ -2171,7 +2171,8 @@
     menuSimpleActif = window.KebBekMenuSimple.demarrerMenuSimple('nouvelDemarrageContenu', {
       langue: langueActuelle,
       identite: identiteMenuSimple,
-      visite: opts.visite          // true = rejouer ; absent = seulement si jamais vue
+      visite: opts.visite,         // true = rejouer ; absent = seulement si jamais vue
+      prof: estProfesseur          // compte enseignant : menu entièrement débloqué
     }, {
       onMemoires: function () { window.location.href = 'memoires.html'; },
       onPrives: function () { window.location.href = 'cours-prives/'; },

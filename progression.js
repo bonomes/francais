@@ -733,6 +733,39 @@
     } catch (e) { console.warn('progression.js : demanderValidationEpreuve a échoué.', e); return { ok: false, raison: 'erreur' }; }
   }
 
+  // 🆕 (08-12-2026) ABANDON DE L'ÉPREUVE : quitter en cours d'épreuve est noté (journal serveur abandons_epreuve, jamais écrasé par une nouvelle passation ; le professeur voit le nombre dans la fiche).
+  //   enregistrerAbandonEpreuve(epreuveId, { motif: 'quitter' | 'fermeture', repondues, total, resultats }) → true / false. Compte seulement (un invité n'a pas de professeur : false). Ne lève jamais.
+  async function enregistrerAbandonEpreuve(epreuveId, info) {
+    if (!sessionActuelle || !profilActifId || !clientSupabase) return false;
+    info = info || {};
+    try {
+      const { data, error } = await clientSupabase.rpc('enregistrer_abandon_epreuve', {
+        p_eleve_id: profilActifId, p_epreuve_id: epreuveId, p_motif: info.motif === 'fermeture' ? 'fermeture' : 'quitter',
+        p_repondues: info.repondues != null ? info.repondues : 0, p_total: info.total != null ? info.total : 0,
+        p_resultats: Array.isArray(info.resultats) ? info.resultats : []
+      });
+      if (error) { console.warn('progression.js : enregistrerAbandonEpreuve refusé.', error); return false; }
+      return data === true;
+    } catch (e) { console.warn('progression.js : enregistrerAbandonEpreuve a échoué.', e); return false; }
+  }
+
+  // 🆕 (08-12-2026) SIGNALEMENT : un élève avec un abonnement actif signale une réponse qui devrait être acceptée, un enregistrement qui ne correspond pas, ou autre chose.
+  //   envoyerSignalement({ epreuve, cle, type: 'reponse' | 'enregistrement' | 'autre', question, reponse, attendu, message, langue }) → { ok: bool, raison: 'invite' | 'pas_abonne' | 'expire' | 'limite' | 'erreur' }
+  async function envoyerSignalement(info) {
+    if (!sessionActuelle || !profilActifId || !clientSupabase) return { ok: false, raison: 'invite' };
+    info = info || {};
+    try {
+      const { data, error } = await clientSupabase.rpc('envoyer_signalement', {
+        p_eleve_id: profilActifId, p_epreuve_id: info.epreuve || '', p_cle: info.cle || null, p_type: info.type || 'autre',
+        p_question: info.question || null, p_reponse: info.reponse || null, p_attendu: info.attendu || null,
+        p_message: info.message || null, p_langue: info.langue || null
+      });
+      if (error) { console.warn('progression.js : envoyerSignalement refusé.', error); return { ok: false, raison: 'erreur' }; }
+      if (data && typeof data === 'object') return data;
+      return { ok: false, raison: 'erreur' };
+    } catch (e) { console.warn('progression.js : envoyerSignalement a échoué.', e); return { ok: false, raison: 'erreur' }; }
+  }
+
   // À appeler juste après un creerProfil() réussi (déjà chaîné depuis migrerPositionsLeconInviteVersCompte, donc rien à changer dans les pages).
   async function migrerEpreuvesInviteVersCompte(eleveId) {
     const locales = epreuvesInviteLocales();
@@ -957,6 +990,8 @@
     migrerPersonnageInviteVersCompte,
     lireAssistance,
     demanderValidationEpreuve,
+    enregistrerAbandonEpreuve,
+    envoyerSignalement,
     enregistrerPositionLecon,
     lirePositionLecon,
     effacerPositionLecon,

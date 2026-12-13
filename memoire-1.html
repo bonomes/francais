@@ -99,7 +99,7 @@
     const dossier = {
       date: new Date().toISOString(),
       resultats: Array.isArray(brut) ? brut : Object.keys(brut || {}).map(function (k) { return brut[k]; }),
-      bilan: (info && info.bilan) ? Object.assign({}, info.bilan, { version: info.versionContenu || 1 }, info.evaluation ? { taux: info.evaluation.taux, niveau: info.evaluation.niveau } : {}) : null      // 🆕 version du contenu de l'épreuve, dans le bilan (jsonb) : pas de changement côté base
+      bilan: (info && info.bilan) ? Object.assign({}, info.bilan, { version: info.versionContenu || 1 }, info.evaluation ? { taux: info.evaluation.taux, niveau: info.evaluation.niveau, sections: info.evaluation.sections || [] } : {}) : null      // 🆕 version du contenu de l'épreuve, dans le bilan (jsonb) : pas de changement côté base
     };
     try { localStorage.setItem(CLE_EPREUVE_LOCALE, JSON.stringify(dossier)); } catch (e) {}
     // 🆕 (08-11-2026) Copie dans le compte (table resultats_epreuves, RPC enregistrer_epreuve) : l'enseignant lié la lit depuis l'écran Mode professeur.

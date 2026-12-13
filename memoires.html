@@ -172,6 +172,7 @@ h1 { margin: 0; font-size: clamp(1.9rem, 6vw, 2.6rem); font-weight: 800; }
 }
 .bouton:hover { transform: translateY(-2px); }
 .bouton:active { transform: translateY(3px); box-shadow: 0 0 0 0 var(--brun-fonce); }
+.bouton-eval { margin-top: 10px; background: #fff; color: var(--brun-fonce); border: 2px solid var(--peche); box-shadow: 0 4px 0 0 var(--peche); }
 .bouton:disabled { background: #D9CFC6; color: #8A7364; box-shadow: 0 4px 0 0 #B9AB9F; cursor: default; transform: none; }
 .indice { margin: 8px 0 0; text-align: center; font-size: .86rem; color: var(--brun-clair); font-weight: 600; }
 
@@ -322,6 +323,7 @@ header, .chemin { position: relative; z-index: 1; }
   <details class="programme" id="pProgramme"><summary id="pProgrammeTitre"></summary><div class="programme-liste" id="pProgrammeListe"></div></details>
   <div class="fichiers" id="pFichiers"></div>
   <button type="button" class="bouton" id="pBouton"></button>
+  <button type="button" class="bouton bouton-eval" id="pEval" style="display:none"></button>
   <p class="indice" id="pIndice"></p>
 </aside>
 
@@ -342,7 +344,7 @@ header, .chemin { position: relative; z-index: 1; }
     kloe: { nom: 'Kloé', couleur: '#E8B04A', img: null, pale: '#F8E6BF' }
   };
   const MEMOIRES = [
-    { id: 'm1', titre: 'Première mémoire', teaser: 'Tout commence ici…', motif: 'etoile', teintes: ['#FFE3CF', '#F6C2A4'], page: 'memoire-1.html',
+    { id: 'm1', titre: 'Première mémoire', teaser: 'Tout commence ici…', motif: 'etoile', teintes: ['#FFE3CF', '#F6C2A4'], page: 'memoire-1.html', evaluation: 'evaluation.html?m=m1',   // 🆕 (13-12-2026) « Évaluation et résultats » : visible quand la mémoire est terminée
       // 🆕 Version intérimaire (à finaliser quand toutes les leçons seront faites). Volontairement sans prénom : le personnage varie selon le choix de l'élève.
       resume: 'Un souvenir est abîmé : il n’en reste que des morceaux. Fragment après fragment, tu retrouves tes premières phrases en français : dire ce que tu manges, ce que tu regardes, ce que tu aimes. À la fin, tu répares seul le souvenir.',
       // 🆕 Au programme (dérivé des fragments construits ; à mettre à jour à chaque nouveau fragment)
@@ -399,7 +401,7 @@ header, .chemin { position: relative; z-index: 1; }
     sousTitre: 'Choisis une mémoire', commencer: 'Commencer', continuer: 'Continuer', fragmentSur: 'Fragment {k} sur {n}', revoir: 'Revoir', verrouille: 'Termine la mémoire précédente pour l’ouvrir.',
     preparation: 'Cette mémoire est encore en préparation ✏️', avec: 'Avec', mystere: 'Quelqu’un de mystérieux',
     programme: 'Fragments et vocabulaire', rappel: 'Pour réviser\u00a0:', legende: 'm. = masculin · f. = féminin',
-    repeter: 'Répéter', recupere: 'récupéré', titrePage: 'Mémoires', retour: 'Retour', fermer: 'Fermer', etatVerrouille: 'verrouillée', etatTermine: 'terminée'
+    repeter: 'Répéter', evaluation: 'Évaluation et résultats', recupere: 'récupéré', titrePage: 'Mémoires', retour: 'Retour', fermer: 'Fermer', etatVerrouille: 'verrouillée', etatTermine: 'terminée'
   };
   // 🆕 (07-11-2026) Langue : localStorage « kebbek_langue » (comme sequence-m1.js). Textes : memoires-textes.js ; repli : anglais, puis français (ci-dessus).
   const langue = (function () { try { return localStorage.getItem('kebbek_langue') || 'fr'; } catch (e) { return 'fr'; } })();
@@ -464,7 +466,7 @@ header, .chemin { position: relative; z-index: 1; }
     qui: document.getElementById('pQui'), titre: document.getElementById('pTitre'), resume: document.getElementById('pResume'),
     notions: document.getElementById('pNotions'), programme: document.getElementById('pProgramme'),
     programmeTitre: document.getElementById('pProgrammeTitre'), programmeListe: document.getElementById('pProgrammeListe'),
-    fichiers: document.getElementById('pFichiers'), bouton: document.getElementById('pBouton'), indice: document.getElementById('pIndice')
+    fichiers: document.getElementById('pFichiers'), bouton: document.getElementById('pBouton'), eval: document.getElementById('pEval'), indice: document.getElementById('pIndice')
   };
   document.getElementById('sousTitre').textContent = T.sousTitre;
   let choisie = null;
@@ -680,6 +682,11 @@ header, .chemin { position: relative; z-index: 1; }
       if (m.page) window.location.href = m.page;
       else el.indice.textContent = T.preparation;
     };
+    // 🆕 « Évaluation et résultats » : le verdict du Lecteur, question par question, et ce qui attend un professeur
+    const aEval = etat === 'complete' && !!m.evaluation;
+    el.eval.style.display = aEval ? '' : 'none';
+    el.eval.textContent = T.evaluation;
+    el.eval.onclick = function () { if (m.evaluation) window.location.href = m.evaluation; };
     el.indice.textContent = verrouillee ? T.verrouille : (enCours ? T.fragmentSur.replace('{k}', Math.min(nbFaits + 1, frs.length)).replace('{n}', frs.length) : '');
     panneau.classList.add('ouvert');
     ajusterPersonnages();

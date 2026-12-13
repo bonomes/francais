@@ -1864,6 +1864,7 @@
             '</div>';
           }).join('') +
         '</div>' +
+        '<div class="mns-entraide"></div>' +      // accord « entraide entre professeurs » (entraide-accord.js)
         '<div class="lect-boutons"><button type="button" class="lect-btn mns-param-fermer">' + echapper(T('fermer')) + '</button></div>',
         'mns-carte-param');
       f.carte.setAttribute('aria-labelledby', 'mnsParamTitre');
@@ -1876,6 +1877,14 @@
       document.addEventListener('keydown', surTouche);
       f.carte.querySelector('.mns-param-fermer').addEventListener('click', fermerParametres);
       f.voile.addEventListener('click', function (e) { if (e.target === f.voile) fermerParametres(); });
+
+      // — Entraide entre professeurs : seulement pour un compte avec profil, et si le serveur répond —
+      const entraide = f.carte.querySelector('.mns-entraide');
+      if (window.KebBekEntraide) {
+        Promise.resolve(window.KebBekEntraide.lire()).then(function (etat) {
+          if (etat && etat.ok) window.KebBekEntraide.monterReglage(entraide);
+        }).catch(function () {});
+      }
 
       // — Son (vrai) —
       const son = ligne('son');

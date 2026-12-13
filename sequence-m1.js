@@ -6524,7 +6524,7 @@
     // statut : 'ok' | 'presque' (accent ou apostrophe seuls) | 'partiel' | 'non' | 'libre' (jamais notée) | 'passe'.
     const resultats = options._partage || {};      // partagé avec la scène reconstruite après un retour en arrière
     function noter(cle, type, question, reponse, statut, extra) {
-      const r = Object.assign({ cle: cle, type: type, question: String(question == null ? '' : question).replace(/\*/g, ''), reponse: reponse, statut: statut }, extra || {});   // * = mot clé de la consigne : pas dans les résultats
+      const r = Object.assign({ cle: cle, type: type, question: String(question == null ? '' : question).replace(/\*/g, ''), reponse: reponse, statut: statut, audio: null }, extra || {});   // 🆕 v44 : « audio » est réservé pour l'oral (réponse enregistrée) : toujours null pour l'instant (il part avec les résultats, quelques octets par question)   // * = mot clé de la consigne : pas dans les résultats
       resultats[cle] = r;
       if (typeof callbacks.onResultat === 'function') {
         try { callbacks.onResultat(JSON.parse(JSON.stringify(r))); } catch (e) { console.warn('onResultat a échoué.', e); }

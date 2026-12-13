@@ -38,6 +38,7 @@
   const CLE_F5_LOCAL = 'kebbek_m1_f5';             // la RÉPARATION (fragment 5) terminée
   const CLE_F6_LOCAL = 'kebbek_m1_f6';             // 🆕 l'ÉPREUVE (fragment 6) terminée : c'est elle qui termine la mémoire
   const CLE_EPREUVE_LOCALE = 'kebbek_m1_epreuve';  // 🆕 résultats de l'épreuve : { date, resultats, bilan } (la dernière passation, sur cet appareil)
+  const CLE_EPREUVE_EN_COURS = 'kebbek_m1_epreuve_en_cours';   // 🆕 (08-12-2026) posé au début de l'épreuve, effacé à la fin ou si l'élève quitte avec confirmation : s'il est encore là au prochain début, l'épreuve a été abandonnée sans « Quitter » (page fermée, rechargée…)
   const CLE_POSITION_LOCALE = 'kebbek_m1_position';  // 🆕 { fragment, segment } : où l'élève s'est arrêté (quitter et continuer plus tard)
   const prog = window.KebBekProgression || null;
   const params = new URLSearchParams(window.location.search);
@@ -114,15 +115,31 @@
     try { if (prog && prog.enregistrerEpreuve) return Promise.resolve(prog.enregistrerEpreuve('m1_epreuve', liste, dossier.bilan)).catch(function () { return false; }); } catch (e) {}
     return Promise.resolve(false);
   }
+  // 🆕 (08-12-2026) Abandons de l'épreuve : « Quitter » confirmé (callbacks.onAbandon) ou épreuve interrompue sans confirmation (drapeau ci-dessus). Compte serveur (journal) : un compte avec profil seulement.
+  function enregistrerAbandon(info) {
+    try { localStorage.removeItem(CLE_EPREUVE_EN_COURS); } catch (e) {}
+    try { if (prog && prog.enregistrerAbandonEpreuve) return Promise.resolve(prog.enregistrerAbandonEpreuve('m1_epreuve', info)).catch(function () { return false; }); } catch (e) {}
+    return Promise.resolve(false);
+  }
   function lancerFragment(n, reprendreA) {
     if (instance) { try { instance.arreter(); } catch (e) {} }
     if (n === 6) resultatsEpreuve = [];
-    instance = window.KebBekM1.demarrer('memoire', { fragment: n, suite: n < DERNIER, reprendreA: reprendreA || 0 }, {
+    if (n === 6 && !seul) {
+      let interrompue = false;
+      try { interrompue = !!localStorage.getItem(CLE_EPREUVE_EN_COURS); } catch (e) {}
+      if (interrompue) enregistrerAbandon({ motif: 'fermeture', repondues: 0, total: 0, resultats: [] });
+      try { localStorage.setItem(CLE_EPREUVE_EN_COURS, String(Date.now())); } catch (e) {}
+    }
+    instance = window.KebBekM1.demarrer('memoire', { fragment: n, suite: n < DERNIER, reprendreA: reprendreA || 0, seul: seul }, {
+      onAbandon: function (info) { return enregistrerAbandon(info); },
+      onDemandeValidation: function (info) { return (prog && prog.demanderValidationEpreuve) ? prog.demanderValidationEpreuve(info.epreuve, info.resultats, info.bilan) : { ok: false, raison: 'invite' }; },   // 🆕 bouton « Demander la validation par un professeur »
+      onSignalement: function (info) { return (prog && prog.envoyerSignalement) ? prog.envoyerSignalement(info) : { ok: false, raison: 'invite' }; },
       onPosition: function (p) { if (!seul && p.fragment !== 6) ecrirePosition(p); },
       onResultat: function (r) { if (n === 6 && !seul) resultatsEpreuve.push(r); },
       onTermine: async function (info) {
         if (seul) { versMemoires(); return; }       // 🆕 répétition d'un seul fragment : on ne chaîne pas, on ne touche à rien
         effacerPosition();                        // le fragment est fini : le suivant recommence à son introduction
+        if (n === 6) { try { localStorage.removeItem(CLE_EPREUVE_EN_COURS); } catch (e) {} }
         const ecrireEpreuve = (n === 6) ? gardeEpreuve(info) : Promise.resolve(false);
         if (n < DERNIER) {
           marquer(CLES_LOCALES[n]);

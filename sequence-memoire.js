@@ -229,7 +229,7 @@
       sonBouton: 'Son',
       astuceClavier: 'Astuce\u00a0: tu peux aussi taper les mots au clavier.',
       aideBouton: 'Le Lecteur\u00a0: aide',
-      aideInviteTactile: 'Touche-moi si tu ne comprends pas quelque chose\u00a0!',
+      aideInviteTactile: 'Appuie sur moi si tu ne comprends pas quelque chose\u00a0!',
       aideInviteSouris: 'Clique sur moi si tu ne comprends pas quelque chose\u00a0!',
       aideTitre: 'Le Lecteur t\u2019explique',
       aideMots: 'Les mots de cette m\u00e9moire',

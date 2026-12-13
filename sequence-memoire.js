@@ -2557,7 +2557,7 @@
         }
         await rencontreB();                       // « veux-tu m'aider ? », le hochement, la demande d'autorisation
         if (arrete) return;
-        if (aConfirmee && !avecCompte) return;    // sans onCompte : onIdentiteConfirmee prend la suite, comme avant
+        if (aConfirmee && !avecCompte && options.compte !== false) return;    // sans onCompte : onIdentiteConfirmee prend la suite, comme avant ; compte: false → onTermine
         if (avecCompte) {
           await attendre(500);
           if (arrete) return;

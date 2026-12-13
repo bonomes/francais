@@ -118,6 +118,7 @@
       '<div class="kbp-carte">' +
         '<div class="kbp-entete">' +
           '<h2 class="kbp-titre">Mode professeur</h2>' +
+          '<a class="kbp-bouton-retour" style="text-decoration:none" href="evaluations-prof.html">\u00c9valuations</a>' +
           '<button type="button" class="kbp-bouton-retour" id="kbpBtnRetour">&larr; Retour</button>' +
         '</div>' +
 

@@ -1,6 +1,6 @@
 // entraide-accord.js — l'ACCORD de l'élève pour l'entraide entre professeurs (13-12-2026).
 // Deux usages :
-//   1) RÉGLAGES : KebBekEntraide.monterReglage(element)  → affiche l'interrupteur « Entraide entre professeurs » dans l'écran des réglages.
+//   1) RÉGLAGES : KebBekEntraide.monterReglage(element, langue)  → affiche la ligne « Entraide entre professeurs » dans l'écran des réglages.
 //   2) PREMIÈRE FOIS : await KebBekEntraide.demanderSiPremiereFois() → si l'élève n'a jamais répondu, pose la question (fenêtre claire) ; renvoie true / false / null (« plus tard »).
 // Dépend de progression.js (lireAccordEntraide / definirAccordEntraide). Textes : fr / en / es (anglais ailleurs — à traduire, relecture native requise).
 (function () {
@@ -9,11 +9,11 @@
   let L = 'fr'; try { const l = localStorage.getItem('kebbek_langue'); if (LANGUES.indexOf(l) >= 0) L = l; } catch (e) {}
   const TX = {
     fr: { titre: 'Entraide entre professeurs', texte: 'Si ton professeur est occupé, il peut demander l’aide d’un autre professeur de la communauté. Cette personne verrait ton prénom, l’évaluation et tes réponses — jamais ton courriel. Tu peux changer d’avis quand tu veux.',
-      oui: 'Oui, j’accepte', non: 'Non, seulement mon professeur', plus_tard: 'Plus tard', actif: 'Accepté', inactif: 'Refusé', jamais: 'Pas encore choisi', interrupteur: 'Autoriser l’entraide entre professeurs', erreur: 'Impossible d’enregistrer pour l’instant.', invite: 'Crée un compte pour choisir.' },
+      autoriser: 'Autoriser', retirer: 'Retirer', aide: 'En savoir plus', oui: 'Oui, j’accepte', non: 'Non, seulement mon professeur', plus_tard: 'Plus tard', actif: 'Accepté', inactif: 'Refusé', jamais: 'Pas encore choisi', interrupteur: 'Autoriser l’entraide entre professeurs', erreur: 'Impossible d’enregistrer pour l’instant.', invite: 'Crée un compte pour choisir.' },
     en: { titre: 'Teachers helping teachers', texte: 'If your teacher is busy, they can ask another teacher in the community for help. That person would see your first name, the evaluation and your answers — never your email. You can change your mind at any time.',
-      oui: 'Yes, I agree', non: 'No, only my teacher', plus_tard: 'Later', actif: 'Accepted', inactif: 'Declined', jamais: 'Not chosen yet', interrupteur: 'Allow teachers to help each other', erreur: 'Could not save right now.', invite: 'Create an account to choose.' },
+      autoriser: 'Allow', retirer: 'Turn off', aide: 'Learn more', oui: 'Yes, I agree', non: 'No, only my teacher', plus_tard: 'Later', actif: 'Accepted', inactif: 'Declined', jamais: 'Not chosen yet', interrupteur: 'Allow teachers to help each other', erreur: 'Could not save right now.', invite: 'Create an account to choose.' },
     es: { titre: 'Ayuda entre profesores', texte: 'Si tu profesor está ocupado, puede pedir ayuda a otro profesor de la comunidad. Esa persona vería tu nombre, la evaluación y tus respuestas, nunca tu correo. Puedes cambiar de opinión cuando quieras.',
-      oui: 'Sí, acepto', non: 'No, solo mi profesor', plus_tard: 'Más tarde', actif: 'Aceptado', inactif: 'Rechazado', jamais: 'Aún sin elegir', interrupteur: 'Permitir la ayuda entre profesores', erreur: 'No se pudo guardar por ahora.', invite: 'Crea una cuenta para elegir.' }
+      autoriser: 'Permitir', retirer: 'Retirar', aide: 'Más información', oui: 'Sí, acepto', non: 'No, solo mi profesor', plus_tard: 'Más tarde', actif: 'Aceptado', inactif: 'Rechazado', jamais: 'Aún sin elegir', interrupteur: 'Permitir la ayuda entre profesores', erreur: 'No se pudo guardar por ahora.', invite: 'Crea una cuenta para elegir.' }
   };
   const t = function (c) { return (TX[L] || TX.en)[c] || TX.en[c] || c; };
   const prog = function () { return window.KebBekProgression || null; };
@@ -24,21 +24,38 @@
   async function lire() { try { return prog() && prog().lireAccordEntraide ? await prog().lireAccordEntraide() : { ok: false, accord: null }; } catch (e) { return { ok: false, accord: null }; } }
   async function ecrire(v) { try { return prog() && prog().definirAccordEntraide ? await prog().definirAccordEntraide(v) : { ok: false }; } catch (e) { return { ok: false }; } }
 
-  // 1) RÉGLAGES
-  async function monterReglage(el) {
+  // 1) RÉGLAGES : une ligne comme les autres (classes de sequence-menu.css), avec (?) pour l'explication.
+  // langue : celle du menu ; sans traduction, anglais.
+  async function monterReglage(el, langue) {
     if (!el) return;
+    const tr = function (c) { return (TX[langue || L] || TX.en)[c] || TX.en[c]; };
     const etat = await lire();
-    if (!etat.ok) { el.innerHTML = '<p style="' + style + 'font-size:.9rem;">' + esc(t('invite')) + '</p>'; return; }
-    function dessiner(accord, msg) {
-      el.innerHTML = '<div style="' + style + '"><h3 style="margin:0 0 6px;font-size:1.05rem;">' + esc(t('titre')) + '</h3><p style="margin:0 0 10px;font-size:.9rem;line-height:1.35;">' + esc(t('texte')) + '</p>' +
-        '<label style="display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;"><input type="checkbox" id="kbEntraideCase" style="width:22px;height:22px;"' + (accord === true ? ' checked' : '') + '> ' + esc(t('interrupteur')) + '</label>' +
-        '<p id="kbEntraideEtat" role="status" style="margin:6px 0 0;font-size:.82rem;color:' + (msg ? '#b0402c' : '#8A7364') + ';">' + esc(msg || (accord === true ? t('actif') : (accord === false ? t('inactif') : t('jamais')))) + '</p></div>';
-      el.querySelector('#kbEntraideCase').addEventListener('change', async function (ev) {
-        const voulu = ev.target.checked, r = await ecrire(voulu);
-        dessiner(r && r.ok ? voulu : !voulu, r && r.ok ? '' : t('erreur'));
-      });
+    if (!etat.ok) return;
+    let accord = etat.accord;
+    el.innerHTML = '<div class="mns-reglage mns-reglage-aide">' +
+      '<div class="mns-reglage-info"><span class="mns-reglage-nom">' + esc(tr('titre')) +
+      ' <button type="button" class="mns-aide-btn" aria-expanded="false" aria-controls="kbEntraideAide" aria-label="' + esc(tr('aide')) + '">?</button></span>' +
+      '<span class="mns-reglage-etat" role="status"></span></div>' +
+      '<button type="button" class="lect-btn lect-btn-clair mns-reglage-btn"></button>' +
+      '<p class="mns-aide-texte" id="kbEntraideAide" hidden>' + esc(tr('texte')) + '</p></div>';
+    const etatEl = el.querySelector('.mns-reglage-etat'), btnEl = el.querySelector('.mns-reglage-btn'),
+      aide = el.querySelector('.mns-aide-btn'), texte = el.querySelector('.mns-aide-texte');
+    function dessiner(erreur) {
+      etatEl.textContent = erreur ? tr('erreur') : (accord === true ? tr('actif') : (accord === false ? tr('inactif') : tr('jamais')));
+      btnEl.textContent = accord === true ? tr('retirer') : tr('autoriser');
     }
-    dessiner(etat.accord);
+    aide.addEventListener('click', function () {
+      texte.hidden = !texte.hidden;
+      aide.setAttribute('aria-expanded', String(!texte.hidden));
+    });
+    btnEl.addEventListener('click', async function () {
+      btnEl.disabled = true;
+      const voulu = accord !== true, r = await ecrire(voulu);
+      if (r && r.ok) accord = voulu;
+      btnEl.disabled = false;
+      dessiner(!(r && r.ok));
+    });
+    dessiner(false);
   }
 
   // 2) PREMIÈRE FOIS : renvoie true / false / null

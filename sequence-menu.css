@@ -299,3 +299,7 @@
 .mns-langue.mns-langue-erreur-active .mns-langue-erreur { opacity: 1; }
 @media (max-width: 520px) { .mns-grille-langues { grid-template-columns: repeat(3, 1fr); max-height: 52dvh; } }
 @media (max-width: 340px) { .mns-grille-langues { grid-template-columns: repeat(2, 1fr); } }
+
+/* Paramètres : la fenêtre défile si elle dépasse l'écran ; accord « entraide » */
+.mns-carte-param { max-height: 100%; overflow-y: auto; }
+.mns-entraide:not(:empty) { margin-bottom: 16px; }

@@ -1785,12 +1785,14 @@
   // change rien à l'affichage) — l'écran-titre continue de jouer tel
   // quel dans tous les cas, non touché ici (choix délibéré de Raphaël,
   // voir note plus haut).
-  (async function verifierReconnexionAutomatique() {
-    if (!window.KebBekProgression) return;
-    const session = await KebBekProgression.restaurerSessionEtProfil();
-    if (session) {
-      allerAuMenuPrincipal('retour');
-    }
+  const sessionAuDemarrage = (async function verifierReconnexionAutomatique() {
+    if (!window.KebBekProgression) return null;
+    try {
+      const session = await KebBekProgression.restaurerSessionEtProfil();
+      // le menu est lancé à part : une erreur dans son affichage ne doit pas faire revenir la lettre
+      if (session) setTimeout(function () { allerAuMenuPrincipal('retour'); }, 0);
+      return session;
+    } catch (e) { console.warn('Reconnexion impossible.', e); return null; }
   })();
 
   // ================================================================
@@ -3273,7 +3275,12 @@
     // au bout du délai, comme avant.
     const couvertureNouvelAccueil = document.getElementById('nouvelDemarrage');
     if (couvertureNouvelAccueil) couvertureNouvelAccueil.style.display = 'flex';
-    setTimeout(demarrerNouvelAccueilTeleversement, 1600 + 500);
+    // 🆕 Un compte déjà connecté (ex. professeur en fenêtre privée, sans langue mémorisée) ne revoit pas la lettre.
+    const attenteEcranTitre = new Promise(function (resolve) { setTimeout(resolve, 1600 + 500); });
+    Promise.all([sessionAuDemarrage, attenteEcranTitre]).then(function (valeurs) {
+      if (valeurs[0] && !forcerNouvelAccueilDev) return;   // le menu occupe déjà ce conteneur
+      demarrerNouvelAccueilTeleversement();
+    });
   }
 </script>
 

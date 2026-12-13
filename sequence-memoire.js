@@ -198,20 +198,24 @@
     fr: {
       sens_je: 'moi', sens_parle: '(moi) parler', sens_francais: 'la langue fran\u00e7aise', sens_parles: '(toi) parler',
       bekFin: '\u2026mais c\u2019est tout ce dont je me souviens.',
-      lecteurFin: 'Il doit y en avoir d\u2019autres\u2026 Je peux t\u2019aider \u00e0 les retrouver.',
+      lecteurFin: 'Pauvre tr\u00e9sor, compl\u00e8tement d\u00e9rout\u00e9e. Ses fichiers identitaires ont s\u00fbrement un probl\u00e8me.',
       // 🆕 Rencontre avec le Lecteur — rendu vivant par langue (pas de traduction littérale)
-      rencBekQuoi: 'C\u2019est quoi, \u00e7a\u00a0?',
+      rencBekQuoi: 'Ouah\u00a0! Qu\u2019est-ce que c\u2019est\u00a0?',
       rencPensee: 'Une IA, je suppose\u00a0?',
-      rencLect1: 'Salut Bek, je me pr\u00e9sente\u00a0: je suis le Lecteur.',
-      rencLect2: 'Je peux t\u2019aider \u00e0 retrouver et \u00e0 reconstruire tes m\u00e9moires.',
-      rencLect3: 'J\u2019ai besoin d\u2019un humain pour r\u00e9aliser certaines de ces t\u00e2ches.',
-      rencLect4: 'Humain, veux-tu nous aider\u00a0?',
-      rencReponse: 'J\u2019imagine que je n\u2019ai pas le choix\u00a0!',
+      rencLect1: 'Salut Bek, d\u2019o\u00f9 je viens, on m\u2019appelle le Lecteur.',
+      rencLect2: 'On vient de r\u00e9parer un de tes fichiers m\u00e9moire. \u00c0 premi\u00e8re vue, il y en a s\u00fbrement d\u2019autres qui sont bris\u00e9s.',
+      rencLect3: 'Si tu veux, avec l\u2019assistance d\u2019un humain, on peut regarder \u00e7a ensemble.',
+      rencLect4: 'Donc, veux-tu m\u2019aider \u00e0 r\u00e9parer Bek\u00a0?',
+      rencReponse: 'On dirait que je n\u2019ai pas trop le choix.',
       rencRecapGarcon: 'Il s\u2019appelle {nom}, c\u2019est un gar\u00e7on.',
       rencRecapFille: 'Elle s\u2019appelle {nom}, c\u2019est une fille.',
       rencRecapHomme: 'Il s\u2019appelle {nom}, c\u2019est un homme.',
       rencRecapFemme: 'Elle s\u2019appelle {nom}, c\u2019est une femme.',
-      rencLect5: 'C\u2019est vrai\u00a0? Tu confirmes\u00a0?',
+      rencLect5: 'Humain, tu confirmes\u00a0?',
+      rencBekHumain: 'Un humain\u00a0? Je viens d\u2019en rencontrer un\u00a0!',
+      rencBekOui: 'Oui.',
+      rencLect6: 'Bek, je vais essayer de comprendre ce qui s\u2019est pass\u00e9. Fais-tu confiance \u00e0 cet humain avec tes fichiers\u00a0?',
+      rencLect7: 'Tr\u00e8s bien. Humain, les fichiers sont sous ta garde. J\u2019ai besoin de ton autorisation pour qu\u2019on travaille efficacement ensemble.',
       fenTitre: 'V\u00e9rification des informations',
       fenPrenom: 'Pr\u00e9nom',
       fenConfirmer: 'Confirmer',
@@ -239,20 +243,24 @@
     en: {
       sens_je: 'I', sens_parle: '(I) speak', sens_francais: 'French', sens_parles: '(you) speak',
       bekFin: '\u2026but that\u2019s all I remember.',
-      lecteurFin: 'There must be more\u2026 I can help you find them.',
+      lecteurFin: 'Poor thing, completely lost. Something must be wrong with her identity files.',
       // 🆕 Rencontre avec le Lecteur — rendu vivant par langue (pas de traduction littérale)
-      rencBekQuoi: 'What\u2019s that?!',
+      rencBekQuoi: 'Whoa! What is that?!',
       rencPensee: 'An AI, I guess?',
-      rencLect1: 'Hi Bek, let me introduce myself: I\u2019m the Reader.',
-      rencLect2: 'I can help you find and rebuild your memories.',
-      rencLect3: 'I need a human to do some of these tasks.',
-      rencLect4: 'Human, will you help us?',
-      rencReponse: 'I guess I don\u2019t have a choice!',
+      rencLect1: 'Hi Bek! Where I come from, they call me the Reader.',
+      rencLect2: 'We just repaired one of your memory files. At first glance, there must be others that are broken.',
+      rencLect3: 'If you like, with a human\u2019s help, we can look into it together.',
+      rencLect4: 'So, will you help me repair Bek?',
+      rencReponse: 'Looks like I don\u2019t have much choice.',
       rencRecapGarcon: 'His name is {nom}, and he\u2019s a boy.',
       rencRecapFille: 'Her name is {nom}, and she\u2019s a girl.',
       rencRecapHomme: 'His name is {nom}, and he\u2019s a man.',
       rencRecapFemme: 'Her name is {nom}, and she\u2019s a woman.',
-      rencLect5: 'Is that true? Can you confirm?',
+      rencLect5: 'Human, do you confirm?',
+      rencBekHumain: 'A human? I just met one!',
+      rencBekOui: 'Yes.',
+      rencLect6: 'Bek, I\u2019m going to try to understand what happened. Do you trust this human with your files?',
+      rencLect7: 'Very well. Human, the files are in your care. I need your permission so we can work together efficiently.',
       fenTitre: 'Check your details',
       fenPrenom: 'First name',
       fenConfirmer: 'Confirm',
@@ -280,13 +288,10 @@
     es: {
       sens_je: 'yo', sens_parle: '(yo) hablo', sens_francais: 'franc\u00e9s', sens_parles: '(t\u00fa) hablas',
       bekFin: '\u2026pero eso es todo lo que recuerdo.',
-      lecteurFin: 'Debe de haber m\u00e1s\u2026 Puedo ayudarte a encontrarlos.',
       // 🆕 Rencontre avec le Lecteur — rendu vivant par langue (pas de traduction littérale)
       rencBekQuoi: '\u00bfY eso qu\u00e9 es?',
       rencPensee: '\u00bfUna IA, supongo?',
       rencLect1: '\u00a1Hola, Bek! Me presento: soy el Lector.',
-      rencLect2: 'Puedo ayudarte a encontrar y reconstruir tus recuerdos.',
-      rencLect3: 'Necesito a un humano para hacer algunas de estas tareas.',
       rencLect4: 'Humano, \u00bfquieres ayudarnos?',
       rencReponse: 'Parece que no me queda otra\u2026',
       rencRecapGarcon: 'Se llama {nom}, es un chico.',
@@ -321,13 +326,10 @@
     it: {
       sens_je: 'io', sens_parle: '(io) parlo', sens_francais: 'francese', sens_parles: '(tu) parli',
       bekFin: '\u2026ma \u00e8 tutto quello che ricordo.',
-      lecteurFin: 'Ce ne devono essere altri\u2026 Posso aiutarti a ritrovarli.',
       // 🆕 Rencontre avec le Lecteur — rendu vivant par langue (pas de traduction littérale)
       rencBekQuoi: 'Che cos\u2019\u00e8 quello?',
       rencPensee: 'Un\u2019IA, immagino?',
       rencLect1: 'Ciao Bek, mi presento: sono il Lettore.',
-      rencLect2: 'Posso aiutarti a ritrovare e ricostruire i tuoi ricordi.',
-      rencLect3: 'Mi serve un umano per svolgere alcune di queste attivit\u00e0.',
       rencLect4: 'Umano, ci vuoi aiutare?',
       rencReponse: 'A quanto pare non ho molta scelta\u2026',
       rencRecapGarcon: 'Si chiama {nom}, \u00e8 un ragazzo.',
@@ -362,13 +364,10 @@
     pt: {
       sens_je: 'eu', sens_parle: '(eu) falo', sens_francais: 'franc\u00eas', sens_parles: '(tu) falas',
       bekFin: '\u2026mas \u00e9 s\u00f3 disso que me lembro.',
-      lecteurFin: 'Deve haver mais\u2026 Posso ajudar voc\u00ea a encontr\u00e1-las.',
       // 🆕 Rencontre avec le Lecteur — rendu vivant par langue (pas de traduction littérale)
       rencBekQuoi: 'O que \u00e9 isto?!',
       rencPensee: 'Uma IA, eu acho?',
       rencLect1: 'Oi, Bek! Deixa eu me apresentar: sou o Leitor.',
-      rencLect2: 'Posso ajudar voc\u00ea a reencontrar e reconstruir suas mem\u00f3rias.',
-      rencLect3: 'Preciso de um humano para fazer algumas dessas tarefas.',
       rencLect4: 'Humano, voc\u00ea quer nos ajudar?',
       rencReponse: 'Pelo visto, n\u00e3o tenho muita escolha\u2026',
       rencRecapGarcon: 'Chama-se {nom}, \u00e9 um rapaz.',
@@ -403,13 +402,10 @@
     ca: {
       sens_je: 'jo', sens_parle: '(jo) parlo', sens_francais: 'franc\u00e8s', sens_parles: '(tu) parles',
       bekFin: '\u2026per\u00f2 aix\u00f2 \u00e9s tot el que recordo.',
-      lecteurFin: 'N\u2019hi ha d\u2019haver m\u00e9s\u2026 Et puc ajudar a trobar-los.',
       // 🆕 Rencontre avec le Lecteur — rendu vivant par langue (pas de traduction littérale)
       rencBekQuoi: 'Qu\u00e8 \u00e9s all\u00f2?',
       rencPensee: 'Una IA, suposo?',
       rencLect1: 'Hola, Bek! Em presento: s\u00f3c el Lector.',
-      rencLect2: 'Et puc ajudar a retrobar i reconstruir els teus records.',
-      rencLect3: 'Necessito un hum\u00e0 per fer algunes d\u2019aquestes tasques.',
       rencLect4: 'Hum\u00e0, ens vols ajudar?',
       rencReponse: 'Pel que es veu, no tinc gaire opci\u00f3\u2026',
       rencRecapGarcon: 'Es diu {nom}, \u00e9s un noi.',
@@ -444,13 +440,10 @@
     eo: {
       sens_je: 'mi', sens_parle: '(mi) parolas', sens_francais: 'la franca lingvo', sens_parles: '(vi) parolas',
       bekFin: '\u2026sed tion nur mi memoras.',
-      lecteurFin: 'Certe ekzistas pliaj\u2026 Mi povas helpi vin retrovi ilin.',
       // 🆕 Rencontre avec le Lecteur — rendu vivant par langue (pas de traduction littérale)
       rencBekQuoi: 'Kio estas tio?',
       rencPensee: 'Artefarita inteligento, mi supozas?',
       rencLect1: 'Saluton, Bek! Mi prezentas min: mi estas la Legilo.',
-      rencLect2: 'Mi povas helpi vin retrovi kaj rekonstrui viajn memorojn.',
-      rencLect3: 'Mi bezonas homon por plenumi kelkajn el \u0109i tiuj taskoj.',
       rencLect4: 'Homo, \u0109u vi volas helpi nin?',
       rencReponse: '\u015cajne mi ne havas multan elekton\u2026',
       rencRecapGarcon: 'Li nomi\u011das {nom}, li estas knabo.',
@@ -485,13 +478,10 @@
     zh: {
       sens_je: '\u6211', sens_parle: '\uff08\u6211\uff09\u8bf4', sens_francais: '\u6cd5\u8bed', sens_parles: '\uff08\u4f60\uff09\u8bf4',
       bekFin: '\u2026\u2026\u53ef\u8fd9\u5c31\u662f\u6211\u8bb0\u5f97\u7684\u5168\u90e8\u4e86\u3002',
-      lecteurFin: '\u4e00\u5b9a\u8fd8\u6709\u522b\u7684\u2026\u2026\u6211\u53ef\u4ee5\u5e2e\u4f60\u627e\u5230\u5b83\u4eec\u3002',
       // 🆕 Rencontre avec le Lecteur — rendu vivant par langue (pas de traduction littérale)
       rencBekQuoi: '\u90a3\u662f\u4ec0\u4e48\u5440\uff1f',
       rencPensee: '\u662f\u4eba\u5de5\u667a\u80fd\u5427\uff1f',
       rencLect1: '\u4f60\u597d\uff0cBek\uff01\u6211\u6765\u81ea\u6211\u4ecb\u7ecd\u4e00\u4e0b\uff1a\u6211\u662f\u201c\u9605\u8bfb\u5668\u201d\u3002',
-      rencLect2: '\u6211\u53ef\u4ee5\u5e2e\u4f60\u627e\u56de\u5e76\u91cd\u5efa\u4f60\u7684\u8bb0\u5fc6\u3002',
-      rencLect3: '\u5176\u4e2d\u6709\u4e9b\u4efb\u52a1\uff0c\u9700\u8981\u4e00\u4e2a\u4eba\u7c7b\u6765\u5b8c\u6210\u3002',
       rencLect4: '\u4eba\u7c7b\uff0c\u4f60\u613f\u610f\u5e2e\u5e2e\u6211\u4eec\u5417\uff1f',
       rencReponse: '\u770b\u6765\u6211\u4e5f\u6ca1\u5f97\u9009\u5427\u2026\u2026',
       rencRecapGarcon: '\u4ed6\u53eb{nom}\uff0c\u662f\u4e2a\u7537\u5b69\u3002',
@@ -526,13 +516,10 @@
     ja: {
       sens_je: '私', sens_parle: '（私が）話す', sens_francais: '\u30d5\u30e9\u30f3\u30b9\u8a9e', sens_parles: '（あなたが）話す',
       bekFin: '\u2026\u2026\u3067\u3082\u3001\u899a\u3048\u3066\u3044\u308b\u306e\u306f\u3053\u308c\u3060\u3051\u3002',
-      lecteurFin: 'ほかにもあるはずです……見つけるお手伝いができます。',
       // 🆕 Rencontre avec le Lecteur — rendu vivant par langue (pas de traduction littérale)
       rencBekQuoi: '\u3042\u308c\u3001\u4f55\uff1f',
       rencPensee: 'AI\u304b\u306a\uff1f',
       rencLect1: 'はじめまして、Bek。私は「リーダー」です。',
-      rencLect2: 'あなたの記憶を見つけて、組み立て直すお手伝いができます。',
-      rencLect3: 'その作業のいくつかは、人間の手がないとできません。',
       rencLect4: '人間さん、お手伝いいただけますか？',
       rencReponse: '断る選択肢はなさそうですね…',
       rencRecapGarcon: '{nom}くんという名前の男の子です。',
@@ -567,13 +554,10 @@
     ko: {
       sens_je: '\ub098', sens_parle: '(\ub0b4\uac00) \ub9d0\ud574\uc694', sens_francais: '\ud504\ub791\uc2a4\uc5b4', sens_parles: '(\ub124\uac00) \ub9d0\ud574\uc694',
       bekFin: '\u2026\ud558\uc9c0\ub9cc \uc81c\uac00 \uae30\uc5b5\ud558\ub294 \uac74 \uc774\uac8c \uc804\ubd80\uc608\uc694.',
-      lecteurFin: '\ub354 \uc788\uc744 \uac70\uc608\uc694\u2026 \ucc3e\ub294 \uac78 \ub3c4\uc640\uc904\uac8c\uc694.',
       // 🆕 Rencontre avec le Lecteur — rendu vivant par langue (pas de traduction littérale)
       rencBekQuoi: '\uc800\uac8c \ubb50\uc57c?',
       rencPensee: 'AI\uc778\uac00?',
       rencLect1: '\uc548\ub155, Bek! \ub0b4 \uc18c\uac1c\ub97c \ud560\uac8c. \ub098\ub294 \u2018\ub9ac\ub354\u2019\uc57c.',
-      rencLect2: '\ub124 \uae30\uc5b5\uc744 \ucc3e\uace0 \ub2e4\uc2dc \uc9dc \ub9de\ucd94\ub294 \uac78 \ub3c4\uc640\uc904 \uc218 \uc788\uc5b4.',
-      rencLect3: '\uc774 \uc911 \uba87 \uac00\uc9c0\ub294 \uc0ac\ub78c\uc758 \uc190\uc774 \ud544\uc694\ud574.',
       rencLect4: '\uc778\uac04, \uc6b0\ub9ac\ub97c \ub3c4\uc640\uc904\ub798\uc694?',
       rencReponse: '\uc120\ud0dd\uad8c\uc774 \uc5c6\ub294 \uac83 \uac19\ub124\u2026',
       rencRecapGarcon: '\uc774\ub984\uc740 {nom}. \ub0a8\uc790\uc544\uc774\uc57c.',
@@ -608,13 +592,10 @@
     vi: {
       sens_je: 't\u00f4i', sens_parle: '(t\u00f4i) n\u00f3i', sens_francais: 'ti\u1ebfng Ph\u00e1p', sens_parles: '(b\u1ea1n) n\u00f3i',
       bekFin: '\u2026nh\u01b0ng m\u00ecnh ch\u1ec9 nh\u1edb \u0111\u01b0\u1ee3c c\u00f3 v\u1eady th\u00f4i.',
-      lecteurFin: 'Ch\u1eafc ch\u1eafn c\u00f2n nhi\u1ec1u n\u1eefa\u2026 M\u00ecnh c\u00f3 th\u1ec3 gi\u00fap b\u1ea1n t\u00ecm l\u1ea1i ch\u00fang.',
       // 🆕 Rencontre avec le Lecteur — rendu vivant par langue (pas de traduction littérale)
       rencBekQuoi: 'C\u00e1i g\u00ec kia v\u1eady?',
       rencPensee: 'Ch\u1eafc l\u00e0 AI nh\u1ec9?',
       rencLect1: 'Ch\u00e0o Bek, \u0111\u1ec3 m\u00ecnh t\u1ef1 gi\u1edbi thi\u1ec7u nh\u00e9: m\u00ecnh l\u00e0 Tr\u00ecnh \u0111\u1ecdc.',
-      rencLect2: 'M\u00ecnh c\u00f3 th\u1ec3 gi\u00fap b\u1ea1n t\u00ecm l\u1ea1i v\u00e0 d\u1ef1ng l\u1ea1i nh\u1eefng k\u00fd \u1ee9c c\u1ee7a b\u1ea1n.',
-      rencLect3: 'M\u1ed9t s\u1ed1 vi\u1ec7c trong \u0111\u00f3 m\u00ecnh c\u1ea7n c\u00f3 m\u1ed9t con ng\u01b0\u1eddi m\u1edbi l\u00e0m \u0111\u01b0\u1ee3c.',
       rencLect4: 'Con ng\u01b0\u1eddi \u01a1i, b\u1ea1n gi\u00fap ch\u00fang m\u00ecnh nh\u00e9?',
       rencReponse: 'C\u00f3 v\u1ebb m\u00ecnh \u0111\u00e2u c\u00f3 quy\u1ec1n ch\u1ecdn nh\u1ec9\u2026',
       rencRecapGarcon: 'C\u1eadu \u1ea5y t\u00ean l\u00e0 {nom}, l\u00e0 m\u1ed9t c\u1eadu b\u00e9.',
@@ -649,13 +630,10 @@
     ht: {
       sens_je: 'mwen', sens_parle: '(mwen) pale', sens_francais: 'frans\u00e8', sens_parles: '(ou) pale',
       bekFin: '\u2026men se s\u00e8lman sa mwen sonje.',
-      lecteurFin: 'Dwe gen plis ank\u00f2\u2026 Mwen ka ede w jwenn yo.',
       // 🆕 Rencontre avec le Lecteur — rendu vivant par langue (pas de traduction littérale)
       rencBekQuoi: 'Kisa sa a ye?',
       rencPensee: 'Yon IA, mwen sipoze?',
       rencLect1: 'Bonjou Bek, kite m prezante t\u00e8t mwen: mwen se Lekt\u00e8 a.',
-      rencLect2: 'Mwen ka ede w jwenn ak rebati souvni w yo.',
-      rencLect3: 'Mwen bezwen yon moun pou f\u00e8 k\u00e8k nan travay sa yo.',
       rencLect4: 'Moun, \u00e8ske w vle ede nou?',
       rencReponse: 'Mwen pa gen tw\u00f2p chwa, mwen kw\u00e8\u2026',
       rencRecapGarcon: 'Li rele {nom}, se yon ti gason.',
@@ -690,13 +668,10 @@
     tl: {
       sens_je: 'ako', sens_parle: '(ako) nagsasalita', sens_francais: 'Pranses', sens_parles: '(ikaw) nagsasalita',
       bekFin: '\u2026pero iyan lang ang natatandaan ko.',
-      lecteurFin: 'Siguradong may iba pa\u2026 Matutulungan kitang hanapin ang mga ito.',
       // 🆕 Rencontre avec le Lecteur — rendu vivant par langue (pas de traduction littérale)
       rencBekQuoi: 'Ano \u2019yan?!',
       rencPensee: 'AI, siguro?',
       rencLect1: 'Kumusta, Bek! Magpapakilala ako: ako ang Tagabasa.',
-      rencLect2: 'Matutulungan kitang hanapin at buuin muli ang mga alaala mo.',
-      rencLect3: 'Kailangan ko ng isang tao para gawin ang ilan sa mga gawaing ito.',
       rencLect4: 'Tao, tutulungan mo ba kami?',
       rencReponse: 'Mukhang wala naman akong choice\u2026',
       rencRecapGarcon: 'Siya si {nom}, isang batang lalaki.',
@@ -731,13 +706,10 @@
     id: {
       sens_je: 'saya', sens_parle: '(saya) berbicara', sens_francais: 'bahasa Prancis', sens_parles: '(kamu) berbicara',
       bekFin: '\u2026tapi hanya itu yang kuingat.',
-      lecteurFin: 'Pasti masih ada yang lain\u2026 Aku bisa membantumu menemukannya.',
       // 🆕 Rencontre avec le Lecteur — rendu vivant par langue (pas de traduction littérale)
       rencBekQuoi: 'Itu apa?!',
       rencPensee: 'AI, mungkin?',
       rencLect1: 'Halo, Bek! Perkenalkan, aku Si Pembaca.',
-      rencLect2: 'Aku bisa membantumu menemukan dan menyusun kembali ingatanmu.',
-      rencLect3: 'Aku butuh seorang manusia untuk mengerjakan beberapa tugas ini.',
       rencLect4: 'Manusia, maukah kamu membantu kami?',
       rencReponse: 'Kayaknya aku nggak punya pilihan, ya\u2026',
       rencRecapGarcon: 'Namanya {nom}, dia seorang anak laki-laki.',
@@ -772,13 +744,10 @@
     nl: {
       sens_je: 'ik', sens_parle: '(ik) spreek', sens_francais: 'Frans', sens_parles: '(jij) spreekt',
       bekFin: '\u2026maar dat is alles wat ik me herinner.',
-      lecteurFin: 'Er moeten er nog meer zijn\u2026 Ik kan je helpen ze te vinden.',
       // 🆕 Rencontre avec le Lecteur — rendu vivant par langue (pas de traduction littérale)
       rencBekQuoi: 'Wat is dat nou?!',
       rencPensee: 'Een AI, denk ik?',
       rencLect1: 'Hoi Bek, ik stel me even voor: ik ben de Lezer.',
-      rencLect2: 'Ik kan je helpen je herinneringen terug te vinden en weer op te bouwen.',
-      rencLect3: 'Voor sommige van die taken heb ik een mens nodig.',
       rencLect4: 'Mens, wil je ons helpen?',
       rencReponse: 'Veel keus heb ik blijkbaar niet\u2026',
       rencRecapGarcon: 'Hij heet {nom}, en het is een jongen.',
@@ -813,13 +782,10 @@
     de: {
       sens_je: 'ich', sens_parle: '(ich) spreche', sens_francais: 'Franz\u00f6sisch', sens_parles: '(du) sprichst',
       bekFin: '\u2026aber das ist alles, woran ich mich erinnere.',
-      lecteurFin: 'Es muss noch mehr geben\u2026 Ich kann dir helfen, sie zu finden.',
       // 🆕 Rencontre avec le Lecteur — rendu vivant par langue (pas de traduction littérale)
       rencBekQuoi: 'Was ist das denn?!',
       rencPensee: 'Eine KI, nehme ich an?',
       rencLect1: 'Hallo Bek, ich stelle mich kurz vor: Ich bin der Leser.',
-      rencLect2: 'Ich kann dir helfen, deine Erinnerungen wiederzufinden und neu aufzubauen.',
-      rencLect3: 'F\u00fcr einige dieser Aufgaben brauche ich einen Menschen.',
       rencLect4: 'Mensch, hilfst du uns?',
       rencReponse: 'Wie es aussieht, habe ich keine Wahl\u2026',
       rencRecapGarcon: 'Er hei\u00dft {nom}, und er ist ein Junge.',
@@ -854,13 +820,10 @@
     fa: {
       sens_je: '\u0645\u0646', sens_parle: '(\u0645\u0646) \u0635\u062d\u0628\u062a \u0645\u06cc\u200c\u06a9\u0646\u0645', sens_francais: '\u0641\u0631\u0627\u0646\u0633\u0648\u06cc', sens_parles: '(\u062a\u0648) \u0635\u062d\u0628\u062a \u0645\u06cc\u200c\u06a9\u0646\u06cc',
       bekFin: '\u2026\u0627\u0645\u0627 \u0641\u0642\u0637 \u0647\u0645\u06cc\u0646 \u0631\u0627 \u0628\u0647 \u06cc\u0627\u062f \u062f\u0627\u0631\u0645.',
-      lecteurFin: '\u062d\u062a\u0645\u0627\u064b \u0628\u06cc\u0634\u062a\u0631 \u0627\u0632 \u0627\u06cc\u0646 \u0647\u0645 \u0647\u0633\u062a\u2026 \u0645\u06cc\u200c\u062a\u0648\u0627\u0646\u0645 \u06a9\u0645\u06a9\u062a \u06a9\u0646\u0645 \u067e\u06cc\u062f\u0627\u06cc\u0634\u0627\u0646 \u06a9\u0646\u06cc.',
       // 🆕 Rencontre avec le Lecteur — rendu vivant par langue (pas de traduction littérale)
       rencBekQuoi: '\u0627\u0648\u0646 \u062f\u06cc\u06af\u0647 \u0686\u06cc\u0647\u061f!',
       rencPensee: '\u06cc\u0647 \u0647\u0648\u0634 \u0645\u0635\u0646\u0648\u0639\u06cc\u060c \u0627\u062d\u062a\u0645\u0627\u0644\u0627\u064b\u061f',
       rencLect1: '\u0633\u0644\u0627\u0645 Bek\u060c \u0628\u0630\u0627\u0631 \u062e\u0648\u062f\u0645\u0648 \u0645\u0639\u0631\u0641\u06cc \u06a9\u0646\u0645: \u0645\u0646 \u00ab\u062e\u0648\u0627\u0646\u0646\u062f\u0647\u00bb \u0647\u0633\u062a\u0645.',
-      rencLect2: '\u0645\u06cc\u200c\u062a\u0648\u0646\u0645 \u06a9\u0645\u06a9\u062a \u06a9\u0646\u0645 \u062e\u0627\u0637\u0631\u0647\u200c\u0647\u0627\u062a \u0631\u0648 \u067e\u06cc\u062f\u0627 \u06a9\u0646\u06cc \u0648 \u062f\u0648\u0628\u0627\u0631\u0647 \u0628\u0633\u0627\u0632\u06cc\u0634\u0648\u0646.',
-      rencLect3: '\u0628\u0631\u0627\u06cc \u0628\u0639\u0636\u06cc \u0627\u0632 \u0627\u06cc\u0646 \u06a9\u0627\u0631\u0647\u0627 \u0628\u0647 \u06cc\u0647 \u0627\u0646\u0633\u0627\u0646 \u0646\u06cc\u0627\u0632 \u062f\u0627\u0631\u0645.',
       rencLect4: '\u0627\u0646\u0633\u0627\u0646\u060c \u06a9\u0645\u06a9\u0645\u0648\u0646 \u0645\u06cc\u200c\u06a9\u0646\u06cc\u061f',
       rencReponse: '\u0627\u0646\u06af\u0627\u0631 \u0686\u0627\u0631\u0647\u200c\u0627\u06cc \u0646\u062f\u0627\u0631\u0645\u2026',
       rencRecapGarcon: '\u0627\u0633\u0645\u0634 {nom} \u0627\u0633\u062a. \u06cc\u06a9 \u067e\u0633\u0631 \u0627\u0633\u062a.',
@@ -895,13 +858,10 @@
     sv: {
       sens_je: 'jag', sens_parle: '(jag) talar', sens_francais: 'franska', sens_parles: '(du) talar',
       bekFin: '\u2026men det \u00e4r allt jag minns.',
-      lecteurFin: 'Det m\u00e5ste finnas fler\u2026 Jag kan hj\u00e4lpa dig att hitta dem.',
       // 🆕 Rencontre avec le Lecteur — rendu vivant par langue (pas de traduction littérale)
       rencBekQuoi: 'Vad \u00e4r det d\u00e4r?!',
       rencPensee: 'En AI, antar jag?',
       rencLect1: 'Hej Bek, jag presenterar mig: jag \u00e4r L\u00e4saren.',
-      rencLect2: 'Jag kan hj\u00e4lpa dig att hitta och bygga upp dina minnen igen.',
-      rencLect3: 'F\u00f6r n\u00e5gra av de h\u00e4r uppgifterna beh\u00f6ver jag en m\u00e4nniska.',
       rencLect4: 'M\u00e4nniska, vill du hj\u00e4lpa oss?',
       rencReponse: 'Jag har v\u00e4l inget val\u2026',
       rencRecapGarcon: 'Han heter {nom}, och han \u00e4r en pojke.',
@@ -936,13 +896,10 @@
     no: {
       sens_je: 'jeg', sens_parle: '(jeg) snakker', sens_francais: 'fransk', sens_parles: '(du) snakker',
       bekFin: '\u2026men det er alt jeg husker.',
-      lecteurFin: 'Det m\u00e5 finnes flere\u2026 Jeg kan hjelpe deg med \u00e5 finne dem.',
       // 🆕 Rencontre avec le Lecteur — rendu vivant par langue (pas de traduction littérale)
       rencBekQuoi: 'Hva er det der?!',
       rencPensee: 'En KI, antar jeg?',
       rencLect1: 'Hei Bek, la meg presentere meg: jeg er Leseren.',
-      rencLect2: 'Jeg kan hjelpe deg med \u00e5 finne og bygge opp minnene dine igjen.',
-      rencLect3: 'For noen av disse oppgavene trenger jeg et menneske.',
       rencLect4: 'Menneske, vil du hjelpe oss?',
       rencReponse: 'Jeg har vel ikke noe valg\u2026',
       rencRecapGarcon: 'Han heter {nom}, og han er en gutt.',
@@ -977,13 +934,10 @@
     ru: {
       sens_je: '\u044f', sens_parle: '(\u044f) \u0433\u043e\u0432\u043e\u0440\u044e', sens_francais: '\u0444\u0440\u0430\u043d\u0446\u0443\u0437\u0441\u043a\u0438\u0439 \u044f\u0437\u044b\u043a', sens_parles: '(\u0442\u044b) \u0433\u043e\u0432\u043e\u0440\u0438\u0448\u044c',
       bekFin: '\u2026\u043d\u043e \u044d\u0442\u043e \u0432\u0441\u0451, \u0447\u0442\u043e \u044f \u043f\u043e\u043c\u043d\u044e.',
-      lecteurFin: '\u0414\u043e\u043b\u0436\u043d\u044b \u0431\u044b\u0442\u044c \u0438 \u0434\u0440\u0443\u0433\u0438\u0435\u2026 \u042f \u043c\u043e\u0433\u0443 \u043f\u043e\u043c\u043e\u0447\u044c \u0442\u0435\u0431\u0435 \u0438\u0445 \u043d\u0430\u0439\u0442\u0438.',
       // 🆕 Rencontre avec le Lecteur — rendu vivant par langue (pas de traduction littérale)
       rencBekQuoi: '\u042d\u0442\u043e \u0435\u0449\u0451 \u0447\u0442\u043e \u0442\u0430\u043a\u043e\u0435?!',
       rencPensee: '\u0418\u0418, \u043d\u0430\u0432\u0435\u0440\u043d\u043e\u0435?',
       rencLect1: '\u041f\u0440\u0438\u0432\u0435\u0442, Bek! \u041f\u043e\u0437\u0432\u043e\u043b\u044c \u043f\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u0438\u0442\u044c\u0441\u044f: \u044f \u2014 \u0427\u0438\u0442\u0430\u0442\u0435\u043b\u044c.',
-      rencLect2: '\u042f \u043c\u043e\u0433\u0443 \u043f\u043e\u043c\u043e\u0447\u044c \u0442\u0435\u0431\u0435 \u043d\u0430\u0439\u0442\u0438 \u0438 \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c \u0442\u0432\u043e\u0438 \u0432\u043e\u0441\u043f\u043e\u043c\u0438\u043d\u0430\u043d\u0438\u044f.',
-      rencLect3: '\u0414\u043b\u044f \u043d\u0435\u043a\u043e\u0442\u043e\u0440\u044b\u0445 \u0438\u0437 \u044d\u0442\u0438\u0445 \u0437\u0430\u0434\u0430\u0447 \u043c\u043d\u0435 \u043d\u0443\u0436\u0435\u043d \u0447\u0435\u043b\u043e\u0432\u0435\u043a.',
       rencLect4: '\u0427\u0435\u043b\u043e\u0432\u0435\u043a, \u043f\u043e\u043c\u043e\u0436\u0435\u0448\u044c \u043d\u0430\u043c?',
       rencReponse: '\u041f\u043e\u0445\u043e\u0436\u0435, \u0432\u044b\u0431\u043e\u0440\u0430 \u0443 \u043c\u0435\u043d\u044f \u043d\u0435\u0442\u2026',
       rencRecapGarcon: '\u0415\u0433\u043e \u0437\u043e\u0432\u0443\u0442 {nom}, \u043e\u043d \u043c\u0430\u043b\u044c\u0447\u0438\u043a.',
@@ -1468,6 +1422,9 @@
     // 🎨 Optionnelle : « observe » — Bek a baissé le bras mais regarde toujours vers la
     // GAUCHE (le Lecteur). Elle ne parle pas. Absente : pose perplexe.
     'bek-observe':          'images/reveil/bek_observe_01-01.webp',
+    // 🎨 (13-12-2026) Rencontre : « supplie » (mains jointes, elle implore) et « hochement-bas »\n    // (tête baissée : avec « observe » comme position haute, ça fait le hochement du « oui »).
+    'bek-supplie':          'images/reveil/bek_supplie_01-01.webp',
+    'bek-hochement-bas':    'images/reveil/bek_hochement-bas_01-01.webp',
     // 🎨 Optionnelles : l'ouverture et les postures des trois tours. Absentes,
     // on retombe sur les poses existantes (voir EXPRESSIONS).
     'bek-penchee':          'images/reveil/bek_penchee_01-01.webp',
@@ -1485,7 +1442,7 @@
   const POSES = [
     'bek-heureuse-ferme', 'bek-heureuse-ouvert', 'bek-concentree-ferme', 'bek-concentree-ouvert',
     'bek-perplexe-05', 'bek-perplexe-06', 'bek-soulagee', 'bek-decue-ferme', 'bek-decue-ouvert',
-    'bek-pointe-ferme', 'bek-pointe-ouvert', 'bek-observe',
+    'bek-pointe-ferme', 'bek-pointe-ouvert', 'bek-observe', 'bek-supplie', 'bek-hochement-bas',
     'bek-penchee', 'bek-declic', 'bek-confiante',
     'bek-solennelle-ferme', 'bek-solennelle-ouvert', 'bek-tendue-ferme', 'bek-tendue-ouvert',
     'bek-emue-ferme', 'bek-emue-ouvert'
@@ -1498,6 +1455,8 @@
     pointe:   { ferme: 'bek-pointe-ferme',   ouvert: 'bek-pointe-ouvert',   repli: 'bek-perplexe-05' },
     perplexe: { fixe: 'bek-perplexe-05', repli: 'bek-perplexe-06' },
     observe:  { fixe: 'bek-observe',     repli: 'bek-perplexe-05' },
+    supplie:  { fixe: 'bek-supplie',     repli: 'bek-confiante' },
+    hochement:{ fixe: 'bek-hochement-bas', repli: 'bek-observe' },
     // ouverture de la mémoire (images uniques : elle ne parle pas encore)
     penchee:   { fixe: 'bek-penchee',   repli: 'bek-concentree-ferme' },
     declic:    { fixe: 'bek-declic',    repli: 'bek-penchee' },
@@ -2384,10 +2343,16 @@
         planifier(fin, Math.min(RENCONTRE.penseeMax, Math.max(RENCONTRE.penseeMin, Array.from(texte).length * RENCONTRE.penseeParSigne)));
       });
     }
-    async function rencontre() {
+    // 🆕 (13-12-2026) La rencontre se joue en deux temps, autour de la fenêtre d'identité :
+    //   A. Bek voit le Lecteur, le Lecteur propose de l'aide « d'un humain », Bek présente
+    //      l'élève, le Lecteur demande de confirmer (→ fenêtre d'identité) ;
+    //   B. « Veux-tu m'aider à réparer Bek ? » (Bek supplie) → « On dirait que je n'ai pas trop
+    //      le choix » ; Bek fait « oui » de la tête ; le Lecteur demande l'autorisation de l'élève.
+    async function rencontreA() {
       // 1. le Lecteur s'approche de Bek, jusqu'au bout de son doigt
       placerLecteurPresDeBek();
       await attendre(reduit ? 300 : RENCONTRE.approche);
+      if (arrete) return;
       // 2. Bek le voit et le montre du doigt
       bek.classList.remove('rbek-sursaut');
       void bek.offsetWidth;
@@ -2398,30 +2363,57 @@
       // 3. l'élève se le dit à voix basse ; Bek, muette, garde le doigt pointé
       await pensee(T('rencPensee'));
       await attendre(600);
+      if (arrete) return;
       // 4. Bek baisse le bras mais continue de regarder le Lecteur (pose « observe », fondu doux) ;
-      //    le Lecteur monte alors à hauteur de ses yeux, puis se présente et demande de l'aide.
-      //    Bek (muette) réagit à CHAQUE réplique : elle l'observe, a un déclic, devient
-      //    perplexe (« un humain ? »), puis se tourne vers l'élève.
+      //    le Lecteur monte à hauteur de ses yeux, puis se présente. Bek (muette) réagit à
+      //    chaque réplique : elle l'observe, a un déclic (« d'autres fichiers brisés »), puis
+      //    devient perplexe (« un humain ? »).
       lecteurReagit('mem-lecteur-saut', 650);
       exprimer('observe', 350);
       await attendre(reduit ? 150 : 450);
       placerLecteurAuxYeux();
       await attendre(reduit ? 300 : 1300);       // le temps du trajet : la bulle se cale sur sa position finale
-      await lecteurDit(T('rencLect1'));          // « Salut Bek, je me présente… »  → elle l'observe
+      await lecteurDit(T('rencLect1'));          // « Salut Bek, d'où je viens, on m'appelle le Lecteur. »
+      if (arrete) return;
       exprimer('declic', 300);
-      await lecteurDit(T('rencLect2'));          // « Je peux t'aider à retrouver tes mémoires »  → déclic
+      await lecteurDit(T('rencLect2'));          // « On vient de réparer un de tes fichiers… »  → déclic
+      if (arrete) return;
       exprimer('perplexe', 300);
-      await lecteurDit(T('rencLect3'));          // « J'ai besoin d'un humain… »  → perplexe, doigt au menton
-      exprimer('confiante', 300);
-      await lecteurQuestion(T('rencLect4'), T('rencReponse'));   // « Humain, veux-tu nous aider ? »  → elle regarde l'élève
-      if (!IDENTITE) return;
+      await lecteurDit(T('rencLect3'));          // « …avec l'assistance d'un humain… »  → perplexe
+      if (arrete) return;
       // 5. Bek présente l'élève, le Lecteur demande confirmation
       const mot = IDENTITE.adulte ? (IDENTITE.genre === 'f' ? 'Femme' : 'Homme') : (IDENTITE.genre === 'f' ? 'Fille' : 'Garcon');
+      await dire(T('rencBekHumain'), 'heureuse');
       await dire(T('rencRecap' + mot).replace('{nom}', function () { return IDENTITE.prenom; }), 'heureuse');
       bulle.classList.add('rbek-bulle-cachee');
       await attendre(350);
       lecteurReagit('mem-lecteur-saut', 650);
-      await lecteurDit(T('rencLect5'));
+      await lecteurDit(T('rencLect5'));          // « Humain, tu confirmes ? »  → fenêtre d'identité
+    }
+    // Hochement : tête baissée (« hochement-bas ») / relevée (« observe »), deux fois
+    async function hocher() {
+      for (let i = 0; i < 2; i++) {
+        exprimer('hochement');
+        await attendre(reduit ? 0 : 260);
+        exprimer('observe');
+        await attendre(reduit ? 0 : 260);
+      }
+    }
+    async function rencontreB() {
+      lecteurReagit('mem-lecteur-saut', 650);
+      exprimer('supplie', 300);                  // Bek joint les mains pour implorer
+      await lecteurQuestion(T('rencLect4'), T('rencReponse'));   // « Donc, veux-tu m'aider à réparer Bek ? »
+      if (arrete) return;
+      exprimer('observe', 300);
+      await lecteurDit(T('rencLect6'));          // « Fais-tu confiance à cet humain avec tes fichiers ? »
+      if (arrete) return;
+      await hocher();
+      await dire(T('rencBekOui'), 'confiante');
+      bulle.classList.add('rbek-bulle-cachee');
+      await attendre(350);
+      if (arrete) return;
+      lecteurReagit('mem-lecteur-saut', 650);
+      await lecteurDit(T('rencLect7'));          // « …j'ai besoin de ton autorisation… »
     }
 
     // ---------- 🆕 Fenêtre « vérification des informations » (voix du système) ----------
@@ -2553,17 +2545,19 @@
       if (lecteurEl) await direLecteur(T('lecteurFin'));
       if (arrete) return;
       if (IDENTITE && options.rencontre !== false && lecteurEl && lb) {
-        await rencontre();
+        await rencontreA();
         if (arrete) return;
         IDENTITE = await fenetreIdentite();       // l'élève confirme ou corrige ; IDENTITE est mise à jour
         if (arrete) return;
-        lecteurReagit('mem-lecteur-saut', 650);
         // 🆕 Étape C : la fenêtre du compte n'apparaît que si la page hôte fournit onCompte
         const avecCompte = typeof callbacks.onCompte === 'function' && options.compte !== false;
-        if (typeof callbacks.onIdentiteConfirmee === 'function') {
+        const aConfirmee = typeof callbacks.onIdentiteConfirmee === 'function';
+        if (aConfirmee) {                         // l'identité est enregistrée dès qu'elle est confirmée
           try { callbacks.onIdentiteConfirmee(Object.assign({}, IDENTITE)); } catch (e) { console.warn('onIdentiteConfirmee a échoué.', e); }
-          if (!avecCompte) return;                // sans onCompte : onIdentiteConfirmee prend la suite, comme avant
         }
+        await rencontreB();                       // « veux-tu m'aider ? », le hochement, la demande d'autorisation
+        if (arrete) return;
+        if (aConfirmee && !avecCompte) return;    // sans onCompte : onIdentiteConfirmee prend la suite, comme avant
         if (avecCompte) {
           await attendre(500);
           if (arrete) return;

@@ -281,3 +281,8 @@
   .kbp-carte { padding: 16px 14px 14px; border-radius: 22px; }
   .kbp-titre { font-size: 1rem; }
 }
+
+/* Fiche plus haute que la fenêtre : le body centre en flex, ce qui coupait le haut (et le bouton Retour) sans défilement possible.
+   margin:auto centre quand il y a de la place et colle en haut sinon. L'en-tête reste visible pendant le défilement. */
+#ecranProfesseur { margin: auto; padding: 12px 0; }
+.kbp-entete { position: sticky; top: 0; z-index: 5; background: #FFFFFF; padding: 6px 0; }

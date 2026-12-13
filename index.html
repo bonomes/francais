@@ -1652,7 +1652,8 @@
       }
       window.KebBekMemoire.demarrerMemoire('nouvelDemarrageContenu', {
         langue: codeLangueChoisie,
-        identite: identiteReveil          // null → pas de rencontre ni de fenêtres, on passe à onTermine
+        identite: identiteReveil,         // null → pas de rencontre ni de fenêtres, on passe à onTermine
+        compte: false                     // 🆕 (13-12-2026) l'offre de compte est faite par le Lecteur dans sequence-menu.js
       }, {
         // Identité confirmée (ou corrigée) par l'élève : c'est CELLE-CI qu'on enregistre.
         // Mode invité (localStorage) tant qu'aucun compte n'existe ; nationalité non

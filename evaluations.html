@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mes évaluations — Le français avec Keb &amp; Bek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==================================================================
+   evaluations.html — « Mes évaluations » (13-12-2026) : la liste de TOUTES les évaluations de l'élève, classables (type, état, date, résultat).
+   Chaque ligne ouvre evaluation.html?m=… (le détail). Données : progression.js → lireEpreuveEleve(id) pour chaque épreuve du registre ci-dessous.
+   Pour ajouter une évaluation : une ligne dans REGISTRE (aucun autre changement).
+   ================================================================== */
+:root {
+  --beige: #FFF5E8; --brun-fonce: #4A3B33; --brun-clair: #8A7364;
+  --peche: #F0A98B; --peche-fonce: #E08867; --peche-pale: rgba(240,169,139,.16);
+  --ombre: rgba(102,80,69,.18); --vert: #3d5c2c; --vert-pale: rgba(111,174,123,.18); --rouge: #b0402c; --rouge-pale: rgba(176,64,44,.12);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: 'Baloo 2', sans-serif; color: var(--brun-fonce); background: var(--beige);
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+}
+.retour {
+  position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); left: 14px; z-index: 30; width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 1.6rem; line-height: 1; color: var(--peche-fonce);
+  background: rgba(255,255,255,.8); border: 1.5px solid var(--peche); border-radius: 50%; box-shadow: 2px 2px 8px var(--ombre);
+}
+main { max-width: 640px; margin: 0 auto; padding: 64px 16px 40px; display: flex; flex-direction: column; gap: 18px; }
+h1 { margin: 0; font-size: 1.5rem; text-align: center; }
+h2 { margin: 0 0 8px; font-size: 1.05rem; }
+.carte { background: #fff; border: 2px solid var(--peche); border-radius: 22px; padding: 16px 16px 14px; box-shadow: 6px 6px 20px var(--ombre); }
+.lecteur { display: flex; gap: 12px; align-items: flex-end; }
+.lecteur img { width: 96px; height: auto; flex-shrink: 0; }
+.bulle { position: relative; background: var(--peche-pale); border-radius: 18px; padding: 12px 14px; font-size: 1rem; line-height: 1.35; flex: 1; }
+.bulle small { display: block; margin-top: 6px; color: var(--brun-clair); font-size: .8rem; }
+.taux { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-top: 4px; }
+.taux b { font-size: 3rem; line-height: 1; color: var(--peche-fonce); }
+.taux span { color: var(--brun-clair); font-size: .9rem; }
+.sections { display: flex; flex-direction: column; gap: 8px; }
+.sec { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; }
+.sec-nom { font-weight: 700; font-size: .92rem; }
+.sec-score { font-size: .8rem; color: var(--brun-clair); }
+.barre { grid-column: 1 / -1; height: 9px; border-radius: 999px; background: var(--peche-pale); overflow: hidden; }
+.barre i { display: block; height: 100%; border-radius: 999px; background: var(--peche-fonce); }
+.barre i.bien { background: #6FAE7B; } .barre i.faible { background: var(--rouge); }
+.bouton {
+  font-family: inherit; font-weight: 700; font-size: .9rem; border: none; border-radius: 999px; padding: 10px 16px; cursor: pointer; text-decoration: none; display: inline-block; text-align: center;
+  background: var(--peche-fonce); color: #fff; box-shadow: 0 4px 0 0 var(--brun-fonce);
+}
+.bouton:active { transform: translateY(3px); box-shadow: none; }
+.bouton:disabled { background: #D9CFC6; color: var(--brun-clair); box-shadow: 0 4px 0 0 #B9AB9F; cursor: default; }
+.bouton-clair { background: #fff; color: var(--brun-fonce); border: 1.5px solid var(--peche); box-shadow: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.q { border-left: 5px solid var(--peche); background: var(--beige); border-radius: 6px 12px 12px 6px; padding: 8px 12px; margin-top: 8px; display: flex; flex-direction: column; gap: 3px; }
+.q.ok { border-left-color: #6FAE7B; } .q.non { border-left-color: var(--rouge); } .q.attente { border-left-color: #E8B04A; background: #FFF3D6; }
+.q-tete { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .75rem; font-weight: 700; color: var(--brun-clair); }
+.puce { border-radius: 999px; padding: 2px 10px; font-size: .72rem; font-weight: 700; background: var(--peche-pale); color: var(--brun-fonce); white-space: nowrap; }
+.puce.ok { background: var(--vert-pale); color: var(--vert); } .puce.non { background: var(--rouge-pale); color: var(--rouge); } .puce.attente { background: #FBE3A6; color: #7a5a10; }
+.q-texte { margin: 0; font-size: .8rem; color: var(--brun-clair); overflow-wrap: anywhere; }
+.q-rep { margin: 0; font-size: .95rem; font-weight: 700; overflow-wrap: anywhere; white-space: pre-wrap; }
+.q-attendu { margin: 0; font-size: .8rem; color: var(--vert); }
+.note-prof { margin-top: 10px; background: #fff; border: 1.5px dashed var(--peche-fonce); border-radius: 14px; padding: 10px 12px; font-size: .92rem; }
+.msg { margin: 8px 0 0; font-size: .85rem; min-height: 1.1em; } .msg.ok { color: var(--vert); font-weight: 700; } .msg.err { color: var(--rouge); }
+.discret { color: var(--brun-clair); font-size: .85rem; margin: 6px 0 0; }
+.vide { text-align: center; }
+.filtres { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filtres label { font-size: .8rem; font-weight: 700; color: var(--brun-clair); display: flex; flex-direction: column; gap: 2px; }
+.filtres select { font-family: inherit; font-size: .9rem; padding: 7px 10px; border-radius: 12px; border: 1.5px solid var(--peche); background: #fff; color: var(--brun-fonce); }
+.ev-ligne { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; text-decoration: none; color: inherit; border-left: 5px solid var(--peche); background: var(--beige); border-radius: 6px 14px 14px 6px; padding: 10px 12px; margin-top: 8px; }
+.ev-ligne:hover, .ev-ligne:focus-visible { background: var(--peche-pale); outline: none; }
+.ev-ligne.ok { border-left-color: #6FAE7B; } .ev-ligne.attente { border-left-color: #E8B04A; background: #FFF3D6; } .ev-ligne.vide { border-left-color: #D9CFC6; }
+.ev-titre { font-weight: 800; font-size: 1rem; } .ev-meta { font-size: .78rem; color: var(--brun-clair); grid-column: 1; }
+.ev-taux { font-size: 1.5rem; font-weight: 800; color: var(--peche-fonce); grid-row: 1 / span 2; grid-column: 2; }
+.ev-puces { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="progression.js"></script>
+</head>
+<body>
+<a class="retour" href="memoires.html" id="lienRetour" aria-label="Retour">&#8249;</a>
+<main id="racine"><p class="discret vide">…</p></main>
+
+<script>
+(function () {
+  'use strict';
+  const prog = window.KebBekProgression || null;
+  const racine = document.getElementById('racine');
+  const LANGUES = ['fr','en','es','it','pt','ca','eo','zh','ja','ko','vi','ht','tl','id','nl','de','fa','sv','no','ru'];
+  let LANGUE = 'fr';
+  try { const l = localStorage.getItem('kebbek_langue'); if (LANGUES.indexOf(l) >= 0) LANGUE = l; } catch (e) {}
+  document.documentElement.lang = LANGUE; document.documentElement.dir = LANGUE === 'fa' ? 'rtl' : 'ltr';
+
+  // ---- REGISTRE : toutes les évaluations du site. type : 'epreuve' (corrigée par le Lecteur), plus tard 'ecrit' (réponses longues), 'oral'. ----
+  const REGISTRE = [
+    { id: 'm1_epreuve', memoire: 'm1', titre: 'Première mémoire', type: 'epreuve', page: 'evaluation.html?m=m1' }
+  ];
+  const TEXTES = {
+    fr: { titre: 'Mes évaluations', chargement: 'Le Lecteur range tes évaluations…', retour: 'Retour aux mémoires',
+      intro: 'Toutes tes évaluations au même endroit. Touche-en une pour voir le détail.',
+      f_type: 'Type', f_etat: 'État', f_tri: 'Trier par', tous: 'Tous', tout: 'Toutes',
+      t_epreuve: 'Épreuve', t_ecrit: 'Écrit', t_oral: 'Oral',
+      e_lecteur: 'Corrigée par le Lecteur', e_attente: 'En attente d’un professeur', e_validee: 'Validée par un professeur', e_afaire: 'Pas encore faite',
+      s_date: 'Date (récente d’abord)', s_taux: 'Résultat (le plus bas d’abord)', s_titre: 'Mémoire',
+      passation: 'passation n°', vide: 'Aucune évaluation ne correspond à ces filtres.', rien: 'Tu n’as pas encore d’évaluation. Elles apparaîtront ici dès que tu auras terminé une épreuve.',
+      afaire_txt: 'À faire', du: 'du', pourcent: '%' , locale: 'fr-CA' },
+    en: { titre: 'My evaluations', chargement: 'The Reader is sorting your evaluations…', retour: 'Back to the memories',
+      intro: 'All your evaluations in one place. Tap one to see the details.',
+      f_type: 'Type', f_etat: 'Status', f_tri: 'Sort by', tous: 'All', tout: 'All',
+      t_epreuve: 'Test', t_ecrit: 'Written', t_oral: 'Oral',
+      e_lecteur: 'Graded by the Reader', e_attente: 'Waiting for a teacher', e_validee: 'Validated by a teacher', e_afaire: 'Not done yet',
+      s_date: 'Date (newest first)', s_taux: 'Result (lowest first)', s_titre: 'Memory',
+      passation: 'attempt no.', vide: 'No evaluation matches these filters.', rien: 'You have no evaluations yet. They will appear here once you finish a test.',
+      afaire_txt: 'To do', du: 'on', pourcent: '%', locale: 'en-CA' },
+    es: { titre: 'Mis evaluaciones', chargement: 'El Lector está ordenando tus evaluaciones…', retour: 'Volver a las memorias',
+      intro: 'Todas tus evaluaciones en un solo lugar. Toca una para ver el detalle.',
+      f_type: 'Tipo', f_etat: 'Estado', f_tri: 'Ordenar por', tous: 'Todos', tout: 'Todas',
+      t_epreuve: 'Prueba', t_ecrit: 'Escrito', t_oral: 'Oral',
+      e_lecteur: 'Corregida por el Lector', e_attente: 'A la espera de un profesor', e_validee: 'Validada por un profesor', e_afaire: 'Aún sin hacer',
+      s_date: 'Fecha (más reciente primero)', s_taux: 'Resultado (más bajo primero)', s_titre: 'Memoria',
+      passation: 'intento n.º', vide: 'Ninguna evaluación coincide con estos filtros.', rien: 'Todavía no tienes evaluaciones. Aparecerán aquí cuando termines una prueba.',
+      afaire_txt: 'Por hacer', du: 'el', pourcent: '%', locale: 'es' }
+  };
+  function t(c) { const l = TEXTES[LANGUE] || TEXTES.en; return l[c] != null ? l[c] : (TEXTES.en[c] != null ? TEXTES.en[c] : c); }
+  document.title = t('titre') + ' — Keb & Bek';
+  document.getElementById('lienRetour').setAttribute('aria-label', t('retour'));
+  function echapper(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function date(iso) { try { return new Date(iso).toLocaleDateString(t('locale'), { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } }
+
+  // État d'une évaluation (mêmes règles que evaluation.html) : afaire | attente (réponses libres non validées) | validee | lecteur
+  function resumer(entree, d) {
+    if (!d || !d.trouve) return Object.assign({}, entree, { etat: 'afaire', taux: null, quand: null });
+    const liste = Array.isArray(d.resultats) ? d.resultats : Object.keys(d.resultats || {}).map(function (k) { return d.resultats[k]; });
+    const aLibre = liste.some(function (r) { return r && (r.statut === 'libre' || r.type === 'libre'); });
+    const dem = d.demande || null, fin = d.termine_le ? new Date(d.termine_le).getTime() : 0;
+    const courante = dem && new Date(dem.demandee_le).getTime() >= fin - 60000;
+    const validee = !!(dem && dem.statut === 'validee' && courante);
+    const etat = validee ? 'validee' : (aLibre ? 'attente' : 'lecteur');
+    const taux = d.bilan && typeof d.bilan.taux === 'number' ? d.bilan.taux : null;
+    return Object.assign({}, entree, { etat: etat, taux: taux, quand: d.termine_le || null, passations: d.passations || 1, aLibre: aLibre, validee: validee, enAttente: !!(dem && dem.statut === 'en_attente' && courante) });
+  }
+  let lignes = [];
+  const filtre = { type: '', etat: '', tri: 'date' };
+
+  function option(v, txt, cur) { return '<option value="' + v + '"' + (v === cur ? ' selected' : '') + '>' + echapper(txt) + '</option>'; }
+  function rendre() {
+    let h = '<h1>' + echapper(t('titre')) + '</h1><p class="discret vide">' + echapper(t('intro')) + '</p>';
+    if (!lignes.some(function (l) { return l.etat !== 'afaire'; })) {
+      h += '<section class="carte"><p class="discret vide">' + echapper(t('rien')) + '</p></section>';
+      // les évaluations à faire restent visibles
+    }
+    h += '<section class="carte"><div class="filtres">' +
+      '<label>' + echapper(t('f_type')) + '<select id="fType">' + option('', t('tous'), filtre.type) + ['epreuve', 'ecrit', 'oral'].map(function (k) { return option(k, t('t_' + k), filtre.type); }).join('') + '</select></label>' +
+      '<label>' + echapper(t('f_etat')) + '<select id="fEtat">' + option('', t('tout'), filtre.etat) + ['lecteur', 'attente', 'validee', 'afaire'].map(function (k) { return option(k, t('e_' + k), filtre.etat); }).join('') + '</select></label>' +
+      '<label>' + echapper(t('f_tri')) + '<select id="fTri">' + option('date', t('s_date'), filtre.tri) + option('taux', t('s_taux'), filtre.tri) + option('titre', t('s_titre'), filtre.tri) + '</select></label></div>';
+    let vues = lignes.filter(function (l) { return (!filtre.type || l.type === filtre.type) && (!filtre.etat || l.etat === filtre.etat); });
+    vues.sort(function (a, b) {
+      if (filtre.tri === 'taux') return (a.taux == null ? 999 : a.taux) - (b.taux == null ? 999 : b.taux);
+      if (filtre.tri === 'titre') return String(a.memoire).localeCompare(String(b.memoire), undefined, { numeric: true });
+      return (b.quand ? new Date(b.quand).getTime() : 0) - (a.quand ? new Date(a.quand).getTime() : 0);
+    });
+    h += '<div role="list">' + (vues.length ? vues.map(function (l) {
+      const cl = l.etat === 'attente' ? 'attente' : (l.etat === 'afaire' ? 'vide' : 'ok');
+      const puceCl = l.etat === 'attente' ? 'attente' : (l.etat === 'afaire' ? '' : 'ok');
+      const puces = l.etat === 'afaire' ? '<span class="puce">' + echapper(t('e_afaire')) + '</span>' :
+        '<span class="puce ok">' + echapper(t('e_lecteur')) + '</span>' + (l.aLibre ? '<span class="puce ' + (l.validee ? 'ok' : 'attente') + '">' + echapper(l.validee ? t('e_validee') : t('e_attente')) + '</span>' : '');
+      const href = l.etat === 'afaire' ? l.page.replace('evaluation.html?m=', 'memoires.html#') : l.page;
+      return '<a role="listitem" class="ev-ligne ' + cl + '" href="' + href + '"><span class="ev-titre">' + echapper(l.titre) + '</span>' +
+        (l.taux != null ? '<span class="ev-taux">' + l.taux + ' ' + t('pourcent') + '</span>' : '') +
+        '<span class="ev-meta">' + echapper(t('t_' + l.type)) + (l.quand ? ' · ' + echapper(t('du')) + ' ' + echapper(date(l.quand)) + ' · ' + echapper(t('passation')) + ' ' + l.passations : '') + '</span>' +
+        '<span class="ev-puces">' + puces + '</span></a>';
+    }).join('') : '<p class="discret vide">' + echapper(t('vide')) + '</p>') + '</div></section>' +
+      '<div class="actions"><a class="bouton bouton-clair" href="memoires.html">' + echapper(t('retour')) + '</a></div>';
+    racine.innerHTML = h;
+    ['fType:type', 'fEtat:etat', 'fTri:tri'].forEach(function (p) {
+      const x = p.split(':'), el = document.getElementById(x[0]);
+      el.addEventListener('change', function () { filtre[x[1]] = el.value; rendre(); const n = document.getElementById(x[0]); if (n) n.focus(); });
+    });
+  }
+  async function lancer() {
+    racine.innerHTML = '<p class="discret vide">' + echapper(t('chargement')) + '</p>';
+    try { if (prog) await prog.restaurerSessionEtProfil(); } catch (e) {}
+    lignes = await Promise.all(REGISTRE.map(async function (e) {
+      let d = { trouve: false };
+      try { if (prog) d = await prog.lireEpreuveEleve(e.id); } catch (x) {}
+      return resumer(e, d);
+    }));
+    rendre();
+  }
+  lancer();
+})();
+</script>
+</body>
+</html>

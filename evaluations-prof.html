@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Évaluations — Espace professeur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==================================================================
+   evaluations-prof.html — Évaluations (espace professeur), 13-12-2026. Trois vues : À corriger · Corrigées · Par élève.
+   Ses élèves (priorité) + l'ENTRAIDE : demandes que le professeur d'un élève consentant a mises « en commun ».
+   Serveur : sql/migration_entraide_BROUILLON.sql (lire_evaluations_enseignant, prendre_en_charge_demande, liberer_demande,
+   mettre_en_commun_demande, valider_demande_entraide) + lire_eleves_enseignant et valider_demande_epreuve (existantes).
+   ================================================================== */
+:root {
+  --beige: #FFF5E8; --brun-fonce: #4A3B33; --brun-clair: #8A7364;
+  --peche: #F0A98B; --peche-fonce: #E08867; --peche-pale: rgba(240,169,139,.16);
+  --ombre: rgba(102,80,69,.18); --vert: #3d5c2c; --vert-pale: rgba(111,174,123,.18); --rouge: #b0402c; --rouge-pale: rgba(176,64,44,.12);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: 'Baloo 2', sans-serif; color: var(--brun-fonce); background: var(--beige);
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+}
+.retour {
+  position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); left: 14px; z-index: 30; width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 1.6rem; line-height: 1; color: var(--peche-fonce);
+  background: rgba(255,255,255,.8); border: 1.5px solid var(--peche); border-radius: 50%; box-shadow: 2px 2px 8px var(--ombre);
+}
+main { max-width: 640px; margin: 0 auto; padding: 64px 16px 40px; display: flex; flex-direction: column; gap: 18px; }
+h1 { margin: 0; font-size: 1.5rem; text-align: center; }
+h2 { margin: 0 0 8px; font-size: 1.05rem; }
+.carte { background: #fff; border: 2px solid var(--peche); border-radius: 22px; padding: 16px 16px 14px; box-shadow: 6px 6px 20px var(--ombre); }
+.lecteur { display: flex; gap: 12px; align-items: flex-end; }
+.lecteur img { width: 96px; height: auto; flex-shrink: 0; }
+.bulle { position: relative; background: var(--peche-pale); border-radius: 18px; padding: 12px 14px; font-size: 1rem; line-height: 1.35; flex: 1; }
+.bulle small { display: block; margin-top: 6px; color: var(--brun-clair); font-size: .8rem; }
+.taux { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-top: 4px; }
+.taux b { font-size: 3rem; line-height: 1; color: var(--peche-fonce); }
+.taux span { color: var(--brun-clair); font-size: .9rem; }
+.sections { display: flex; flex-direction: column; gap: 8px; }
+.sec { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; }
+.sec-nom { font-weight: 700; font-size: .92rem; }
+.sec-score { font-size: .8rem; color: var(--brun-clair); }
+.barre { grid-column: 1 / -1; height: 9px; border-radius: 999px; background: var(--peche-pale); overflow: hidden; }
+.barre i { display: block; height: 100%; border-radius: 999px; background: var(--peche-fonce); }
+.barre i.bien { background: #6FAE7B; } .barre i.faible { background: var(--rouge); }
+.bouton {
+  font-family: inherit; font-weight: 700; font-size: .9rem; border: none; border-radius: 999px; padding: 10px 16px; cursor: pointer; text-decoration: none; display: inline-block; text-align: center;
+  background: var(--peche-fonce); color: #fff; box-shadow: 0 4px 0 0 var(--brun-fonce);
+}
+.bouton:active { transform: translateY(3px); box-shadow: none; }
+.bouton:disabled { background: #D9CFC6; color: var(--brun-clair); box-shadow: 0 4px 0 0 #B9AB9F; cursor: default; }
+.bouton-clair { background: #fff; color: var(--brun-fonce); border: 1.5px solid var(--peche); box-shadow: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.q { border-left: 5px solid var(--peche); background: var(--beige); border-radius: 6px 12px 12px 6px; padding: 8px 12px; margin-top: 8px; display: flex; flex-direction: column; gap: 3px; }
+.q.ok { border-left-color: #6FAE7B; } .q.non { border-left-color: var(--rouge); } .q.attente { border-left-color: #E8B04A; background: #FFF3D6; }
+.q-tete { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .75rem; font-weight: 700; color: var(--brun-clair); }
+.puce { border-radius: 999px; padding: 2px 10px; font-size: .72rem; font-weight: 700; background: var(--peche-pale); color: var(--brun-fonce); white-space: nowrap; }
+.puce.ok { background: var(--vert-pale); color: var(--vert); } .puce.non { background: var(--rouge-pale); color: var(--rouge); } .puce.attente { background: #FBE3A6; color: #7a5a10; }
+.q-texte { margin: 0; font-size: .8rem; color: var(--brun-clair); overflow-wrap: anywhere; }
+.q-rep { margin: 0; font-size: .95rem; font-weight: 700; overflow-wrap: anywhere; white-space: pre-wrap; }
+.q-attendu { margin: 0; font-size: .8rem; color: var(--vert); }
+.note-prof { margin-top: 10px; background: #fff; border: 1.5px dashed var(--peche-fonce); border-radius: 14px; padding: 10px 12px; font-size: .92rem; }
+.msg { margin: 8px 0 0; font-size: .85rem; min-height: 1.1em; } .msg.ok { color: var(--vert); font-weight: 700; } .msg.err { color: var(--rouge); }
+.discret { color: var(--brun-clair); font-size: .85rem; margin: 6px 0 0; }
+.vide { text-align: center; }
+main { max-width: 760px; }
+.onglets { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.onglet { font-family: inherit; font-weight: 700; font-size: .95rem; border: 1.5px solid var(--peche); background: #fff; color: var(--brun-fonce); border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+.onglet[aria-selected="true"] { background: var(--peche-fonce); color: #fff; border-color: var(--peche-fonce); }
+.onglet .nb { display: inline-block; min-width: 1.4em; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--rouge); color: #fff; font-size: .75rem; }
+.onglet[aria-selected="true"] .nb { background: #fff; color: var(--peche-fonce); }
+.resume { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.resume div { background: #fff; border: 1.5px solid var(--peche); border-radius: 16px; padding: 8px 14px; text-align: center; min-width: 120px; }
+.resume b { display: block; font-size: 1.6rem; color: var(--peche-fonce); line-height: 1.1; } .resume span { font-size: .78rem; color: var(--brun-clair); }
+.fiche { border: 1.5px solid var(--peche); border-radius: 16px; padding: 10px 12px; margin-top: 10px; background: #fff; }
+.fiche.entraide { border-style: dashed; background: #FFFBF2; }
+.fiche-nom { margin: 0; font-weight: 800; font-size: 1.02rem; } .fiche-meta { margin: 2px 0 6px; font-size: .8rem; color: var(--brun-clair); }
+.puces { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
+.fiche .actions { margin-top: 6px; }
+.bouton.petit { padding: 7px 12px; font-size: .82rem; box-shadow: 0 3px 0 0 var(--brun-fonce); }
+.bouton.petit.bouton-clair { box-shadow: none; }
+textarea { width: 100%; font-family: inherit; font-size: .92rem; border: 1.5px solid var(--peche); border-radius: 12px; padding: 8px 10px; margin-top: 8px; min-height: 70px; color: var(--brun-fonce); }
+.corps { margin-top: 8px; border-top: 1px dashed var(--peche); padding-top: 4px; }
+.ssTitre { margin: 14px 0 0; font-size: .95rem; color: var(--brun-clair); }
+:focus-visible { outline: 3px solid var(--peche-fonce); outline-offset: 2px; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="progression.js"></script>
+</head>
+<body>
+<a class="retour" href="index.html" id="lienRetour" aria-label="Retour au mode professeur">&#8249;</a>
+<main id="racine"><p class="discret vide">…</p></main>
+
+<script>
+(function () {
+  'use strict';
+  const prog = window.KebBekProgression || null;
+  const racine = document.getElementById('racine');
+  const EPREUVES = { m1_epreuve: 'Première mémoire — L’épreuve' };
+  let client = null, aCorriger = [], corrigees = [], eleves = [];
+  let onglet = 'a_corriger', ouvertes = {}, filtreEleve = '', messages = {};
+
+  function echapper(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function date(iso) { try { return new Date(iso).toLocaleDateString('fr-CA', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } }
+  const titreEpreuve = function (id) { return EPREUVES[id] || id; };
+  const STATUTS = { ok: ['Juste', 'ok'], presque: ['Juste (accent ou apostrophe)', 'ok'], partiel: ['En partie juste', ''], non: ['À revoir', 'non'], passe: ['Passée', 'non'], libre: ['Réponse libre', 'attente'] };
+
+  // Les réponses (même présentation que la fiche de l'élève)
+  function htmlReponses(d) {
+    const liste = Array.isArray(d.resultats) ? d.resultats : [];
+    if (!liste.length) return '<p class="discret">Aucune réponse à afficher.</p>';
+    const b = d.bilan || {};
+    return (b.taux != null ? '<p class="discret">Évaluation du Lecteur : <b>' + echapper(b.taux) + ' %</b>' + (b.version ? ' · contenu v' + echapper(b.version) : '') + '</p>' : '') +
+      liste.map(function (r) {
+        const st = STATUTS[r.statut] || [r.statut || '?', ''];
+        const att = (r.statut === 'non' || r.statut === 'partiel') && r.attendu ? '<p class="q-attendu">Attendu : ' + echapper(Array.isArray(r.attendu) ? r.attendu.join(' / ') : r.attendu) + '</p>' : '';
+        return '<div class="q ' + (st[1] === 'ok' ? 'ok' : (st[1] === 'non' ? 'non' : (st[1] === 'attente' ? 'attente' : ''))) + '"><div class="q-tete"><span>' + echapper(r.cle || '') + '</span><span class="puce ' + st[1] + '">' + echapper(st[0]) + '</span></div>' +
+          '<p class="q-texte">' + echapper(r.question) + '</p><p class="q-rep">' + (r.reponse ? echapper(r.reponse) : '—') + '</p>' + att + '</div>';
+      }).join('');
+  }
+
+  function fiche(d, mode) {          // mode : 'a_corriger' | 'corrigees'
+    const id = d.id, ouv = !!ouvertes[id], pu = [];
+    const peutLire = !!d.resultats;
+    pu.push(d.a_moi ? '<span class="puce ok">Mon élève</span>' : '<span class="puce attente">Entraide</span>');
+    if (mode === 'a_corriger') {
+      if (d.a_moi && d.en_commun) pu.push('<span class="puce">En commun</span>');
+      if (d.prise_par_moi) pu.push('<span class="puce ok">Prise en charge par toi</span>');
+      else if (d.prise_par_prenom) pu.push('<span class="puce non">Prise par ' + echapper(d.prise_par_prenom) + '</span>');
+    } else {
+      pu.push('<span class="puce ok">Corrigée par ' + echapper(d.corrige_par_moi ? 'toi' : (d.corrige_par_prenom || 'un professeur')) + '</span>');
+    }
+    let act = '';
+    if (peutLire) act += '<button type="button" class="bouton petit bouton-clair" data-a="lire" data-id="' + id + '" aria-expanded="' + ouv + '">' + (ouv ? 'Masquer les réponses' : 'Lire les réponses') + '</button>';
+    if (mode === 'a_corriger') {
+      if (d.a_moi) act += '<button type="button" class="bouton petit bouton-clair" data-a="commun" data-id="' + id + '" data-v="' + (d.en_commun ? '0' : '1') + '">' + (d.en_commun ? 'Retirer du commun' : 'Mettre en commun') + '</button>';
+      else if (d.prise_par_moi) act += '<button type="button" class="bouton petit bouton-clair" data-a="liberer" data-id="' + id + '">Libérer</button>';
+      else if (!d.prise_par_prenom) act += '<button type="button" class="bouton petit" data-a="prendre" data-id="' + id + '">Prendre en charge</button>';
+    }
+    let corps = '';
+    if (ouv && peutLire) {
+      corps = '<div class="corps">' + htmlReponses(d) +
+        (mode === 'a_corriger' && (d.a_moi || d.prise_par_moi) ? '<label for="c' + id + '" class="discret">Commentaire pour l’élève (facultatif)</label><textarea id="c' + id + '" maxlength="2000"></textarea><div class="actions"><button type="button" class="bouton" data-a="valider" data-id="' + id + '">Valider ces réponses</button></div>' : '') +
+        (mode === 'corrigees' && d.commentaire_prof ? '<div class="note-prof"><b>Commentaire</b><br>' + echapper(d.commentaire_prof) + '</div>' : '') + '</div>';
+    }
+    return '<article class="fiche ' + (d.a_moi ? '' : 'entraide') + '" aria-label="' + echapper(d.prenom || 'Élève') + '"><p class="fiche-nom">' + echapper(d.prenom || 'Sans prénom') + '</p>' +
+      '<p class="fiche-meta">' + echapper(titreEpreuve(d.epreuve_id)) + ' · ' + (mode === 'corrigees' ? 'validée le ' + date(d.validee_le) : 'demandée le ' + date(d.demandee_le)) + '</p>' +
+      '<div class="puces">' + pu.join('') + '</div>' + (act ? '<div class="actions">' + act + '</div>' : '') + corps +
+      '<p class="msg' + (messages[id] && messages[id][1] ? ' ' + messages[id][1] : '') + '" role="status">' + echapper(messages[id] ? messages[id][0] : '') + '</p></article>';
+  }
+
+  function puceAbo(e) {
+    if (e.abonnement === 'actif') return '<span class="puce ok">Abonnement actif</span>';
+    if (e.abonnement === 'expire') return '<span class="puce non">Abonnement expiré</span>';
+    return '<span class="puce">Sans abonnement</span>';
+  }
+  function vueParEleve() {
+    const f = filtreEleve;
+    const noms = eleves.slice().sort(function (a, b) { return String(a.prenom || '').localeCompare(String(b.prenom || '')); });
+    let h = '<section class="carte"><label class="discret" for="selEleve">Élève</label><br><select id="selEleve" style="font-family:inherit;font-size:.95rem;padding:8px 10px;border-radius:12px;border:1.5px solid var(--peche);background:#fff;margin-top:4px;"><option value="">Tous mes élèves</option>' +
+      noms.map(function (e) { return '<option value="' + e.id + '"' + (String(e.id) === f ? ' selected' : '') + '>' + echapper(e.prenom || 'Sans prénom') + '</option>'; }).join('') + '</select></section>';
+    const vus = noms.filter(function (e) { return !f || String(e.id) === f; });
+    if (!vus.length) return h + '<section class="carte"><p class="discret vide">Aucun élève lié pour l’instant.</p></section>';
+    h += vus.map(function (e) {
+      const att = aCorriger.filter(function (d) { return d.eleve_id === e.id && d.a_moi; });
+      const fin = corrigees.filter(function (d) { return d.eleve_id === e.id; });
+      return '<section class="carte"><h2>' + echapper(e.prenom || 'Sans prénom') + '</h2><div class="puces">' + puceAbo(e) + '<span class="puce ' + (att.length ? 'attente' : '') + '">' + att.length + ' en attente</span><span class="puce">' + fin.length + ' corrigée' + (fin.length > 1 ? 's' : '') + '</span></div>' +
+        (att.length ? '<p class="ssTitre">À corriger</p>' + att.map(function (d) { return fiche(d, 'a_corriger'); }).join('') : '') +
+        (fin.length ? '<p class="ssTitre">Corrigées</p>' + fin.map(function (d) { return fiche(d, 'corrigees'); }).join('') : '') +
+        (!att.length && !fin.length ? '<p class="discret">Aucune évaluation à afficher pour l’instant.</p>' : '') + '</section>';
+    }).join('');
+    return h;
+  }
+
+  function rendre() {
+    const miens = aCorriger.filter(function (d) { return d.a_moi; }), entraide = aCorriger.filter(function (d) { return !d.a_moi; });
+    const libres = entraide.filter(function (d) { return !d.prise_par_prenom && !d.prise_par_moi; });
+    let h = '<h1>Évaluations</h1><div class="resume" aria-label="Vue d’ensemble"><div><b>' + miens.length + '</b><span>de mes élèves à corriger</span></div><div><b>' + libres.length + '</b><span>en entraide, disponibles</span></div><div><b>' + corrigees.length + '</b><span>corrigées</span></div></div>' +
+      '<div class="onglets" role="tablist" aria-label="Vues">' + [['a_corriger', 'À corriger', aCorriger.filter(function (d) { return d.a_moi || d.prise_par_moi || (!d.prise_par_prenom); }).length], ['corrigees', 'Corrigées', 0], ['par_eleve', 'Par élève', 0]].map(function (o) {
+        return '<button type="button" role="tab" class="onglet" data-onglet="' + o[0] + '" aria-selected="' + (onglet === o[0]) + '">' + o[1] + (o[2] ? '<span class="nb">' + o[2] + '</span>' : '') + '</button>';
+      }).join('') + '</div><div role="tabpanel">';
+    if (onglet === 'a_corriger') {
+      h += '<section class="carte"><h2>Mes élèves</h2>' + (miens.length ? miens.map(function (d) { return fiche(d, 'a_corriger'); }).join('') : '<p class="discret vide">Rien à corriger. Bel équilibre.</p>') + '</section>' +
+        '<section class="carte"><h2>Entraide entre professeurs</h2><p class="discret">Des élèves qui ont accepté l’entraide. Prends une demande en charge pour lire les réponses : une seule personne à la fois.</p>' +
+        (entraide.length ? entraide.map(function (d) { return fiche(d, 'a_corriger'); }).join('') : '<p class="discret vide">Aucune demande en commun pour l’instant.</p>') + '</section>';
+    } else if (onglet === 'corrigees') {
+      h += '<section class="carte"><h2>Corrigées</h2>' + (corrigees.length ? corrigees.map(function (d) { return fiche(d, 'corrigees'); }).join('') : '<p class="discret vide">Aucune évaluation corrigée pour l’instant.</p>') + '</section>';
+    } else h += vueParEleve();
+    h += '</div>';
+    racine.innerHTML = h;
+  }
+
+  async function charger() {
+    const r = await Promise.all([client.rpc('lire_evaluations_enseignant', { p_vue: 'a_corriger' }), client.rpc('lire_evaluations_enseignant', { p_vue: 'corrigees' }), client.rpc('lire_eleves_enseignant')]);
+    aCorriger = !r[0].error && Array.isArray(r[0].data) ? r[0].data : [];
+    corrigees = !r[1].error && Array.isArray(r[1].data) ? r[1].data : [];
+    eleves = !r[2].error && Array.isArray(r[2].data) ? r[2].data : [];
+    if (r[0].error) console.info('evaluations-prof : fonction serveur absente ? (migration_entraide).', r[0].error.message || r[0].error);
+  }
+  const RAISONS = { indisponible: 'Déjà prise ou plus disponible.', pas_d_accord: 'L’élève n’a pas accepté l’entraide.', interdit: 'Action non permise.', deja_traitee: 'Déjà traitée.' };
+  async function agir(b) {
+    const id = b.dataset.id, a = b.dataset.a;
+    if (a === 'lire') { ouvertes[id] = !ouvertes[id]; rendre(); return; }
+    const d = aCorriger.find(function (x) { return String(x.id) === id; });
+    let r; b.disabled = true; messages[id] = ['…', ''];
+    try {
+      if (a === 'prendre') r = await client.rpc('prendre_en_charge_demande', { p_demande_id: id });
+      else if (a === 'liberer') r = await client.rpc('liberer_demande', { p_demande_id: id });
+      else if (a === 'commun') r = await client.rpc('mettre_en_commun_demande', { p_demande_id: id, p_commun: b.dataset.v === '1' });
+      else if (a === 'valider') {
+        const champ = document.getElementById('c' + id), com = champ ? champ.value : '';
+        r = d && d.a_moi ? await client.rpc('valider_demande_epreuve', { p_demande_id: id, p_commentaire: com }) : await client.rpc('valider_demande_entraide', { p_demande_id: id, p_commentaire: com });
+      }
+    } catch (e) { r = { error: e }; }
+    const ok = r && !r.error && r.data && (r.data === true || r.data.ok !== false);
+    if (ok) { messages = {}; if (a === 'prendre') ouvertes[id] = true; await charger(); messages[id] = a === 'valider' ? ['Validé. Merci !', 'ok'] : ['', '']; }
+    else messages[id] = [(r && r.data && RAISONS[r.data.raison]) || 'Impossible pour l’instant. Réessaie un peu plus tard.', 'err'];
+    rendre();
+  }
+  racine.addEventListener('click', function (e) {
+    const o = e.target.closest('.onglet'); if (o) { onglet = o.dataset.onglet; rendre(); return; }
+    const b = e.target.closest('button[data-a]'); if (b) agir(b);
+  });
+  racine.addEventListener('change', function (e) { if (e.target.id === 'selEleve') { filtreEleve = e.target.value; rendre(); const s = document.getElementById('selEleve'); if (s) s.focus(); } });
+
+  async function lancer() {
+    racine.innerHTML = '<p class="discret vide">Chargement…</p>';
+    try { if (prog) await prog.restaurerSessionEtProfil(); } catch (e) {}
+    let prof = null; try { prof = prog ? await prog.essayerModeProfesseur() : null; } catch (e) {}
+    client = prog ? prog.client : null;
+    if (!prof || !client) { racine.innerHTML = '<h1>Évaluations</h1><section class="carte"><p class="discret vide">Cette page est réservée aux professeurs. Connecte-toi avec ton compte professeur.</p><div class="actions"><a class="bouton" href="index.html">Retour</a></div></section>'; return; }
+    await charger(); rendre();
+  }
+  lancer();
+})();
+</script>
+</body>
+</html>

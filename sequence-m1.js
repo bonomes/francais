@@ -79,6 +79,18 @@
        expliquées ailleurs (eo inchangée). noteE (-e muet) : on précise d'abord que le verbe change de terminaison selon le sujet pour en, eo, zh, ja, ko, vi, ht, tl, id, sv, no. Le français ne change pas.
        Restent identiques pour toutes les langues : noteI (infinitif après « aimer ») et noteR (déjà adaptée : elle nomme la préposition de chaque langue).
    🆕 (06-12-2026) v39 :
+   🆕 (08-12-2026) v43 (suite) — POSES, SURLIGNAGE, ABANDON, SIGNALEMENT :
+     • Surlignage des mots clés : le dégradé laissait le haut transparent (coins du haut invisibles, « tronqué ») ; fond plein, interligne 1,5.
+     • Épreuve : Bek change de pose par type d'exercice (dictée : solennelle ; compréhension : examine ; libre : penchée ; défis : concentrée / très concentrée ; révision : compréhensive) et réagit aux réponses
+       des dictées et des défis (juste : heureuse ; erreur : perplexe ; dernier essai raté : déçue) ; émue au récapitulatif. Images de images/reveil, bouche ouverte quand elle existe.
+     • Épreuve (hors répétition ?seul=1) : avertissement avant de commencer (Lecteur) ; « Quitter » demande confirmation avec un texte propre à l'épreuve et appelle callbacks.onAbandon({ motif, repondues, total, resultats })
+       (les réponses déjà validées restent, les autres comptent comme des erreurs ; le professeur voit le nombre d'abandons). La page passe options.seul.
+     • « Signaler un problème » sous chaque question écrite SI la page fournit callbacks.onSignalement(info) (réponse à accepter / enregistrement qui ne correspond pas) ; réservé aux élèves avec assistance active.
+     • 13 nouvelles clés dans les 20 langues (ep_avert, quitter_*_ep, sig_*) : relecture native à faire.
+   🆕 (08-12-2026) v43 — RÉVISION ET « J'AIME JOUER » :
+     • Révision : une ligne annonce qu'on peut toucher une phrase pour l'entendre (+ petit haut-parleur sur chaque phrase) ; deux modes : « Liste » (comme avant) et « Par thème » (Je + -er, un / une, le / la, J'aime…), plusieurs thèmes à la fois.
+       4 nouvelles clés dans les 20 langues : rev_ecoute, rev_mode_liste, rev_mode_themes, rev_themes_aide (relecture native à faire).
+     • Épreuve, « qu'est-ce que Bek aime faire ? » (jouer) : la poupée bouge pendant la question ; « J'aime jouer avec la / une / ma poupée », « avec Nagar », « J'aime tenir la / une poupée », « tenir Nagar » sont acceptés.
    🆕 (07-12-2026) v42 — MISE EN PAGE QUI DÉFILE, RÉVISION, VALIDATION, FORMULATIONS ACCEPTÉES :
      • La scène défile (une carte plus haute que l'écran ne sort plus de l'écran, le haut reste atteignable) ; liste de verbes plus compacte.
      • Avant l'épreuve (fragment 6) : le Lecteur propose une « révision » (offreRevision) : phrases à retenir (touchables), règles déjà vues, rappel « as-tu bien vu ce que Bek mange ? ».
@@ -265,6 +277,20 @@
     'bek-concentree':     'images/reveil/bek_concentree_bouche-fermee_01-01.webp',
     'bek-conscience':     'images/reveil/bek-prise-de-conscience_bouche-fermee_01-01.webp',
     'bek-heureuse-ferme': 'images/reveil/bek_heureuse_bouche-fermee_01-01.webp',
+    // 🆕 v43 : l'épreuve ne laisse plus Bek « plantée » : une pose par type d'exercice, des réactions aux réponses (images/reveil, déjà livrées)
+    'bek-heureuse-ouverte':    'images/reveil/bek_heureuse_bouche-ouverte_01-01.webp',
+    'bek-solennelle':          'images/reveil/bek_solennelle_bouche-fermee_01-01.webp',
+    'bek-solennelle-ouverte':  'images/reveil/bek_solennelle_bouche-ouverte_01-01.webp',
+    'bek-concentree-ouverte':  'images/reveil/bek_concentree_bouche-ouverte_01-01.webp',
+    'bek-examine-ouverte':     'images/reveil/bek-examine_bouche-ouverte_01-01.webp',
+    'bek-penchee':             'images/reveil/bek_penchee_01-01.webp',
+    'bek-tres-concentree':     'images/reveil/bek_tres-concentree_01-01.webp',
+    'bek-comprehensive':       'images/reveil/bek-comprehensive_bouche-fermee_01-01.webp',
+    'bek-comprehensive-ouverte': 'images/reveil/bek-comprehensive_bouche-ouverte_01-01.webp',
+    'bek-perplexe':            'images/reveil/bek-perplexe_01-01.webp',
+    'bek-decue':               'images/reveil/bek_decue_01-01.webp',
+    'bek-emue':                'images/reveil/bek_emue_bouche-fermee_01-01.webp',
+    'bek-emue-ouverte':        'images/reveil/bek_emue_bouche-ouverte_01-01.webp',
     // 🎨 à produire : Bek qui mange (le sourire est franc) ; Bek qui mange sa poutine
     // (enthousiasme très bas : poli, un peu éteint — pas une grimace)
     'bek-mange-sandwich': 'images/m1/bek_mange-sandwich_01-01.webp',
@@ -320,7 +346,9 @@
                          'bek-regarde-film': 'bek-film-ouverte', 'bek-regarde-sandwich': 'bek-sandwich-regarde-ouverte',
                          'bek-regarde-poutine': 'bek-poutine-regarde-ouverte',
                          'bek-regarde-pizza': 'bek-pizza-regarde-ouverte',
-                         'bek-aime-jouer': 'bek-jouer-ouverte' };
+                         'bek-aime-jouer': 'bek-jouer-ouverte',
+                         'bek-heureuse-ferme': 'bek-heureuse-ouverte', 'bek-solennelle': 'bek-solennelle-ouverte', 'bek-concentree': 'bek-concentree-ouverte',
+                         'bek-examine': 'bek-examine-ouverte', 'bek-comprehensive': 'bek-comprehensive-ouverte', 'bek-emue': 'bek-emue-ouverte' };
   const POSE_DE_REPLI = { 'bek-mange-sandwich': 'bek-heureuse-ferme', 'bek-mange-poutine': 'bek-observe',
                           'bek-regarde-film': 'bek-concentree', 'bek-regarde-sandwich': 'bek-observe', 'bek-regarde-poutine': 'bek-observe',
                           'bek-mange-pizza': 'bek-observe', 'bek-regarde-pizza': 'bek-observe',
@@ -577,7 +605,26 @@
     '.m1-rev-regle{margin:0 0 .5rem;padding:.5rem .7rem;background:#FBF6F1;border-left:4px solid var(--peche,#F0A98B);border-radius:.2rem .8rem .8rem .2rem}',
     '.m1-rev-regle b{display:block;margin-bottom:.1rem;font-size:.88rem}',
     '.m1-rev-regle span{font-size:.92rem;line-height:1.35}',
-    '.m1-rev-obs{margin:.7rem 0 .1rem;padding:.6rem .8rem;font-weight:700;line-height:1.35;background:rgba(240,169,139,.28);border:2px dashed var(--peche-fonce,#E08867);border-radius:.9rem}'
+    '.m1-rev-obs{margin:.7rem 0 .1rem;padding:.6rem .8rem;font-weight:700;line-height:1.35;background:rgba(240,169,139,.28);border:2px dashed var(--peche-fonce,#E08867);border-radius:.9rem}',
+    '.m1-rev-aide{margin:.1rem 0 .5rem;font-size:.85rem;font-weight:700;opacity:.75}',
+    '.m1-rev-phrase{position:relative;padding-right:2.4rem}',
+    '.m1-rev-son{position:absolute;right:.75rem;top:50%;transform:translateY(-50%);font-size:1rem;opacity:.55;pointer-events:none}',
+    '.m1-rev-modes{display:flex;gap:.4rem;margin:0 0 .6rem}',
+    '.m1-rev-mode{flex:1;padding:.35rem .6rem;font:inherit;font-weight:800;font-size:.88rem;color:var(--brun-fonce,#4A3B33);background:#fff;border:2px solid var(--peche,#F0A98B);border-radius:999px;cursor:pointer}',
+    '.m1-rev-mode[aria-pressed="true"]{background:var(--peche-fonce,#E08867);border-color:var(--peche-fonce,#E08867);color:#fff}',
+    '.m1-rev-themes{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .5rem}',
+    '.m1-rev-theme{padding:.3rem .7rem;font:inherit;font-weight:800;font-size:.88rem;color:var(--brun-fonce,#4A3B33);background:#fff;border:2px solid var(--peche,#F0A98B);border-radius:.8rem;cursor:pointer}',
+    '.m1-rev-theme[aria-pressed="true"]{background:rgba(240,169,139,.38);border-color:var(--peche-fonce,#E08867)}',
+    '.m1-rev-vide{margin:.4rem 0;font-style:italic;opacity:.7}'
+  ].join('\n');
+  const SIGNAL_CSS = [
+    '.m1-sig{margin-top:.6rem;text-align:center}',
+    '.m1-sig-lien{font-size:.82rem;opacity:.75}',
+    '.m1-sig-panneau{margin:.5rem auto 0;max-width:22rem;padding:.6rem .7rem;border:2px dashed rgba(74,59,51,.3);border-radius:.9rem;text-align:left;display:flex;flex-direction:column;gap:.4rem}',
+    '.m1-sig-panneau label{display:flex;gap:.4rem;align-items:flex-start;font-size:.9rem;font-weight:700}',
+    '.m1-sig-texte{font:inherit;font-size:.9rem;padding:.4rem .6rem;border:2px solid var(--peche,#F0A98B);border-radius:.7rem;width:100%;box-sizing:border-box}',
+    '.m1-sig-boutons{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}',
+    '.m1-sig-msg{margin:.3rem 0 0;font-size:.88rem;font-weight:700}'
   ].join('\n');
   const EPREUVE_CSS = [
     '.m1-liste-mots{margin-top:.9rem;padding:.55rem .7rem;border:2px dashed rgba(74,59,51,.3);border-radius:.9rem;text-align:center}',
@@ -708,7 +755,7 @@
       c_dictee: '*Écoute*, puis *écris ce que tu entends*. La liste de mots est une aide : tu ne peux pas la *toucher*.',
       c_ecoute_ecris: '*Écoute*, puis *écris ce que tu entends*.',
       val_bouton: 'Demander la validation par un professeur', val_envoyee: 'C’est envoyé ! Un professeur validera tes réponses, même si tu n’es pas là. Elles sont gardées.', val_pas_abonne: 'Cette option est réservée aux élèves qui suivent des cours avec un professeur.', val_expire: 'Ton assistance en ligne est terminée. Ton professeur peut la renouveler avec toi.', val_invite: 'Crée un compte pour demander une validation.', val_erreur: 'Impossible pour l’instant. Tes réponses sont gardées : réessaie un peu plus tard.',
-      rev_offre: 'Avant l’épreuve, veux-tu une *révision* ? Je te prépare un résumé de ce que tu as appris.', rev_oui: 'Oui, merci', rev_non: 'Non, ça va', rev_titre: 'Ma révision', rev_phrases: 'Les phrases à retenir', rev_regles: 'Ce qu’il faut savoir', rev_obs: 'Observe bien ! As-tu bien vu ce que Bek mange ? Ça pourrait être important de le savoir.', rev_pret: 'Commencer l’épreuve',
+      rev_offre: 'Avant l’épreuve, veux-tu une *révision* ? Je te prépare un résumé de ce que tu as appris.', rev_oui: 'Oui, merci', rev_non: 'Non, ça va', rev_titre: 'Ma révision', rev_phrases: 'Les phrases à retenir', rev_regles: 'Ce qu’il faut savoir', rev_obs: 'Observe bien ! As-tu bien vu ce que Bek mange ? Ça pourrait être important de le savoir.', rev_pret: 'Commencer l’épreuve', rev_ecoute: 'Touche une phrase pour l’entendre.', rev_mode_liste: 'Liste', rev_mode_themes: 'Par thème', rev_themes_aide: 'Choisis un ou plusieurs thèmes.', ep_avert: 'Avant de commencer : prépare-toi bien et assure-toi d’avoir le temps de répondre. Si tu quittes pendant l’épreuve, les réponses non validées seront comptées comme des erreurs.', quitter_titre_ep: 'Quitter l’épreuve\u00a0?', quitter_info_ep: 'Les réponses non validées seront comptées comme des erreurs, et ton abandon sera noté.', sig_lien: 'Signaler un problème', sig_type1: 'Ma réponse devrait être acceptée', sig_type2: 'L’enregistrement ne correspond pas', sig_message_ph: 'Précision (facultatif)', sig_envoyer: 'Envoyer', sig_annuler: 'Annuler', sig_merci: 'Merci ! Un professeur va regarder ça.', sig_reserve: 'Le signalement est réservé aux élèves qui ont une assistance en ligne active avec un professeur.', sig_limite: 'Tu as déjà envoyé plusieurs signalements aujourd’hui. Réessaie demain.', sig_erreur: 'Impossible pour l’instant. Réessaie un peu plus tard.',
       noteG_titre: 'Masculin et féminin',
       noteG: 'En français, chaque nom est masculin ou féminin, même les choses. Le petit mot devant (un, une) change : « un sandwich » (masculin), « une poutine » (féminin). Ça ne se devine pas : on apprend chaque mot avec son petit mot.',
       c_rappel: 'Tu as déjà vu cette phrase. *Construis-la* de mémoire.', c_finale: 'Complète la *fin* du verbe.',
@@ -841,7 +888,7 @@
       c_dictee: '*Listen*, then *write what you hear*. The word list is a help: you can’t *tap* it.',
       c_ecoute_ecris: '*Listen*, then *write what you hear*.',
       val_bouton: 'Ask a teacher to validate', val_envoyee: 'Sent! A teacher will check your answers, even if you’re not there. They are saved.', val_pas_abonne: 'This option is for students who take lessons with a teacher.', val_expire: 'Your online assistance has ended. Your teacher can renew it with you.', val_invite: 'Create an account to ask for validation.', val_erreur: 'Not possible right now. Your answers are saved: try again a little later.',
-      rev_offre: 'Before the test, would you like a *review*? I’ll prepare a summary of what you’ve learned.', rev_oui: 'Yes, please', rev_non: 'No, I’m fine', rev_titre: 'My review', rev_phrases: 'Sentences to remember', rev_regles: 'Good to know', rev_obs: 'Look carefully! Did you notice what Bek is eating? It could be important.', rev_pret: 'Start the test',
+      rev_offre: 'Before the test, would you like a *review*? I’ll prepare a summary of what you’ve learned.', rev_oui: 'Yes, please', rev_non: 'No, I’m fine', rev_titre: 'My review', rev_phrases: 'Sentences to remember', rev_regles: 'Good to know', rev_obs: 'Look carefully! Did you notice what Bek is eating? It could be important.', rev_pret: 'Start the test', rev_ecoute: 'Tap a sentence to hear it.', rev_mode_liste: 'List', rev_mode_themes: 'By topic', rev_themes_aide: 'Choose one or more topics.', ep_avert: 'Before you start: get ready and make sure you have time to answer. If you leave during the test, the answers you haven’t submitted will count as mistakes.', quitter_titre_ep: 'Leave the test?', quitter_info_ep: 'Answers not submitted will count as mistakes, and your leaving will be noted.', sig_lien: 'Report a problem', sig_type1: 'My answer should be accepted', sig_type2: 'The recording doesn’t match', sig_message_ph: 'Details (optional)', sig_envoyer: 'Send', sig_annuler: 'Cancel', sig_merci: 'Thank you! A teacher will take a look.', sig_reserve: 'Reporting is for students with active online assistance from a teacher.', sig_limite: 'You have already sent several reports today. Try again tomorrow.', sig_erreur: 'Not possible right now. Try again a little later.',
       noteG_titre: 'Masculine and feminine',
       noteG: 'In French, every noun is either masculine or feminine, even things like a sandwich or a poutine. English nouns have no gender, but French needs it: the little word in front (un, une, a bit like “a” in English) changes: “un sandwich” (masculine), “une poutine” (feminine). It has nothing to do with being a man or a woman: it is only grammar, and you can’t guess it from the meaning. So learn each word together with its little word.',
       c_rappel: 'You have already seen this sentence. *Build it* from memory.', c_finale: 'Complete the *end* of the verb.',
@@ -1000,7 +1047,7 @@
       c_dictee: '*Escucha* y luego *escribe lo que oyes*. La lista de palabras es una ayuda: no se puede *tocar*.',
       c_ecoute_ecris: '*Escucha* y luego *escribe lo que oyes*.',
       val_bouton: 'Pedir la validación de un profesor', val_envoyee: '¡Enviado! Un profesor revisará tus respuestas, aunque no estés presente. Están guardadas.', val_pas_abonne: 'Esta opción es para los alumnos que dan clases con un profesor.', val_expire: 'Tu asistencia en línea ha terminado. Tu profesor puede renovarla contigo.', val_invite: 'Crea una cuenta para pedir una validación.', val_erreur: 'No es posible ahora. Tus respuestas están guardadas: inténtalo un poco más tarde.',
-      rev_offre: 'Antes de la prueba, ¿quieres un *repaso*? Te preparo un resumen de lo que has aprendido.', rev_oui: 'Sí, gracias', rev_non: 'No, así está bien', rev_titre: 'Mi repaso', rev_phrases: 'Frases para recordar', rev_regles: 'Conviene saber', rev_obs: '¡Fíjate bien! ¿Te has fijado en lo que come Bek? Puede ser importante.', rev_pret: 'Empezar la prueba',
+      rev_offre: 'Antes de la prueba, ¿quieres un *repaso*? Te preparo un resumen de lo que has aprendido.', rev_oui: 'Sí, gracias', rev_non: 'No, así está bien', rev_titre: 'Mi repaso', rev_phrases: 'Frases para recordar', rev_regles: 'Conviene saber', rev_obs: '¡Fíjate bien! ¿Te has fijado en lo que come Bek? Puede ser importante.', rev_pret: 'Empezar la prueba', rev_ecoute: 'Toca una frase para escucharla.', rev_mode_liste: 'Lista', rev_mode_themes: 'Por tema', rev_themes_aide: 'Elige uno o varios temas.', ep_avert: 'Antes de empezar: prepárate bien y asegúrate de tener tiempo para responder. Si sales durante la prueba, las respuestas no validadas contarán como errores.', quitter_titre_ep: '¿Salir de la prueba?', quitter_info_ep: 'Las respuestas no validadas contarán como errores y se anotará tu abandono.', sig_lien: 'Informar de un problema', sig_type1: 'Mi respuesta debería aceptarse', sig_type2: 'La grabación no coincide', sig_message_ph: 'Detalles (opcional)', sig_envoyer: 'Enviar', sig_annuler: 'Cancelar', sig_merci: '¡Gracias! Un profesor lo revisará.', sig_reserve: 'El aviso está reservado a los alumnos con asistencia en línea activa con un profesor.', sig_limite: 'Ya has enviado varios avisos hoy. Inténtalo de nuevo mañana.', sig_erreur: 'No es posible por ahora. Inténtalo un poco más tarde.',
       noteG_titre: 'Masculino y femenino',
       noteG: 'Como en español, en francés todos los nombres son masculinos o femeninos. Ojo: el género no siempre coincide con el del español. Aprende cada palabra con la palabrita de delante (un, une): “un sandwich” (masculino), “une poutine” (femenino).',
       c_rappel: 'Ya has visto esta frase. *Constrúyela* de memoria.', c_finale: 'Completa el *final* del verbo.',
@@ -1193,7 +1240,7 @@
       c_dictee: '*Ascolta*, poi *scrivi quello che senti*. L’elenco di parole è un aiuto: non si può *toccare*.',
       c_ecoute_ecris: '*Ascolta*, poi *scrivi quello che senti*.',
       val_bouton: 'Chiedi la convalida di un insegnante', val_envoyee: 'Inviato! Un insegnante controllerà le tue risposte, anche se non ci sei. Sono salvate.', val_pas_abonne: 'Questa opzione è riservata agli studenti che seguono lezioni con un insegnante.', val_expire: 'La tua assistenza online è terminata. Il tuo insegnante può rinnovarla con te.', val_invite: 'Crea un account per chiedere una convalida.', val_erreur: 'Al momento non è possibile. Le tue risposte sono salvate: riprova più tardi.',
-      rev_offre: 'Prima della prova, vuoi un *ripasso*? Ti preparo un riassunto di ciò che hai imparato.', rev_oui: 'Sì, grazie', rev_non: 'No, va bene così', rev_titre: 'Il mio ripasso', rev_phrases: 'Frasi da ricordare', rev_regles: 'Da sapere', rev_obs: 'Osserva bene! Hai visto cosa mangia Bek? Potrebbe essere importante.', rev_pret: 'Inizia la prova',
+      rev_offre: 'Prima della prova, vuoi un *ripasso*? Ti preparo un riassunto di ciò che hai imparato.', rev_oui: 'Sì, grazie', rev_non: 'No, va bene così', rev_titre: 'Il mio ripasso', rev_phrases: 'Frasi da ricordare', rev_regles: 'Da sapere', rev_obs: 'Osserva bene! Hai visto cosa mangia Bek? Potrebbe essere importante.', rev_pret: 'Inizia la prova', rev_ecoute: 'Tocca una frase per ascoltarla.', rev_mode_liste: 'Elenco', rev_mode_themes: 'Per argomento', rev_themes_aide: 'Scegli uno o più argomenti.', ep_avert: 'Prima di iniziare: preparati bene e assicurati di avere il tempo di rispondere. Se esci durante la prova, le risposte non convalidate conteranno come errori.', quitter_titre_ep: 'Uscire dalla prova?', quitter_info_ep: 'Le risposte non convalidate conteranno come errori e il tuo abbandono verrà annotato.', sig_lien: 'Segnala un problema', sig_type1: 'La mia risposta dovrebbe essere accettata', sig_type2: 'La registrazione non corrisponde', sig_message_ph: 'Dettagli (facoltativo)', sig_envoyer: 'Invia', sig_annuler: 'Annulla', sig_merci: 'Grazie! Un insegnante lo controllerà.', sig_reserve: 'La segnalazione è riservata agli studenti con assistenza online attiva con un insegnante.', sig_limite: 'Hai già inviato diverse segnalazioni oggi. Riprova domani.', sig_erreur: 'Non è possibile per ora. Riprova un po’ più tardi.',
       noteG_titre: 'Maschile e femminile',
       noteG: 'Come in italiano, ogni nome francese è maschile o femminile. Ma il genere non sempre coincide con quello italiano. Impara ogni parola insieme alla parolina davanti (un, une): “un sandwich” (maschile), “une poutine” (femminile).',
       c_rappel: 'Hai già visto questa frase. *Costruiscila* a memoria.', c_finale: 'Completa la *fine* del verbo.',
@@ -1386,7 +1433,7 @@
       c_dictee: '*Oiça* e depois *escreva o que ouviu*. A lista de palavras é uma ajuda: não se pode *tocar* nela.',
       c_ecoute_ecris: '*Oiça* e depois *escreva o que ouviu*.',
       val_bouton: 'Pedir a validação de um professor', val_envoyee: 'Enviado! Um professor vai verificar as suas respostas, mesmo que não esteja presente. Estão guardadas.', val_pas_abonne: 'Esta opção é para os alunos que têm aulas com um professor.', val_expire: 'A sua assistência em linha terminou. O seu professor pode renová-la consigo.', val_invite: 'Crie uma conta para pedir uma validação.', val_erreur: 'De momento não é possível. As suas respostas estão guardadas: tente mais tarde.',
-      rev_offre: 'Antes da prova, quer fazer uma *revisão*? Vou preparar um resumo do que aprendeu.', rev_oui: 'Sim, por favor', rev_non: 'Não, está bem', rev_titre: 'A minha revisão', rev_phrases: 'Frases para lembrar', rev_regles: 'Convém saber', rev_obs: 'Observe bem! Reparou no que a Bek come? Pode ser importante.', rev_pret: 'Começar a prova',
+      rev_offre: 'Antes da prova, quer fazer uma *revisão*? Vou preparar um resumo do que aprendeu.', rev_oui: 'Sim, por favor', rev_non: 'Não, está bem', rev_titre: 'A minha revisão', rev_phrases: 'Frases para lembrar', rev_regles: 'Convém saber', rev_obs: 'Observe bem! Reparou no que a Bek come? Pode ser importante.', rev_pret: 'Começar a prova', rev_ecoute: 'Toque numa frase para a ouvir.', rev_mode_liste: 'Lista', rev_mode_themes: 'Por tema', rev_themes_aide: 'Escolha um ou mais temas.', ep_avert: 'Antes de começar: prepare-se bem e certifique-se de que tem tempo para responder. Se sair durante a prova, as respostas não validadas contarão como erros.', quitter_titre_ep: 'Sair da prova?', quitter_info_ep: 'As respostas não validadas contarão como erros e a sua saída ficará registada.', sig_lien: 'Comunicar um problema', sig_type1: 'A minha resposta devia ser aceite', sig_type2: 'A gravação não corresponde', sig_message_ph: 'Detalhes (opcional)', sig_envoyer: 'Enviar', sig_annuler: 'Cancelar', sig_merci: 'Obrigado! Um professor vai ver isto.', sig_reserve: 'A comunicação está reservada a alunos com assistência online ativa com um professor.', sig_limite: 'Já enviou vários avisos hoje. Tente novamente amanhã.', sig_erreur: 'Não é possível neste momento. Tente um pouco mais tarde.',
       noteG_titre: 'Masculino e feminino',
       noteG: 'Como em português, todo o nome francês é masculino ou feminino. Mas o género nem sempre coincide com o do português. Aprende cada palavra com a palavrinha que vem antes (un, une): “un sandwich” (masculino), “une poutine” (feminino).',
       c_rappel: 'Esta frase já apareceu. *Construa-a* de memória.', c_finale: 'Complete o *final* do verbo.',
@@ -1579,7 +1626,7 @@
       c_dictee: '*Escolta* i després *escriu el que sents*. La llista de paraules és una ajuda: no es pot *tocar*.',
       c_ecoute_ecris: '*Escolta* i després *escriu el que sents*.',
       val_bouton: 'Demanar la validació d’un professor', val_envoyee: 'Enviat! Un professor revisarà les teves respostes, encara que no hi siguis. Estan guardades.', val_pas_abonne: 'Aquesta opció és per als alumnes que fan classes amb un professor.', val_expire: 'La teva assistència en línia ha acabat. El teu professor la pot renovar amb tu.', val_invite: 'Crea un compte per demanar una validació.', val_erreur: 'Ara no és possible. Les teves respostes estan guardades: torna-ho a provar una mica més tard.',
-      rev_offre: 'Abans de la prova, vols una *revisió*? Et preparo un resum del que has après.', rev_oui: 'Sí, gràcies', rev_non: 'No, així està bé', rev_titre: 'La meva revisió', rev_phrases: 'Frases per recordar', rev_regles: 'Convé saber', rev_obs: 'Fixa-t’hi bé! T’has fixat en el que menja la Bek? Pot ser important.', rev_pret: 'Començar la prova',
+      rev_offre: 'Abans de la prova, vols una *revisió*? Et preparo un resum del que has après.', rev_oui: 'Sí, gràcies', rev_non: 'No, així està bé', rev_titre: 'La meva revisió', rev_phrases: 'Frases per recordar', rev_regles: 'Convé saber', rev_obs: 'Fixa-t’hi bé! T’has fixat en el que menja la Bek? Pot ser important.', rev_pret: 'Començar la prova', rev_ecoute: 'Toca una frase per escoltar-la.', rev_mode_liste: 'Llista', rev_mode_themes: 'Per tema', rev_themes_aide: 'Tria un o més temes.', ep_avert: 'Abans de començar: prepara’t bé i assegura’t que tens temps per respondre. Si surts durant la prova, les respostes no validades comptaran com a errors.', quitter_titre_ep: 'Vols sortir de la prova?', quitter_info_ep: 'Les respostes no validades comptaran com a errors i s’anotarà que has abandonat.', sig_lien: 'Informa d’un problema', sig_type1: 'La meva resposta s’hauria d’acceptar', sig_type2: 'L’enregistrament no coincideix', sig_message_ph: 'Detalls (opcional)', sig_envoyer: 'Envia', sig_annuler: 'Cancel·la', sig_merci: 'Gràcies! Un professor ho mirarà.', sig_reserve: 'L’avís està reservat als alumnes amb assistència en línia activa amb un professor.', sig_limite: 'Avui ja has enviat diversos avisos. Torna-ho a provar demà.', sig_erreur: 'No és possible ara mateix. Torna-ho a provar una mica més tard.',
       noteG_titre: 'Masculí i femení',
       noteG: 'Com en català, tots els noms francesos són masculins o femenins. Però el gènere no sempre coincideix amb el del català. Aprèn cada paraula amb el seu article (un, une): “un sandwich” (masculí), “une poutine” (femení).',
       c_rappel: 'Ja has vist aquesta frase. *Construeix-la* de memòria.', c_finale: 'Completa el *final* del verb.',
@@ -1772,7 +1819,7 @@
       c_dictee: '*Aŭskultu*, poste *skribu tion, kion vi aŭdas*. La vortlisto estas helpo: oni ne povas *tuŝi* ĝin.',
       c_ecoute_ecris: '*Aŭskultu*, poste *skribu tion, kion vi aŭdas*.',
       val_bouton: 'Peti validigon de instruisto', val_envoyee: 'Sendita! Instruisto kontrolos viajn respondojn, eĉ se vi ne ĉeestas. Ili estas konservitaj.', val_pas_abonne: 'Ĉi tiu opcio estas por lernantoj, kiuj havas lecionojn kun instruisto.', val_expire: 'Via reta asisto finiĝis. Via instruisto povas renovigi ĝin kun vi.', val_invite: 'Kreu konton por peti validigon.', val_erreur: 'Nun ne eblas. Viaj respondoj estas konservitaj: provu denove iom pli poste.',
-      rev_offre: 'Antaŭ la provo, ĉu vi volas *ripetadon*? Mi pretigos resumon de tio, kion vi lernis.', rev_oui: 'Jes, dankon', rev_non: 'Ne, bone', rev_titre: 'Mia ripetado', rev_phrases: 'Frazoj por memori', rev_regles: 'Bone scii', rev_obs: 'Atentu! Ĉu vi rimarkis, kion Bek manĝas? Tio povus esti grava.', rev_pret: 'Komenci la provon',
+      rev_offre: 'Antaŭ la provo, ĉu vi volas *ripetadon*? Mi pretigos resumon de tio, kion vi lernis.', rev_oui: 'Jes, dankon', rev_non: 'Ne, bone', rev_titre: 'Mia ripetado', rev_phrases: 'Frazoj por memori', rev_regles: 'Bone scii', rev_obs: 'Atentu! Ĉu vi rimarkis, kion Bek manĝas? Tio povus esti grava.', rev_pret: 'Komenci la provon', rev_ecoute: 'Tuŝu frazon por aŭdi ĝin.', rev_mode_liste: 'Listo', rev_mode_themes: 'Laŭ temo', rev_themes_aide: 'Elektu unu aŭ pli da temoj.', ep_avert: 'Antaŭ ol komenci: bone pretiĝu kaj certigu, ke vi havas tempon por respondi. Se vi forlasas la provon, la nevalidigitaj respondoj kalkuliĝos kiel eraroj.', quitter_titre_ep: 'Ĉu forlasi la provon?', quitter_info_ep: 'La nevalidigitaj respondoj kalkuliĝos kiel eraroj, kaj via forlaso estos notita.', sig_lien: 'Raporti problemon', sig_type1: 'Mia respondo devus esti akceptata', sig_type2: 'La registraĵo ne kongruas', sig_message_ph: 'Detaloj (libervole)', sig_envoyer: 'Sendi', sig_annuler: 'Nuligi', sig_merci: 'Dankon! Instruisto rigardos tion.', sig_reserve: 'Raportado estas rezervita por lernantoj kun aktiva reta asistado kun instruisto.', sig_limite: 'Hodiaŭ vi jam sendis plurajn raportojn. Reprovu morgaŭ.', sig_erreur: 'Ne eblas nun. Reprovu iom pli poste.',
       noteG_titre: 'Vira kaj ina',
       noteG: 'En la franca, ĉiu substantivo estas vira aŭ ina, eĉ la aĵoj (Esperanto ne havas tian distingon). La vorteto antaŭ ĝi (un, une) ankaŭ ŝanĝiĝas: “un sandwich” (vira), “une poutine” (ina). Tio estas nur gramatiko, senrilata al viro aŭ virino, kaj ne diveneblas laŭ la senco. Do lernu ĉiun vorton kune kun la vorteto antaŭ ĝi.',
       c_rappel: 'Vi jam vidis ĉi tiun frazon. *Konstruu ĝin* el memoro.', c_finale: 'Kompletigu la *finaĵon* de la verbo.',
@@ -1965,7 +2012,7 @@
       c_dictee: '*听*，然后*写下你听到的*。词表是个帮助：它*不能点*。',
       c_ecoute_ecris: '*听*，然后*写下你听到的*。',
       val_bouton: '请老师确认我的答案', val_envoyee: '已发送！老师会检查你的答案，即使你不在场。答案已保存。', val_pas_abonne: '此功能适用于跟老师上课的学生。', val_expire: '你的在线协助已结束。老师可以和你一起续期。', val_invite: '请先创建账号，再申请确认。', val_erreur: '暂时无法完成。你的答案已保存，请稍后再试。',
-      rev_offre: '测验之前，要不要先*复习*一下？我来帮你整理一份学过内容的小结。', rev_oui: '好的，谢谢', rev_non: '不用了', rev_titre: '我的复习', rev_phrases: '要记住的句子', rev_regles: '需要知道的', rev_obs: '仔细看！你注意到 Bek 在吃什么了吗？这可能很重要。', rev_pret: '开始测验',
+      rev_offre: '测验之前，要不要先*复习*一下？我来帮你整理一份学过内容的小结。', rev_oui: '好的，谢谢', rev_non: '不用了', rev_titre: '我的复习', rev_phrases: '要记住的句子', rev_regles: '需要知道的', rev_obs: '仔细看！你注意到 Bek 在吃什么了吗？这可能很重要。', rev_pret: '开始测验', rev_ecoute: '点一下句子就能听到发音。', rev_mode_liste: '列表', rev_mode_themes: '按主题', rev_themes_aide: '选择一个或多个主题。', ep_avert: '开始之前：请做好准备，并确保有时间作答。如果测验中途退出，尚未提交的答案将按错误计算。', quitter_titre_ep: '要退出测验吗？', quitter_info_ep: '尚未提交的答案将按错误计算，并会记录你中途退出。', sig_lien: '报告问题', sig_type1: '我的答案应该被接受', sig_type2: '录音与内容不符', sig_message_ph: '补充说明（可选）', sig_envoyer: '发送', sig_annuler: '取消', sig_merci: '谢谢！老师会查看的。', sig_reserve: '报告功能仅限于有老师在线辅导的学员。', sig_limite: '你今天已经发送了好几次报告，请明天再试。', sig_erreur: '暂时无法完成，请稍后再试。',
       noteG_titre: '阳性和阴性',
       noteG: '法语的每个名词都分为“阳性”或“阴性”，连物品也一样（汉语没有这种区分）。名词前面的词（un、une）也会随之变化：“un sandwich”（阳性），“une poutine”（阴性）。这只是语法，跟是男是女无关，也无法靠意思猜出来。所以要把每个词和它前面的词一起记。',
       c_rappel: '这个句子你见过。请*凭记忆*把它拼出来。', c_finale: '补全动词的*结尾*。',
@@ -2210,7 +2257,7 @@
       c_dictee: '*聞いて*、聞こえたとおりに*書き*ましょう。単語リストはヒントです。*触る*ことはできません。',
       c_ecoute_ecris: '*聞いて*、聞こえたとおりに*書き*ましょう。',
       val_bouton: '先生に確認をお願いする', val_envoyee: '送信しました！あなたがいなくても、先生が答えを確認します。答えは保存されています。', val_pas_abonne: 'この機能は、先生のレッスンを受けている生徒向けです。', val_expire: 'オンラインのサポート期間が終わりました。先生と一緒に更新できます。', val_invite: '確認をお願いするには、アカウントを作ってください。', val_erreur: '今はできません。答えは保存されています。少しあとでもう一度試してください。',
-      rev_offre: 'テストの前に、*復習*をしますか？これまで学んだことをまとめます。', rev_oui: 'はい、お願いします', rev_non: 'いいえ、大丈夫です', rev_titre: '私の復習', rev_phrases: '覚えておきたい文', rev_regles: '知っておくこと', rev_obs: 'よく見てください！Bek が何を食べていたか、覚えていますか？大切かもしれません。', rev_pret: 'テストを始める',
+      rev_offre: 'テストの前に、*復習*をしますか？これまで学んだことをまとめます。', rev_oui: 'はい、お願いします', rev_non: 'いいえ、大丈夫です', rev_titre: '私の復習', rev_phrases: '覚えておきたい文', rev_regles: '知っておくこと', rev_obs: 'よく見てください！Bek が何を食べていたか、覚えていますか？大切かもしれません。', rev_pret: 'テストを始める', rev_ecoute: '文をタップすると音声が聞けます。', rev_mode_liste: 'リスト', rev_mode_themes: 'テーマ別', rev_themes_aide: 'テーマを1つ以上選んでください。', ep_avert: '始める前に：しっかり準備して、答える時間があるか確認してください。テストの途中で終了すると、確定していない答えは間違いとして数えられます。', quitter_titre_ep: 'テストをやめますか？', quitter_info_ep: '確定していない答えは間違いとして数えられ、途中で終了したことが記録されます。', sig_lien: '問題を報告する', sig_type1: '私の答えも正解にしてほしい', sig_type2: '録音が内容と合っていない', sig_message_ph: '補足（任意）', sig_envoyer: '送信', sig_annuler: 'キャンセル', sig_merci: 'ありがとうございます！先生が確認します。', sig_reserve: '報告は、先生のオンラインサポートが有効な生徒のみ利用できます。', sig_limite: '今日はすでに何件か報告しています。明日またお試しください。', sig_erreur: '今は利用できません。しばらくしてからもう一度お試しください。',
       noteG_titre: '男性と女性',
       noteG: 'フランス語では、物も含めてすべての名詞が「男性」か「女性」に分かれます（日本語にはない区別です）。名詞の前につく言葉（un、une）も変わります：“un sandwich”（男性）、“une poutine”（女性）。男か女かという意味とは関係のない文法上の決まりで、意味から当てることもできません。だから、単語は前につく言葉と一緒に覚えましょう。',
       c_rappel: 'この文は前に見ました。*思い出して*組み立てましょう。', c_finale: '動詞の*語尾*を書きましょう。',
@@ -2338,7 +2385,7 @@
       c_dictee: '*듣고*, *들은 것을 써 보세요*. 단어 목록은 도움이에요: *누를 수는* 없어요.',
       c_ecoute_ecris: '*듣고*, *들은 것을 써 보세요*.',
       val_bouton: '선생님께 확인 요청하기', val_envoyee: '보냈어요! 선생님이 답을 확인해 줄 거예요. 지금 없어도 괜찮아요. 답은 저장되어 있어요.', val_pas_abonne: '이 기능은 선생님과 수업을 하는 학생을 위한 거예요.', val_expire: '온라인 지원 기간이 끝났어요. 선생님과 함께 연장할 수 있어요.', val_invite: '확인을 요청하려면 계정을 만드세요.', val_erreur: '지금은 할 수 없어요. 답은 저장되어 있으니 잠시 후에 다시 해 보세요.',
-      rev_offre: '시험 전에 *복습*을 할까요? 지금까지 배운 내용을 정리해 드릴게요.', rev_oui: '네, 좋아요', rev_non: '아니요, 괜찮아요', rev_titre: '나의 복습', rev_phrases: '기억할 문장', rev_regles: '알아 두면 좋은 것', rev_obs: '잘 보세요! Bek이 무엇을 먹는지 봤나요? 중요할 수 있어요.', rev_pret: '시험 시작',
+      rev_offre: '시험 전에 *복습*을 할까요? 지금까지 배운 내용을 정리해 드릴게요.', rev_oui: '네, 좋아요', rev_non: '아니요, 괜찮아요', rev_titre: '나의 복습', rev_phrases: '기억할 문장', rev_regles: '알아 두면 좋은 것', rev_obs: '잘 보세요! Bek이 무엇을 먹는지 봤나요? 중요할 수 있어요.', rev_pret: '시험 시작', rev_ecoute: '문장을 누르면 소리를 들을 수 있어요.', rev_mode_liste: '목록', rev_mode_themes: '주제별', rev_themes_aide: '주제를 하나 이상 고르세요.', ep_avert: '시작하기 전에: 충분히 준비하고 답할 시간이 있는지 확인하세요. 시험 중에 나가면 확인되지 않은 답은 오답으로 처리돼요.', quitter_titre_ep: '시험을 그만둘까요?', quitter_info_ep: '확인되지 않은 답은 오답으로 처리되고, 중도 포기가 기록돼요.', sig_lien: '문제 신고하기', sig_type1: '내 답도 정답으로 인정되어야 해요', sig_type2: '녹음이 내용과 맞지 않아요', sig_message_ph: '자세한 내용 (선택)', sig_envoyer: '보내기', sig_annuler: '취소', sig_merci: '고마워요! 선생님이 확인할게요.', sig_reserve: '신고는 선생님과 온라인 지원이 활성화된 학생만 할 수 있어요.', sig_limite: '오늘은 이미 여러 번 신고했어요. 내일 다시 시도해 주세요.', sig_erreur: '지금은 할 수 없어요. 잠시 후 다시 시도해 주세요.',
       noteG_titre: '남성과 여성',
       noteG: '프랑스어에서는 사물까지 포함해 모든 명사가 남성 또는 여성이에요(한국어에는 없는 구분이에요). 명사 앞에 붙는 말(un, une)도 달라져요: “un sandwich”(남성), “une poutine”(여성). 실제 남자·여자와는 상관없는 문법 규칙이고, 뜻으로 짐작할 수도 없어요. 그래서 단어는 앞에 붙는 말과 함께 외우세요.',
       c_rappel: '이 문장은 이미 봤어요. *기억을 떠올려* 만들어 보세요.', c_finale: '동사의 *끝부분*을 완성하세요.',
@@ -2531,7 +2578,7 @@
       c_dictee: '*Nghe*, rồi *viết những gì bạn nghe được*. Danh sách từ là một sự hỗ trợ: bạn không thể *chạm* vào nó.',
       c_ecoute_ecris: '*Nghe*, rồi *viết những gì bạn nghe được*.',
       val_bouton: 'Nhờ giáo viên xác nhận', val_envoyee: 'Đã gửi! Giáo viên sẽ kiểm tra câu trả lời của bạn, kể cả khi bạn không có mặt. Câu trả lời đã được lưu.', val_pas_abonne: 'Tính năng này dành cho học viên đang học với giáo viên.', val_expire: 'Thời hạn hỗ trợ trực tuyến của bạn đã hết. Giáo viên có thể gia hạn cùng bạn.', val_invite: 'Hãy tạo tài khoản để nhờ xác nhận.', val_erreur: 'Hiện chưa thực hiện được. Câu trả lời của bạn đã được lưu, hãy thử lại sau một chút.',
-      rev_offre: 'Trước bài kiểm tra, bạn có muốn *ôn lại* không? Mình sẽ soạn một bản tóm tắt những gì bạn đã học.', rev_oui: 'Có, cảm ơn', rev_non: 'Không, mình ổn', rev_titre: 'Bản ôn tập của mình', rev_phrases: 'Những câu cần nhớ', rev_regles: 'Điều nên biết', rev_obs: 'Hãy quan sát kỹ! Bạn có để ý Bek đang ăn gì không? Điều đó có thể quan trọng.', rev_pret: 'Bắt đầu bài kiểm tra',
+      rev_offre: 'Trước bài kiểm tra, bạn có muốn *ôn lại* không? Mình sẽ soạn một bản tóm tắt những gì bạn đã học.', rev_oui: 'Có, cảm ơn', rev_non: 'Không, mình ổn', rev_titre: 'Bản ôn tập của mình', rev_phrases: 'Những câu cần nhớ', rev_regles: 'Điều nên biết', rev_obs: 'Hãy quan sát kỹ! Bạn có để ý Bek đang ăn gì không? Điều đó có thể quan trọng.', rev_pret: 'Bắt đầu bài kiểm tra', rev_ecoute: 'Chạm vào một câu để nghe.', rev_mode_liste: 'Danh sách', rev_mode_themes: 'Theo chủ đề', rev_themes_aide: 'Chọn một hoặc nhiều chủ đề.', ep_avert: 'Trước khi bắt đầu: hãy chuẩn bị kỹ và chắc chắn bạn có thời gian để trả lời. Nếu thoát giữa chừng, các câu trả lời chưa được xác nhận sẽ tính là sai.', quitter_titre_ep: 'Thoát bài kiểm tra?', quitter_info_ep: 'Các câu trả lời chưa được xác nhận sẽ tính là sai, và việc bạn bỏ dở sẽ được ghi lại.', sig_lien: 'Báo cáo vấn đề', sig_type1: 'Câu trả lời của mình nên được chấp nhận', sig_type2: 'Bản ghi âm không khớp', sig_message_ph: 'Chi tiết (không bắt buộc)', sig_envoyer: 'Gửi', sig_annuler: 'Hủy', sig_merci: 'Cảm ơn bạn! Giáo viên sẽ xem xét.', sig_reserve: 'Chỉ học viên đang được giáo viên hỗ trợ trực tuyến mới có thể báo cáo.', sig_limite: 'Hôm nay bạn đã gửi nhiều báo cáo rồi. Hãy thử lại vào ngày mai.', sig_erreur: 'Hiện chưa thể thực hiện. Hãy thử lại sau một chút.',
       noteG_titre: 'Giống đực và giống cái',
       noteG: 'Trong tiếng Pháp, mọi danh từ đều là giống đực hoặc giống cái, kể cả đồ vật (tiếng Việt không có sự phân biệt này). Từ đứng trước danh từ (un, une) cũng thay đổi: “un sandwich” (giống đực), “une poutine” (giống cái). Đây chỉ là ngữ pháp, không liên quan đến nam hay nữ, và không thể đoán từ nghĩa. Vì vậy hãy học mỗi từ cùng với từ đứng trước nó.',
       c_rappel: 'Bạn đã thấy câu này rồi. Hãy *ghép lại* từ trí nhớ.', c_finale: 'Hãy hoàn thành *phần cuối* của động từ.',
@@ -2724,7 +2771,7 @@
       c_dictee: '*Koute*, answit *ekri sa w tande a*. Lis mo a se yon èd: ou pa ka *manyen* li.',
       c_ecoute_ecris: '*Koute*, answit *ekri sa w tande a*.',
       val_bouton: 'Mande pwofesè a valide', val_envoyee: 'Voye ! Yon pwofesè ap tcheke repons ou yo, menm si ou pa la. Yo anrejistre.', val_pas_abonne: 'Opsyon sa a se pou elèv ki pran kou ak yon pwofesè.', val_expire: 'Èd sou entènèt ou a fini. Pwofesè w la ka renouvle l avè w.', val_invite: 'Kreye yon kont pou mande yon validasyon.', val_erreur: 'Sa pa posib kounye a. Repons ou yo anrejistre : eseye ankò yon ti kras pita.',
-      rev_offre: 'Anvan tès la, èske ou vle yon *revizyon*? M ap prepare yon rezime sou sa ou aprann yo.', rev_oui: 'Wi, mèsi', rev_non: 'Non, sa bon', rev_titre: 'Revizyon mwen', rev_phrases: 'Fraz pou sonje', rev_regles: 'Sa ou dwe konnen', rev_obs: 'Gade byen! Èske ou wè sa Bek ap manje a? Sa ka enpòtan.', rev_pret: 'Kòmanse tès la',
+      rev_offre: 'Anvan tès la, èske ou vle yon *revizyon*? M ap prepare yon rezime sou sa ou aprann yo.', rev_oui: 'Wi, mèsi', rev_non: 'Non, sa bon', rev_titre: 'Revizyon mwen', rev_phrases: 'Fraz pou sonje', rev_regles: 'Sa ou dwe konnen', rev_obs: 'Gade byen! Èske ou wè sa Bek ap manje a? Sa ka enpòtan.', rev_pret: 'Kòmanse tès la', rev_ecoute: 'Touche yon fraz pou tande li.', rev_mode_liste: 'Lis', rev_mode_themes: 'Dapre sijè', rev_themes_aide: 'Chwazi youn oswa plizyè sijè.', ep_avert: 'Anvan w kòmanse: prepare w byen epi asire w ou gen tan pou reponn. Si w kite pandan tès la, repons ki pa valide yo ap konte kòm erè.', quitter_titre_ep: 'Kite tès la?', quitter_info_ep: 'Repons ki pa valide yo ap konte kòm erè, epi y ap note ke w abandone.', sig_lien: 'Siyale yon pwoblèm', sig_type1: 'Repons mwen an ta dwe aksepte', sig_type2: 'Anrejistreman an pa koresponn', sig_message_ph: 'Detay (si w vle)', sig_envoyer: 'Voye', sig_annuler: 'Anile', sig_merci: 'Mèsi! Yon pwofesè pral gade sa.', sig_reserve: 'Siyalman an rezève pou elèv ki gen asistans anliy aktif ak yon pwofesè.', sig_limite: 'Ou deja voye plizyè siyalman jodi a. Eseye ankò demen.', sig_erreur: 'Pa posib pou kounye a. Eseye ankò yon ti kras pita.',
       noteG_titre: 'Maskilen ak fenin',
       noteG: 'An fransè, chak non se maskilen oswa fenin, menm bagay yo (kreyòl ayisyen pa fè diferans sa a). Ti mo ki devan an (un, une) chanje tou: “un sandwich” (maskilen), “une poutine” (fenin). Se gramè sèlman, sa pa gen anyen pou wè ak gason oswa fi, e ou pa ka devine l nan sans mo a. Se poutèt sa, aprann chak mo ansanm ak ti mo ki devan l la.',
       c_rappel: 'Ou deja wè fraz sa a. *Konstwi l* de memwa.', c_finale: 'Konplete *bout* vèb la.',
@@ -2917,7 +2964,7 @@
       c_dictee: '*Making*, tapos *isulat ang naririnig mo*. Tulong ang listahan ng mga salita: hindi mo ito maaaring *pindutin*.',
       c_ecoute_ecris: '*Making*, tapos *isulat ang naririnig mo*.',
       val_bouton: 'Hilingin sa guro na i-validate', val_envoyee: 'Naipadala na! Susuriin ng guro ang mga sagot mo, kahit wala ka. Nakatago ang mga ito.', val_pas_abonne: 'Para ito sa mga estudyanteng may klase sa isang guro.', val_expire: 'Tapos na ang online na tulong mo. Maaari itong i-renew ng guro mo kasama ka.', val_invite: 'Gumawa ng account para humingi ng validation.', val_erreur: 'Hindi pa ito magawa ngayon. Nakatago ang mga sagot mo: subukan ulit mamaya.',
-      rev_offre: 'Bago ang pagsusulit, gusto mo ba ng *rebyu*? Maghahanda ako ng buod ng mga natutuhan mo.', rev_oui: 'Oo, salamat', rev_non: 'Hindi, ayos na', rev_titre: 'Ang aking rebyu', rev_phrases: 'Mga pangungusap na tatandaan', rev_regles: 'Mahalagang malaman', rev_obs: 'Pagmasdan mong mabuti! Napansin mo ba kung ano ang kinakain ni Bek? Maaaring mahalaga ito.', rev_pret: 'Simulan ang pagsusulit',
+      rev_offre: 'Bago ang pagsusulit, gusto mo ba ng *rebyu*? Maghahanda ako ng buod ng mga natutuhan mo.', rev_oui: 'Oo, salamat', rev_non: 'Hindi, ayos na', rev_titre: 'Ang aking rebyu', rev_phrases: 'Mga pangungusap na tatandaan', rev_regles: 'Mahalagang malaman', rev_obs: 'Pagmasdan mong mabuti! Napansin mo ba kung ano ang kinakain ni Bek? Maaaring mahalaga ito.', rev_pret: 'Simulan ang pagsusulit', rev_ecoute: 'I-tap ang pangungusap para marinig ito.', rev_mode_liste: 'Listahan', rev_mode_themes: 'Ayon sa paksa', rev_themes_aide: 'Pumili ng isa o higit pang paksa.', ep_avert: 'Bago magsimula: maghanda nang mabuti at siguraduhing may oras kang sumagot. Kung aalis ka habang may pagsusulit, ang mga sagot na hindi pa napapatunayan ay ibibilang na mali.', quitter_titre_ep: 'Aalis sa pagsusulit?', quitter_info_ep: 'Ang mga sagot na hindi pa napapatunayan ay ibibilang na mali, at itatala ang iyong pag-alis.', sig_lien: 'Mag-ulat ng problema', sig_type1: 'Dapat tanggapin ang sagot ko', sig_type2: 'Hindi tugma ang recording', sig_message_ph: 'Mga detalye (opsyonal)', sig_envoyer: 'Ipadala', sig_annuler: 'Kanselahin', sig_merci: 'Salamat! Titingnan ito ng guro.', sig_reserve: 'Ang pag-uulat ay para lamang sa mga estudyanteng may aktibong online na tulong mula sa guro.', sig_limite: 'Marami ka nang naipadalang ulat ngayong araw. Subukan muli bukas.', sig_erreur: 'Hindi posible sa ngayon. Subukan muli mamaya.',
       noteG_titre: 'Panlalaki at pambabae',
       noteG: 'Sa Pranses, bawat pangngalan ay panlalaki o pambabae, kahit mga bagay (walang ganitong pagkakaiba sa Tagalog). Nagbabago rin ang salitang nasa unahan nito (un, une): “un sandwich” (panlalaki), “une poutine” (pambabae). Tuntunin lang ito ng gramatika, walang kinalaman sa pagiging lalaki o babae, at hindi ito mahuhulaan mula sa kahulugan. Kaya aralin ang bawat salita kasama ng salitang nasa unahan nito.',
       c_rappel: 'Nakita mo na ang pangungusap na ito. *Buuin ito* mula sa alaala.', c_finale: 'Kumpletuhin ang *dulo* ng pandiwa.',
@@ -3110,7 +3157,7 @@
       c_dictee: '*Dengarkan*, lalu *tulis apa yang kamu dengar*. Daftar kata adalah bantuan: kamu tidak bisa *menyentuhnya*.',
       c_ecoute_ecris: '*Dengarkan*, lalu *tulis apa yang kamu dengar*.',
       val_bouton: 'Minta guru memvalidasi', val_envoyee: 'Terkirim! Seorang guru akan memeriksa jawabanmu, meskipun kamu tidak ada. Jawabanmu sudah tersimpan.', val_pas_abonne: 'Fitur ini untuk siswa yang belajar bersama seorang guru.', val_expire: 'Masa bantuan daringmu sudah berakhir. Gurumu bisa memperpanjangnya bersamamu.', val_invite: 'Buat akun dulu untuk meminta validasi.', val_erreur: 'Belum bisa sekarang. Jawabanmu tersimpan: coba lagi sebentar lagi.',
-      rev_offre: 'Sebelum ujian, mau *mengulang* dulu? Aku siapkan ringkasan dari yang sudah kamu pelajari.', rev_oui: 'Ya, terima kasih', rev_non: 'Tidak, sudah siap', rev_titre: 'Rangkuman belajarku', rev_phrases: 'Kalimat yang perlu diingat', rev_regles: 'Yang perlu diketahui', rev_obs: 'Perhatikan baik-baik! Apakah kamu melihat apa yang Bek makan? Itu bisa penting.', rev_pret: 'Mulai ujian',
+      rev_offre: 'Sebelum ujian, mau *mengulang* dulu? Aku siapkan ringkasan dari yang sudah kamu pelajari.', rev_oui: 'Ya, terima kasih', rev_non: 'Tidak, sudah siap', rev_titre: 'Rangkuman belajarku', rev_phrases: 'Kalimat yang perlu diingat', rev_regles: 'Yang perlu diketahui', rev_obs: 'Perhatikan baik-baik! Apakah kamu melihat apa yang Bek makan? Itu bisa penting.', rev_pret: 'Mulai ujian', rev_ecoute: 'Ketuk kalimat untuk mendengarnya.', rev_mode_liste: 'Daftar', rev_mode_themes: 'Per topik', rev_themes_aide: 'Pilih satu topik atau lebih.', ep_avert: 'Sebelum mulai: bersiaplah dengan baik dan pastikan kamu punya waktu untuk menjawab. Jika keluar saat ujian, jawaban yang belum divalidasi akan dihitung salah.', quitter_titre_ep: 'Keluar dari ujian?', quitter_info_ep: 'Jawaban yang belum divalidasi akan dihitung salah, dan kepergianmu akan dicatat.', sig_lien: 'Laporkan masalah', sig_type1: 'Jawabanku seharusnya diterima', sig_type2: 'Rekamannya tidak sesuai', sig_message_ph: 'Keterangan (opsional)', sig_envoyer: 'Kirim', sig_annuler: 'Batal', sig_merci: 'Terima kasih! Guru akan memeriksanya.', sig_reserve: 'Pelaporan hanya untuk siswa yang memiliki bantuan daring aktif dengan seorang guru.', sig_limite: 'Kamu sudah mengirim beberapa laporan hari ini. Coba lagi besok.', sig_erreur: 'Belum bisa saat ini. Coba lagi nanti.',
       noteG_titre: 'Maskulin dan feminin',
       noteG: 'Dalam bahasa Prancis, setiap kata benda adalah maskulin atau feminin, bahkan untuk benda mati (bahasa Indonesia tidak membedakannya). Kata di depannya (un, une) ikut berubah: “un sandwich” (maskulin), “une poutine” (feminin). Ini hanya aturan tata bahasa, tidak ada hubungannya dengan laki-laki atau perempuan, dan tidak bisa ditebak dari artinya. Jadi pelajari setiap kata bersama kata di depannya.',
       c_rappel: 'Kamu sudah pernah melihat kalimat ini. *Susunlah* dari ingatan.', c_finale: 'Lengkapi *akhiran* kata kerjanya.',
@@ -3303,7 +3350,7 @@
       c_dictee: '*Luister*, en *schrijf op wat je hoort*. De woordenlijst is een hulpmiddel: je kunt er niet op *tikken*.',
       c_ecoute_ecris: '*Luister*, en *schrijf op wat je hoort*.',
       val_bouton: 'Vraag een leraar om te valideren', val_envoyee: 'Verstuurd! Een leraar kijkt je antwoorden na, ook als je er niet bent. Ze zijn bewaard.', val_pas_abonne: 'Deze optie is voor leerlingen die les volgen bij een leraar.', val_expire: 'Je online begeleiding is afgelopen. Je leraar kan die met jou verlengen.', val_invite: 'Maak een account aan om een validatie te vragen.', val_erreur: 'Nu niet mogelijk. Je antwoorden zijn bewaard: probeer het straks opnieuw.',
-      rev_offre: 'Wil je vóór de toets eerst een *herhaling*? Ik maak een samenvatting van wat je geleerd hebt.', rev_oui: 'Ja, graag', rev_non: 'Nee, het gaat wel', rev_titre: 'Mijn herhaling', rev_phrases: 'Zinnen om te onthouden', rev_regles: 'Goed om te weten', rev_obs: 'Kijk goed! Heb je gezien wat Bek eet? Dat kan belangrijk zijn.', rev_pret: 'Begin de toets',
+      rev_offre: 'Wil je vóór de toets eerst een *herhaling*? Ik maak een samenvatting van wat je geleerd hebt.', rev_oui: 'Ja, graag', rev_non: 'Nee, het gaat wel', rev_titre: 'Mijn herhaling', rev_phrases: 'Zinnen om te onthouden', rev_regles: 'Goed om te weten', rev_obs: 'Kijk goed! Heb je gezien wat Bek eet? Dat kan belangrijk zijn.', rev_pret: 'Begin de toets', rev_ecoute: 'Tik op een zin om hem te horen.', rev_mode_liste: 'Lijst', rev_mode_themes: 'Per onderwerp', rev_themes_aide: 'Kies een of meer onderwerpen.', ep_avert: 'Voor je begint: bereid je goed voor en zorg dat je tijd hebt om te antwoorden. Als je tijdens de toets stopt, tellen de niet-bevestigde antwoorden als fout.', quitter_titre_ep: 'De toets verlaten?', quitter_info_ep: 'Niet-bevestigde antwoorden tellen als fout en je stoppen wordt genoteerd.', sig_lien: 'Een probleem melden', sig_type1: 'Mijn antwoord zou goed gerekend moeten worden', sig_type2: 'De opname komt niet overeen', sig_message_ph: 'Toelichting (optioneel)', sig_envoyer: 'Versturen', sig_annuler: 'Annuleren', sig_merci: 'Bedankt! Een leraar kijkt ernaar.', sig_reserve: 'Melden is alleen voor leerlingen met actieve online begeleiding van een leraar.', sig_limite: 'Je hebt vandaag al meerdere meldingen verstuurd. Probeer het morgen opnieuw.', sig_erreur: 'Nu niet mogelijk. Probeer het later nog eens.',
       noteG_titre: 'Mannelijk en vrouwelijk',
       noteG: 'Zoals in het Nederlands (de/het) hebben Franse zelfstandige naamwoorden een geslacht, maar in het Frans zijn er maar twee: mannelijk en vrouwelijk. Het komt niet altijd overeen met het Nederlands. Leer elk woord samen met het woordje ervoor (un, une): “un sandwich” (mannelijk), “une poutine” (vrouwelijk).',
       c_rappel: 'Je hebt deze zin al gezien. *Bouw hem* uit je hoofd.', c_finale: 'Maak het *einde* van het werkwoord af.',
@@ -3496,7 +3543,7 @@
       c_dictee: '*Hör zu*, dann *schreib auf, was du hörst*. Die Wortliste ist eine Hilfe: Du kannst sie nicht *antippen*.',
       c_ecoute_ecris: '*Hör zu*, dann *schreib auf, was du hörst*.',
       val_bouton: 'Von einer Lehrkraft prüfen lassen', val_envoyee: 'Gesendet! Eine Lehrkraft schaut sich deine Antworten an, auch wenn du nicht da bist. Sie sind gespeichert.', val_pas_abonne: 'Diese Option ist für Lernende, die Unterricht bei einer Lehrkraft haben.', val_expire: 'Deine Online-Unterstützung ist abgelaufen. Deine Lehrkraft kann sie mit dir verlängern.', val_invite: 'Erstelle ein Konto, um eine Prüfung anzufragen.', val_erreur: 'Gerade nicht möglich. Deine Antworten sind gespeichert: Versuche es später noch einmal.',
-      rev_offre: 'Möchtest du vor dem Test eine *Wiederholung*? Ich bereite dir eine Zusammenfassung dessen vor, was du gelernt hast.', rev_oui: 'Ja, gern', rev_non: 'Nein, passt schon', rev_titre: 'Meine Wiederholung', rev_phrases: 'Sätze zum Merken', rev_regles: 'Gut zu wissen', rev_obs: 'Schau genau hin! Hast du gesehen, was Bek isst? Das könnte wichtig sein.', rev_pret: 'Test beginnen',
+      rev_offre: 'Möchtest du vor dem Test eine *Wiederholung*? Ich bereite dir eine Zusammenfassung dessen vor, was du gelernt hast.', rev_oui: 'Ja, gern', rev_non: 'Nein, passt schon', rev_titre: 'Meine Wiederholung', rev_phrases: 'Sätze zum Merken', rev_regles: 'Gut zu wissen', rev_obs: 'Schau genau hin! Hast du gesehen, was Bek isst? Das könnte wichtig sein.', rev_pret: 'Test beginnen', rev_ecoute: 'Tippe auf einen Satz, um ihn zu hören.', rev_mode_liste: 'Liste', rev_mode_themes: 'Nach Thema', rev_themes_aide: 'Wähle ein oder mehrere Themen.', ep_avert: 'Bevor du anfängst: Bereite dich gut vor und achte darauf, dass du Zeit zum Antworten hast. Wenn du den Test unterbrichst, zählen nicht bestätigte Antworten als Fehler.', quitter_titre_ep: 'Den Test verlassen?', quitter_info_ep: 'Nicht bestätigte Antworten zählen als Fehler, und dein Abbruch wird vermerkt.', sig_lien: 'Problem melden', sig_type1: 'Meine Antwort sollte akzeptiert werden', sig_type2: 'Die Aufnahme passt nicht', sig_message_ph: 'Details (optional)', sig_envoyer: 'Senden', sig_annuler: 'Abbrechen', sig_merci: 'Danke! Eine Lehrkraft sieht es sich an.', sig_reserve: 'Das Melden ist nur für Lernende mit aktiver Online-Betreuung durch eine Lehrkraft möglich.', sig_limite: 'Du hast heute schon mehrere Meldungen gesendet. Versuche es morgen wieder.', sig_erreur: 'Im Moment nicht möglich. Versuche es später noch einmal.',
       noteG_titre: 'Männlich und weiblich',
       noteG: 'Wie im Deutschen hat jedes französische Nomen ein Geschlecht, aber nur zwei: männlich und weiblich (kein „sächlich“). Es stimmt oft nicht mit dem deutschen überein. Lerne jedes Wort mit seinem kleinen Wort davor (un, une): „un sandwich“ (männlich), „une poutine“ (weiblich).',
       c_rappel: 'Diesen Satz hast du schon gesehen. *Bau ihn* aus dem Gedächtnis.', c_finale: 'Ergänze das *Ende* des Verbs.',
@@ -3689,7 +3736,7 @@
       c_dictee: '*گوش کن* و بعد *آنچه می‌شنوی را بنویس*. فهرست کلمه‌ها یک کمک است: نمی‌توانی *لمسش* کنی.',
       c_ecoute_ecris: '*گوش کن* و بعد *آنچه می‌شنوی را بنویس*.',
       val_bouton: 'درخواست تأیید از معلم', val_envoyee: 'ارسال شد! معلم پاسخ‌های تو را بررسی می‌کند، حتی اگر حاضر نباشی. پاسخ‌ها ذخیره شده‌اند.', val_pas_abonne: 'این گزینه برای زبان‌آموزانی است که با یک معلم کلاس دارند.', val_expire: 'مدت پشتیبانی آنلاین تو تمام شده است. معلمت می‌تواند آن را با تو تمدید کند.', val_invite: 'برای درخواست تأیید، یک حساب بساز.', val_erreur: 'فعلاً ممکن نیست. پاسخ‌هایت ذخیره شده‌اند؛ کمی بعد دوباره تلاش کن.',
-      rev_offre: 'پیش از آزمون، می‌خواهی یک *مرور* داشته باشی؟ خلاصه‌ای از چیزهایی که یاد گرفته‌ای آماده می‌کنم.', rev_oui: 'بله، ممنون', rev_non: 'نه، خوب است', rev_titre: 'مرور من', rev_phrases: 'جمله‌هایی که باید به خاطر بسپاری', rev_regles: 'چیزهایی که باید بدانی', rev_obs: 'خوب دقت کن! دیدی Bek چه می‌خورد؟ ممکن است مهم باشد.', rev_pret: 'شروع آزمون',
+      rev_offre: 'پیش از آزمون، می‌خواهی یک *مرور* داشته باشی؟ خلاصه‌ای از چیزهایی که یاد گرفته‌ای آماده می‌کنم.', rev_oui: 'بله، ممنون', rev_non: 'نه، خوب است', rev_titre: 'مرور من', rev_phrases: 'جمله‌هایی که باید به خاطر بسپاری', rev_regles: 'چیزهایی که باید بدانی', rev_obs: 'خوب دقت کن! دیدی Bek چه می‌خورد؟ ممکن است مهم باشد.', rev_pret: 'شروع آزمون', rev_ecoute: 'برای شنیدن هر جمله روی آن بزن.', rev_mode_liste: 'فهرست', rev_mode_themes: 'بر اساس موضوع', rev_themes_aide: 'یک یا چند موضوع را انتخاب کن.', ep_avert: 'پیش از شروع: خوب آماده شو و مطمئن شو برای پاسخ دادن وقت داری. اگر در میان آزمون خارج شوی، پاسخ‌های تأییدنشده اشتباه حساب می‌شوند.', quitter_titre_ep: 'از آزمون خارج می‌شوی؟', quitter_info_ep: 'پاسخ‌های تأییدنشده اشتباه حساب می‌شوند و خروج تو ثبت خواهد شد.', sig_lien: 'گزارش مشکل', sig_type1: 'پاسخ من باید پذیرفته شود', sig_type2: 'ضبط صدا با متن مطابقت ندارد', sig_message_ph: 'توضیحات (اختیاری)', sig_envoyer: 'ارسال', sig_annuler: 'لغو', sig_merci: 'ممنون! یک معلم آن را بررسی می‌کند.', sig_reserve: 'گزارش‌دادن فقط برای زبان‌آموزانی است که پشتیبانی آنلاین فعال با یک معلم دارند.', sig_limite: 'امروز چند گزارش فرستاده‌ای. فردا دوباره امتحان کن.', sig_erreur: 'اکنون ممکن نیست. کمی بعد دوباره امتحان کن.',
       noteG_titre: 'مذکر و مؤنث',
       noteG: 'در فرانسه هر اسمی مذکر یا مؤنث است، حتی اسم چیزها (در فارسی چنین تفاوتی وجود ندارد). کلمهٔ کوتاهی که پیش از اسم می‌آید (un، une) هم تغییر می‌کند: «un sandwich» (مذکر)، «une poutine» (مؤنث). این فقط قاعدهٔ دستور زبان است و ربطی به مرد یا زن بودن ندارد و از روی معنی هم قابل حدس نیست. پس هر واژه را همراه با کلمهٔ پیش از آن یاد بگیر.',
       c_rappel: 'این جمله را قبلاً دیده‌ای. *آن را از حافظه بساز*.', c_finale: '*پایان* فعل را کامل کن.',
@@ -3882,7 +3929,7 @@
       c_dictee: '*Lyssna*, och *skriv det du hör*. Ordlistan är ett stöd: du kan inte *trycka* på den.',
       c_ecoute_ecris: '*Lyssna*, och *skriv det du hör*.',
       val_bouton: 'Be en lärare bekräfta', val_envoyee: 'Skickat! En lärare tittar på dina svar, även om du inte är där. De är sparade.', val_pas_abonne: 'Det här alternativet är för elever som har lektioner med en lärare.', val_expire: 'Ditt stöd online har tagit slut. Din lärare kan förnya det tillsammans med dig.', val_invite: 'Skapa ett konto för att be om bekräftelse.', val_erreur: 'Det går inte just nu. Dina svar är sparade: försök igen lite senare.',
-      rev_offre: 'Vill du ha en *repetition* före provet? Jag gör en sammanfattning av det du har lärt dig.', rev_oui: 'Ja tack', rev_non: 'Nej, det är lugnt', rev_titre: 'Min repetition', rev_phrases: 'Meningar att minnas', rev_regles: 'Bra att veta', rev_obs: 'Titta noga! Såg du vad Bek äter? Det kan vara viktigt.', rev_pret: 'Starta provet',
+      rev_offre: 'Vill du ha en *repetition* före provet? Jag gör en sammanfattning av det du har lärt dig.', rev_oui: 'Ja tack', rev_non: 'Nej, det är lugnt', rev_titre: 'Min repetition', rev_phrases: 'Meningar att minnas', rev_regles: 'Bra att veta', rev_obs: 'Titta noga! Såg du vad Bek äter? Det kan vara viktigt.', rev_pret: 'Starta provet', rev_ecoute: 'Tryck på en mening för att höra den.', rev_mode_liste: 'Lista', rev_mode_themes: 'Efter ämne', rev_themes_aide: 'Välj ett eller flera ämnen.', ep_avert: 'Innan du börjar: förbered dig väl och se till att du har tid att svara. Om du lämnar under provet räknas obekräftade svar som fel.', quitter_titre_ep: 'Lämna provet?', quitter_info_ep: 'Obekräftade svar räknas som fel, och att du avbröt noteras.', sig_lien: 'Rapportera ett problem', sig_type1: 'Mitt svar borde godkännas', sig_type2: 'Inspelningen stämmer inte', sig_message_ph: 'Detaljer (valfritt)', sig_envoyer: 'Skicka', sig_annuler: 'Avbryt', sig_merci: 'Tack! En lärare tittar på det.', sig_reserve: 'Rapportering är bara för elever med aktivt onlinestöd från en lärare.', sig_limite: 'Du har redan skickat flera rapporter i dag. Försök igen i morgon.', sig_erreur: 'Det går inte just nu. Försök igen lite senare.',
       noteG_titre: 'Maskulinum och femininum',
       noteG: 'Som på svenska (en/ett) har franska substantiv ett genus, men på franska finns det bara två: maskulinum och femininum. Det stämmer inte alltid med svenskan. Lär dig varje ord tillsammans med det lilla ordet framför (un, une): “un sandwich” (maskulinum), “une poutine” (femininum).',
       c_rappel: 'Du har redan sett den här meningen. *Bygg den* från minnet.', c_finale: 'Fyll i *slutet* på verbet.',
@@ -4075,7 +4122,7 @@
       c_dictee: '*Lytt*, og *skriv det du hører*. Ordlisten er en hjelp: du kan ikke *trykke* på den.',
       c_ecoute_ecris: '*Lytt*, og *skriv det du hører*.',
       val_bouton: 'Be en lærer bekrefte', val_envoyee: 'Sendt! En lærer ser over svarene dine, selv om du ikke er der. De er lagret.', val_pas_abonne: 'Dette alternativet er for elever som har undervisning med en lærer.', val_expire: 'Den digitale hjelpen din er over. Læreren din kan fornye den sammen med deg.', val_invite: 'Opprett en konto for å be om bekreftelse.', val_erreur: 'Det går ikke akkurat nå. Svarene dine er lagret: prøv igjen litt senere.',
-      rev_offre: 'Vil du ha en *repetisjon* før prøven? Jeg lager et sammendrag av det du har lært.', rev_oui: 'Ja takk', rev_non: 'Nei, det går bra', rev_titre: 'Min repetisjon', rev_phrases: 'Setninger å huske', rev_regles: 'Greit å vite', rev_obs: 'Se godt etter! La du merke til hva Bek spiser? Det kan være viktig.', rev_pret: 'Start prøven',
+      rev_offre: 'Vil du ha en *repetisjon* før prøven? Jeg lager et sammendrag av det du har lært.', rev_oui: 'Ja takk', rev_non: 'Nei, det går bra', rev_titre: 'Min repetisjon', rev_phrases: 'Setninger å huske', rev_regles: 'Greit å vite', rev_obs: 'Se godt etter! La du merke til hva Bek spiser? Det kan være viktig.', rev_pret: 'Start prøven', rev_ecoute: 'Trykk på en setning for å høre den.', rev_mode_liste: 'Liste', rev_mode_themes: 'Etter tema', rev_themes_aide: 'Velg ett eller flere temaer.', ep_avert: 'Før du begynner: forbered deg godt og sørg for at du har tid til å svare. Hvis du avbryter under prøven, teller ubekreftede svar som feil.', quitter_titre_ep: 'Avslutte prøven?', quitter_info_ep: 'Ubekreftede svar teller som feil, og at du avbrøt blir notert.', sig_lien: 'Rapporter et problem', sig_type1: 'Svaret mitt burde godkjennes', sig_type2: 'Opptaket stemmer ikke', sig_message_ph: 'Detaljer (valgfritt)', sig_envoyer: 'Send', sig_annuler: 'Avbryt', sig_merci: 'Takk! En lærer tar en titt.', sig_reserve: 'Rapportering er bare for elever med aktiv nettstøtte fra en lærer.', sig_limite: 'Du har allerede sendt flere rapporter i dag. Prøv igjen i morgen.', sig_erreur: 'Ikke mulig akkurat nå. Prøv igjen litt senere.',
       noteG_titre: 'Maskulin og feminin',
       noteG: 'Som på norsk (en/ei/et) har franske substantiv et kjønn, men på fransk finnes det bare to: maskulin og feminin. Det stemmer ikke alltid med norsk. Lær hvert ord sammen med det lille ordet foran (un, une): “un sandwich” (maskulin), “une poutine” (feminin).',
       c_rappel: 'Du har allerede sett denne setningen. *Bygg den* fra hukommelsen.', c_finale: 'Fullfør *slutten* av verbet.',
@@ -4268,7 +4315,7 @@
       c_dictee: '*Слушай*, а потом *пиши то, что слышишь*. Список слов — это подсказка: на него *нельзя нажимать*.',
       c_ecoute_ecris: '*Слушай*, а потом *пиши то, что слышишь*.',
       val_bouton: 'Попросить преподавателя проверить', val_envoyee: 'Отправлено! Преподаватель проверит твои ответы, даже если тебя не будет рядом. Они сохранены.', val_pas_abonne: 'Эта функция — для тех, кто занимается с преподавателем.', val_expire: 'Срок онлайн-помощи закончился. Преподаватель может продлить его вместе с тобой.', val_invite: 'Создай аккаунт, чтобы попросить проверку.', val_erreur: 'Сейчас не получается. Ответы сохранены: попробуй чуть позже.',
-      rev_offre: 'Перед проверкой хочешь *повторение*? Я подготовлю краткое изложение того, что мы прошли.', rev_oui: 'Да, пожалуйста', rev_non: 'Нет, всё в порядке', rev_titre: 'Моё повторение', rev_phrases: 'Предложения, которые надо запомнить', rev_regles: 'Что полезно знать', rev_obs: 'Смотри внимательно! Что ест Bek? Это может быть важно.', rev_pret: 'Начать проверку',
+      rev_offre: 'Перед проверкой хочешь *повторение*? Я подготовлю краткое изложение того, что мы прошли.', rev_oui: 'Да, пожалуйста', rev_non: 'Нет, всё в порядке', rev_titre: 'Моё повторение', rev_phrases: 'Предложения, которые надо запомнить', rev_regles: 'Что полезно знать', rev_obs: 'Смотри внимательно! Что ест Bek? Это может быть важно.', rev_pret: 'Начать проверку', rev_ecoute: 'Нажми на предложение, чтобы услышать его.', rev_mode_liste: 'Список', rev_mode_themes: 'По темам', rev_themes_aide: 'Выбери одну или несколько тем.', ep_avert: 'Перед началом: хорошо подготовься и убедись, что у тебя есть время ответить. Если ты выйдешь во время проверки, неподтверждённые ответы будут засчитаны как ошибки.', quitter_titre_ep: 'Выйти из проверки?', quitter_info_ep: 'Неподтверждённые ответы будут засчитаны как ошибки, а выход будет отмечен.', sig_lien: 'Сообщить о проблеме', sig_type1: 'Мой ответ должен быть засчитан', sig_type2: 'Запись не совпадает', sig_message_ph: 'Подробности (по желанию)', sig_envoyer: 'Отправить', sig_annuler: 'Отмена', sig_merci: 'Спасибо! Преподаватель посмотрит.', sig_reserve: 'Сообщения доступны только ученикам с активной онлайн-поддержкой преподавателя.', sig_limite: 'Сегодня уже было отправлено несколько сообщений. Попробуй завтра.', sig_erreur: 'Сейчас это невозможно. Попробуй чуть позже.',
       noteG_titre: 'Мужской и женский род',
       noteG: 'Как и в русском, у французских существительных есть род, но только два: мужской и женский (среднего нет). Род часто не совпадает с русским. Учи каждое слово вместе с маленьким словом перед ним (un, une): “un sandwich” (мужской), “une poutine” (женский).',
       c_rappel: 'Это предложение уже встречалось. *Составь его* по памяти.', c_finale: 'Допиши *окончание* глагола.',
@@ -4426,6 +4473,7 @@
     const nbEtapes = fragment === 6 ? ETAPES_6 : ETAPES_TOTAL;     // 🆕 longueur de la barre de progression
     const MOTS_DU_FRAGMENT = [null, MOTS_APPRIS, MOTS_APPRIS_2, MOTS_APPRIS_3, MOTS_APPRIS_4, MOTS_APPRIS_5, MOTS_APPRIS_6][fragment];
     const langue = langueActuelle(options);
+    const epreuveNotee = fragment === 6 && !options.seul;      // 🆕 v43 : l'épreuve « pour de vrai » (pas la répétition ?seul=1) : quitter est noté
     function T(cle) {
       const v = (DICO[langue] && DICO[langue][cle]);
       if (v !== undefined && v !== null) return v;
@@ -4489,7 +4537,7 @@
 
     const q = function (s) { return scene.querySelector(s); };
     const elConsigne = q('.m1-consigne'), zone = q('.m1-zone'), actions = q('.m1-actions');
-    injecterStyle('m1-cle-style', '.m1-consigne .m1-cle{font-weight:800;font-size:1.08em;color:#9C3F1E;padding:.02em .22em;margin:0 .02em;border-radius:.35em;background:linear-gradient(transparent 22%,rgba(240,169,139,.72) 22%);box-shadow:0 .08em 0 rgba(224,136,103,.9);-webkit-box-decoration-break:clone;box-decoration-break:clone}');
+    injecterStyle('m1-cle-style', '.m1-consigne{line-height:1.5}.m1-consigne .m1-cle{font-weight:800;font-size:1.08em;color:#9C3F1E;padding:.1em .26em;margin:0 .02em;border-radius:.4em;background:rgba(240,169,139,.6);box-shadow:0 .1em 0 rgba(224,136,103,.9);-webkit-box-decoration-break:clone;box-decoration-break:clone}');
     const lectZone = q('.m1-lect'), lectTexte = q('.m1-lect-texte'), lectSuite = q('.m1-lect-suite');
     const calque = q('.m1-calque'), vignette = q('.m1-vignette'), colBek = q('.m1-col-bek');
     const segs = scene.querySelectorAll('.m1-segment');
@@ -6498,6 +6546,49 @@
     // Question à réponse écrite (dictée, image, défi). cfg : cle, type, question, attendus[], essais (2), phrase (dite si réussi),
     // avant(zone) / apres(zone) : contenu avant / après le champ, coeur (cœur répété pendant la question), coeurFin (cœur à la réussite).
     // Sans indice : après le dernier essai raté, la bonne réponse n'est PAS montrée ; la réponse est notée et on continue.
+    // 🆕 v43 : « Signaler un problème » (réponse qui devrait être acceptée, enregistrement qui ne correspond pas). Seulement si la page hôte fournit callbacks.onSignalement(info) → Promise
+    // { ok: true } ou { ok: false, raison: 'invite' | 'pas_abonne' | 'expire' | 'limite' | 'erreur' } (voir progression.envoyerSignalement : réservé aux élèves avec une assistance en ligne active).
+    function lienSignalement(ctx) {
+      if (typeof callbacks.onSignalement !== 'function') return null;
+      injecterStyle('m1-signal-style', SIGNAL_CSS);
+      const bloc = document.createElement('div'); bloc.className = 'm1-sig';
+      const lien = document.createElement('button'); lien.type = 'button'; lien.className = 'm1-lien m1-sig-lien'; lien.textContent = '\u2691 ' + T('sig_lien');
+      const panneau = document.createElement('div'); panneau.className = 'm1-sig-panneau'; panneau.style.display = 'none';
+      const nom = 'm1sig-' + ctx.cle;
+      function radio(valeur, cle, coche) {
+        const l = document.createElement('label');
+        const r = document.createElement('input'); r.type = 'radio'; r.name = nom; r.value = valeur; r.checked = !!coche;
+        const t = document.createElement('span'); t.textContent = T(cle);
+        l.appendChild(r); l.appendChild(t); panneau.appendChild(l);
+      }
+      radio('reponse', 'sig_type1', true); radio('enregistrement', 'sig_type2', false);
+      const texte = document.createElement('input'); texte.type = 'text'; texte.className = 'm1-sig-texte'; texte.maxLength = 300; texte.placeholder = T('sig_message_ph');
+      texte.setAttribute('autocomplete', 'off'); panneau.appendChild(texte);
+      const boutons = document.createElement('div'); boutons.className = 'm1-sig-boutons';
+      const bEnv = document.createElement('button'); bEnv.type = 'button'; bEnv.className = 'lect-btn m1-btn'; bEnv.textContent = T('sig_envoyer');
+      const bAnn = document.createElement('button'); bAnn.type = 'button'; bAnn.className = 'm1-lien'; bAnn.textContent = T('sig_annuler');
+      boutons.appendChild(bEnv); boutons.appendChild(bAnn); panneau.appendChild(boutons);
+      const msg = document.createElement('p'); msg.className = 'm1-sig-msg'; msg.setAttribute('role', 'status');
+      lien.addEventListener('click', function () { panneau.style.display = panneau.style.display === 'none' ? 'flex' : 'none'; msg.textContent = ''; });
+      bAnn.addEventListener('click', function () { panneau.style.display = 'none'; });
+      let envoye = false;
+      bEnv.addEventListener('click', async function () {
+        if (envoye) return;
+        bEnv.disabled = true; msg.textContent = '';
+        const choisi = panneau.querySelector('input[type=radio]:checked');
+        let rep;
+        try {
+          rep = await callbacks.onSignalement({ epreuve: fragment === 6 ? 'm1_epreuve' : 'm1_f' + fragment, cle: ctx.cle, type: choisi ? choisi.value : 'autre',
+            question: String(ctx.question == null ? '' : ctx.question).replace(/\*/g, ''), reponse: ctx.reponse ? ctx.reponse() : '', attendu: ctx.attendu || '',
+            message: texte.value.trim(), langue: langue });
+        } catch (e) { rep = { ok: false, raison: 'erreur' }; }
+        if (rep && rep.ok) { envoye = true; panneau.style.display = 'none'; lien.disabled = true; msg.textContent = T('sig_merci'); return; }
+        const cle = { invite: 'val_invite', pas_abonne: 'sig_reserve', expire: 'sig_reserve', limite: 'sig_limite' }[rep && rep.raison] || 'sig_erreur';
+        msg.textContent = T(cle); bEnv.disabled = false;
+      });
+      bloc.appendChild(lien); bloc.appendChild(panneau); bloc.appendChild(msg);
+      return bloc;
+    }
     async function questionEcrite(cfg) {
       vider();
       zone.setAttribute('data-mode', 'epreuve'); zone.setAttribute('data-phrase', cfg.cle);
@@ -6507,16 +6598,20 @@
       zone.appendChild(champ);
       if (cfg.apres) cfg.apres(zone);
       const essaisMax = cfg.essais || 2;
+      const reagir = function (nom) { if (cfg.reactions && poses[nom]) { try { montrer(nom); } catch (e) {} } };   // 🆕 v43 : Bek réagit (juste : contente ; erreur : perplexe ; dernier essai raté : déçue)
       let essais = 0, termine = false, fini;
       const promesse = new Promise(function (resolve) { fini = resolve; });
       const bV = document.createElement('button');
       bV.type = 'button'; bV.className = 'lect-btn m1-btn'; bV.textContent = T('valider');
       actions.appendChild(bV);
+      const sig = lienSignalement({ cle: cfg.cle, question: cfg.question, attendu: cfg.attendus[0], reponse: function () { return champ.value; } });
+      if (sig) zone.appendChild(sig);
       if (cfg.coeur) {
         (function tic() { if (termine || arrete) return; coeur(); planifier(tic, 4500); })();
       }
       function clore(statut, donne) {
         termine = true; bV.disabled = true; champ.readOnly = true;
+        if (typeof cfg.surClore === 'function') { try { cfg.surClore(); } catch (e) {} }
         noter(cfg.cle, cfg.type, cfg.question, donne, statut, { attendu: cfg.attendus[0], essais: essais });
       }
       function verifier() {
@@ -6528,6 +6623,7 @@
         if (j.statut !== 'non') {
           clore(j.statut, donne);
           champ.classList.remove('m1-ko'); champ.classList.add('m1-ok');
+          reagir('bek-heureuse-ferme');
           coupeManger();
           if (cfg.phrase) direPhrase(cfg.phrase);
           if (cfg.coeurFin) coeur();
@@ -6538,12 +6634,13 @@
         }
         champ.classList.add('m1-ko');
         if (essais >= essaisMax) {
+          reagir('bek-decue');
           clore('non', donne);
           lecteurIndice(T('quipEchec'), 4500);
           boutonAction(T('continuer')).then(fini);
           return;
         }
-        secouer(champ);
+        secouer(champ); reagir('bek-perplexe');
         lecteurIndice(auHasard(T('quipErreur')), 3800);
         try { champ.focus(); champ.select(); } catch (e) {}
       }
@@ -6673,6 +6770,7 @@
 
     // Récapitulatif final : les réponses écrites à la main (sans les notes), avec « Tout copier » pour un professeur.
     function recapEpreuve() {
+      if (poses['bek-emue']) { try { montrer('bek-emue'); } catch (e) {} }          // 🆕 v43
       injecterStyle('m1-epreuve-style', EPREUVE_CSS);
       zone.setAttribute('data-mode', 'epreuve');
       const lignes = Object.keys(resultats).map(function (k) { return resultats[k]; })
@@ -6715,8 +6813,15 @@
     // et, pour ce qu'il faut OBSERVER (ce que Bek mange…), seulement un rappel : « As-tu bien vu ce qu'elle mange ? ». Refuser est toujours possible et ne coûte rien.
     const REV_PHRASES = ['mange', 'sandwich', 'poutine', 'sandwichle', 'poutinela', 'pizzala', 'film', 'regfilmle', 'aimemanger', 'aimetele', 'aimejouer'];
     const REV_REGLES = ['noteE', 'noteJ', 'noteG', 'noteL', 'noteR', 'noteI'];
+    // 🆕 v43 : thèmes de la révision (mode « par thème », plusieurs à la fois). Les libellés sont les formes françaises elles-mêmes : rien à traduire.
+    const REV_THEMES = [
+      { id: 'conj',  label: 'Je + -er',  phrases: ['mange', 'sandwich', 'poutine', 'film', 'regfilmle'], regles: ['noteE', 'noteR'] },
+      { id: 'unune', label: 'un / une',  phrases: ['sandwich', 'poutine', 'film'],                         regles: ['noteG'] },
+      { id: 'lela',  label: 'le / la',   phrases: ['sandwichle', 'poutinela', 'pizzala', 'regfilmle'],     regles: ['noteL'] },
+      { id: 'aime',  label: 'J’aime…',   phrases: ['aimemanger', 'aimetele', 'aimejouer'],                 regles: ['noteJ', 'noteI'] }
+    ];
     async function offreRevision() {
-      vider(); etal(null); montrer('bek-observe');
+      vider(); etal(null); montrer('bek-comprehensive');
       injecterStyle('m1-revision-style', REVISION_CSS);
       zone.setAttribute('data-mode', 'revision');
       consigne(T('rev_offre'));
@@ -6732,25 +6837,64 @@
       vider(); consigne(T('rev_titre'));
       zone.setAttribute('data-mode', 'revision');
       const doc = document.createElement('div'); doc.className = 'm1-rev';
-      const h1 = document.createElement('h3'); h1.textContent = T('rev_phrases'); doc.appendChild(h1);
-      REV_PHRASES.forEach(function (k) {
-        const ph = PHRASES[k]; if (!ph) return;
+      // 🆕 v43 : l'écoute est annoncée (jusqu'ici, rien ne disait qu'on pouvait toucher une phrase), et deux modes : la LISTE complète, ou PAR THÈME (un ou plusieurs thèmes cochés).
+      const aide = document.createElement('p'); aide.className = 'm1-rev-aide'; aide.textContent = '\uD83D\uDD0A ' + T('rev_ecoute'); doc.appendChild(aide);
+      const modes = document.createElement('div'); modes.className = 'm1-rev-modes'; modes.setAttribute('role', 'group');
+      const bListe = document.createElement('button'); bListe.type = 'button'; bListe.className = 'm1-rev-mode'; bListe.textContent = T('rev_mode_liste');
+      const bThemes = document.createElement('button'); bThemes.type = 'button'; bThemes.className = 'm1-rev-mode'; bThemes.textContent = T('rev_mode_themes');
+      modes.appendChild(bListe); modes.appendChild(bThemes); doc.appendChild(modes);
+      const zoneThemes = document.createElement('div'); zoneThemes.className = 'm1-rev-themes'; doc.appendChild(zoneThemes);
+      const contenu = document.createElement('div'); doc.appendChild(contenu);
+      const coches = {};
+      let modeRev = 'liste';
+      function boutonPhrase(k) {
+        const ph = PHRASES[k]; if (!ph) return null;
         const b = document.createElement('button'); b.type = 'button'; b.className = 'm1-rev-phrase';
         const fr = document.createElement('span'); fr.className = 'm1-rev-fr'; fr.textContent = ph.texte;
         b.appendChild(fr);
         const tr = T(ph.tr); if (tr && tr !== ph.tr) { const t = document.createElement('span'); t.className = 'm1-rev-tr'; t.textContent = tr; b.appendChild(t); }
+        const son = document.createElement('span'); son.className = 'm1-rev-son'; son.setAttribute('aria-hidden', 'true'); son.textContent = '\uD83D\uDD0A'; b.appendChild(son);
         b.addEventListener('click', function () { reactiverSon(); direPhrase(ph); });
-        doc.appendChild(b);
-      });
-      const h2 = document.createElement('h3'); h2.textContent = T('rev_regles'); doc.appendChild(h2);
-      REV_REGLES.forEach(function (n) {
-        const texte = T(n); if (!texte || texte === n) return;
+        return b;
+      }
+      function paragrapheRegle(n) {
+        const texte = T(n); if (!texte || texte === n) return null;
         const r = document.createElement('p'); r.className = 'm1-rev-regle';
         const t = T(n + '_titre'); if (t && t !== n + '_titre') { const b = document.createElement('b'); b.textContent = t; r.appendChild(b); }
         const sp = document.createElement('span'); sp.textContent = texte; r.appendChild(sp);
-        doc.appendChild(r);
+        return r;
+      }
+      function section(titre, cles, fabrique) {
+        const noeuds = cles.map(fabrique).filter(Boolean);
+        if (!noeuds.length) return;
+        const h = document.createElement('h3'); h.textContent = titre; contenu.appendChild(h);
+        noeuds.forEach(function (n) { contenu.appendChild(n); });
+      }
+      function rendreRevision() {
+        bListe.setAttribute('aria-pressed', modeRev === 'liste' ? 'true' : 'false');
+        bThemes.setAttribute('aria-pressed', modeRev === 'themes' ? 'true' : 'false');
+        zoneThemes.style.display = modeRev === 'themes' ? '' : 'none';
+        contenu.innerHTML = '';
+        let phrases = REV_PHRASES, regles = REV_REGLES;
+        if (modeRev === 'themes') {
+          const choisis = REV_THEMES.filter(function (th) { return coches[th.id]; });
+          if (!choisis.length) { const v = document.createElement('p'); v.className = 'm1-rev-vide'; v.textContent = T('rev_themes_aide'); contenu.appendChild(v); return; }
+          // l'ordre reste celui de la liste complète ; une phrase qui appartient à deux thèmes cochés n'apparaît qu'une fois
+          phrases = REV_PHRASES.filter(function (k) { return choisis.some(function (th) { return th.phrases.indexOf(k) !== -1; }); });
+          regles = REV_REGLES.filter(function (n) { return choisis.some(function (th) { return th.regles.indexOf(n) !== -1; }); });
+        }
+        section(T('rev_phrases'), phrases, boutonPhrase);
+        section(T('rev_regles'), regles, paragrapheRegle);
+        const obs = document.createElement('p'); obs.className = 'm1-rev-obs'; obs.textContent = T('rev_obs'); contenu.appendChild(obs);
+      }
+      REV_THEMES.forEach(function (th) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'm1-rev-theme'; b.textContent = th.label; b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function () { coches[th.id] = !coches[th.id]; b.setAttribute('aria-pressed', coches[th.id] ? 'true' : 'false'); rendreRevision(); });
+        zoneThemes.appendChild(b);
       });
-      const obs = document.createElement('p'); obs.className = 'm1-rev-obs'; obs.textContent = T('rev_obs'); doc.appendChild(obs);
+      bListe.addEventListener('click', function () { modeRev = 'liste'; rendreRevision(); });
+      bThemes.addEventListener('click', function () { modeRev = 'themes'; rendreRevision(); });
+      rendreRevision();
       zone.appendChild(doc);
       await boutonAction(T('rev_pret'));
     }
@@ -6759,13 +6903,13 @@
     const LISTE_DICTEE = ['aime', 'j', 'je', 'film', 'jouer', 'joue', 'la', 'le', 'manger', 'mange', 'pizza', 'poutine', 'regarde', 'regarder', 'sandwich', 'tele', 'un', 'une'];
     function segDictee(n, cle) {
       return async function () {
-        if (n === 0) await offreRevision();       // 🆕 v42 : « veux-tu une révision avant l'épreuve ? »
-        etape(n); etal(null); montrer('bek-observe');
+        if (n === 0) { await offreRevision(); if (epreuveNotee) await lecteurAvant(T('ep_avert')); }       // 🆕 v42 : « veux-tu une révision avant l'épreuve ? » ; 🆕 v43 : avertissement (quitter = erreurs)
+        etape(n); etal(null); montrer('bek-solennelle');      // 🆕 v43 : une pose par type d'exercice
         consigne(T('c_dictee'));
         const phrase = PHRASES[cle];
         reactiverSon();
         const attente = questionEcrite({
-          cle: 'dictee-' + (n + 1), type: 'dictee', question: T('c_dictee'), attendus: [phrase.texte], phrase: phrase,
+          cle: 'dictee-' + (n + 1), type: 'dictee', reactions: true, question: T('c_dictee'), attendus: [phrase.texte], phrase: phrase,
           avant: function (z) { z.appendChild(creerEcoute(phrase)); },
           apres: function (z) { z.appendChild(listeMots(LISTE_DICTEE)); }
         });
@@ -6775,19 +6919,34 @@
         arreterBouche();
       };
     }
+    // 🆕 v43 : pendant la question « qu'est-ce que Bek aime faire ? » (jouer), la poupée bouge en boucle (les cinq images de la leçon), avec une pause entre deux séries.
+    // Arrêt dès que la question est close (bonne réponse ou dernier essai) : on ne touche pas à la pose, la voix qui suit la remet au repos (bekParle).
+    function animerJouer() {
+      if (mouvementReduit() || !jeuPret()) return function () {};
+      let actif = true;
+      (async function boucle() {
+        while (actif && !arrete) {
+          await pause(900); if (!actif) return;
+          await jouerPoupee(function () { return actif && !arrete; });
+          await pause(1800);
+        }
+      })();
+      return function () { actif = false; };
+    }
     function segImage(n, cle, pose, phrase, attendus, cleConsigne, opts) {
       opts = opts || {};
       return async function () {
         etape(n); etal(null); montrer(pose);
         consigne(T(cleConsigne));
         const arreter = opts.manger ? animerManger(opts.manger) : function () {};
-        await questionEcrite({ cle: 'image-' + cle, type: 'image', question: T(cleConsigne), attendus: attendus, phrase: phrase, coeur: !!opts.coeur });
-        arreter();
+        const arreterJeu = opts.jouer ? animerJouer() : function () {};
+        await questionEcrite({ cle: 'image-' + cle, type: 'image', question: T(cleConsigne), attendus: attendus, phrase: phrase, coeur: !!opts.coeur, surClore: arreterJeu });
+        arreter(); arreterJeu();
       };
     }
     function segComprehension(n) {
       return async function () {
-        etape(n); etal(null); montrer('bek-observe');
+        etape(n); etal(null); montrer('bek-examine');
         await lecteurAvant(T('lec_certif'));
         consigne(T('c_certif1'));
         await questionNourriture();
@@ -6795,7 +6954,7 @@
     }
     function segLibre(n) {
       return async function () {
-        etape(n); etal(null); montrer('bek-observe');
+        etape(n); etal(null); montrer('bek-penchee');
         lecteurIndice(T('lec_libre'), 7000);
         consigne(T('c_libre'));
         await questionLibre('libre-aimes', T('c_libre'));
@@ -6803,11 +6962,11 @@
     }
     function segDefi(n, num) {
       return async function () {
-        etape(n); etal(null); montrer('bek-observe');
+        etape(n); etal(null); montrer(num === 1 ? 'bek-concentree' : 'bek-tres-concentree');
         if (num === 1) await lecteurAvant(T('lec_defi'));
         consigne(T(num === 1 ? 'c_defi1' : 'c_defi2'));
         await questionEcrite({
-          cle: 'defi-' + num, type: 'defi', question: T(num === 1 ? 'c_defi1' : 'c_defi2'),
+          cle: 'defi-' + num, type: 'defi', reactions: true, question: T(num === 1 ? 'c_defi1' : 'c_defi2'),
           attendus: [num === 1 ? 'j’étudie' : 'j’aime étudier'], coeurFin: num === 2,
           avant: num === 1 ? function (z) {
             const v = document.createElement('div'); v.className = 'm1-defi-verbe';
@@ -6833,7 +6992,8 @@
         segImage(4, 'poutine', 'bek-mange-poutine', PHRASES.poutine, ['Je mange une poutine.', 'Je mange la poutine.', 'Je mange de la poutine.'], 'c_image', { manger: 'poutine' }),
         segImage(5, 'tele', 'bek-regarde-film', PHRASES.aimetele, ['J’aime regarder la télé.', 'J’aime regarder un film.', 'J’aime regarder le film.',
           'J’aime regarder la télévision.', 'J’aime la télé.', 'J’aime la télévision.'], 'c_aimeq', { coeur: true }),   // 🆕 v42 : + synonyme standard et nom au lieu du verbe (répondent à « qu'est-ce que Bek aime faire ? »)
-        segImage(6, 'jouer', 'bek-aime-jouer', PHRASES.aimejouer, ['J’aime jouer.'], 'c_aimeq', { coeur: true }),
+        segImage(6, 'jouer', 'bek-aime-jouer', PHRASES.aimejouer, ['J’aime jouer.', 'J’aime jouer avec la poupée.', 'J’aime jouer avec une poupée.', 'J’aime jouer avec ma poupée.', 'J’aime jouer avec Nagar.',
+          'J’aime tenir la poupée.', 'J’aime tenir une poupée.', 'J’aime tenir Nagar.'], 'c_aimeq', { coeur: true, jouer: true }),   // 🆕 v43 : formulations qui répondent à « qu'est-ce que Bek aime faire ? » ; la poupée bouge pendant la question
         segComprehension(7), segLibre(8), segDefi(9, 1), segDefi(10, 2)
       ];
       if (fragment === 2) return [
@@ -6982,8 +7142,8 @@
       voile.className = 'm1-quitter-voile';
       voile.setAttribute('role', 'dialog'); voile.setAttribute('aria-modal', 'true');
       voile.innerHTML = '<div class="m1-quitter-boite">' +
-        '<p class="m1-quitter-titre">' + echapper(T('quitter_titre')) + '</p>' +
-        '<p class="m1-quitter-info">' + echapper(T('quitter_info')) + '</p>' +
+        '<p class="m1-quitter-titre">' + echapper(T(epreuveNotee ? 'quitter_titre_ep' : 'quitter_titre')) + '</p>' +
+        '<p class="m1-quitter-info">' + echapper(T(epreuveNotee ? 'quitter_info_ep' : 'quitter_info')) + '</p>' +
         '<div class="m1-quitter-boutons">' +
           '<button type="button" class="lect-btn m1-btn m1-quitter-oui">' + echapper(T('quitter_oui')) + '</button>' +
           '<button type="button" class="lect-btn m1-btn m1-quitter-non">' + echapper(T('quitter_non')) + '</button>' +
@@ -6996,6 +7156,16 @@
       voile.querySelector('.m1-quitter-non').addEventListener('click', fermer);
       voile.querySelector('.m1-quitter-oui').addEventListener('click', function () {
         fermer();
+        // 🆕 v43 : quitter l'ÉPREUVE est noté. Les réponses déjà validées restent ; les autres comptent comme des erreurs (callbacks.onAbandon, avec 2,5 s au plus pour écrire avant de quitter).
+        if (epreuveNotee && typeof callbacks.onAbandon === 'function') {
+          const liste = Object.keys(resultats).map(function (k) { return resultats[k]; });
+          const info = { motif: 'quitter', repondues: liste.length, total: ETAPES_6, resultats: JSON.parse(JSON.stringify(liste)) };
+          Promise.race([
+            Promise.resolve().then(function () { return callbacks.onAbandon(info); }).catch(function () {}),
+            new Promise(function (resolve) { setTimeout(resolve, 2500); })
+          ]).then(function () { if (typeof callbacks.onQuitter === 'function') callbacks.onQuitter(); });
+          return;
+        }
         if (typeof callbacks.onQuitter === 'function') callbacks.onQuitter();
       });
       voile.querySelector('.m1-quitter-non').focus();
@@ -7039,6 +7209,6 @@
     return { arreter: function () { ferme = true; if (courante) courante.arreter(); } };
   }
 
-  try { console.info('sequence-m1 : v42 — mise en page qui défile, révision avant l’épreuve, demande de validation, formulations acceptées ; v41 — rappels : phrase traduite + étal (un / le) ; v40 — pizza : grand sourire puis paire fermée / ouverte (pas d’image à produire) ; v39 — lèvres de la pizza, images manquantes signalées ; v38 — délai avant l’animation un → le, phrase à traduire mise en valeur, remarques adaptées à la langue ; v37 — le genre expliqué (carte avant « un ») ; v36 — six phrases (regarder / j’aime), rappels, fin du verbe ; v35 — écrire au clavier ce qu’on voit et ce qu’on entend (fragments 2 à 4) ; v34 : voix d’ouverture des exercices d’écoute fiabilisée ; v33 : étal « un » (un seul objet) / « le » (trois, un en valeur) ; v32 : bande de mots (fragment 1), repos multiples ; scène d’abord, encadré ensuite ; voix coupée à chaque écran, cœur sur « aime », fragment 6 (épreuve)'); } catch (e) {}
+  try { console.info('sequence-m1 : v43 — poses de Bek dans l’épreuve, abandon noté, signalement, surlignage corrigé ; révision par thème et écoute annoncée, « J’aime jouer » (poupée animée, formulations acceptées) ; v42 — mise en page qui défile, révision avant l’épreuve, demande de validation, formulations acceptées ; v41 — rappels : phrase traduite + étal (un / le) ; v40 — pizza : grand sourire puis paire fermée / ouverte (pas d’image à produire) ; v39 — lèvres de la pizza, images manquantes signalées ; v38 — délai avant l’animation un → le, phrase à traduire mise en valeur, remarques adaptées à la langue ; v37 — le genre expliqué (carte avant « un ») ; v36 — six phrases (regarder / j’aime), rappels, fin du verbe ; v35 — écrire au clavier ce qu’on voit et ce qu’on entend (fragments 2 à 4) ; v34 : voix d’ouverture des exercices d’écoute fiabilisée ; v33 : étal « un » (un seul objet) / « le » (trois, un en valeur) ; v32 : bande de mots (fragment 1), repos multiples ; scène d’abord, encadré ensuite ; voix coupée à chaque écran, cœur sur « aime », fragment 6 (épreuve)'); } catch (e) {}
   window.KebBekM1 = { demarrer: demarrer, MOTS_APPRIS_6: MOTS_APPRIS_6, MOTS_APPRIS: MOTS_APPRIS, MOTS_APPRIS_2: MOTS_APPRIS_2, MOTS_APPRIS_3: MOTS_APPRIS_3, MOTS_APPRIS_4: MOTS_APPRIS_4, MOTS_APPRIS_5: MOTS_APPRIS_5, REPARATION: REPARATION };
 })();

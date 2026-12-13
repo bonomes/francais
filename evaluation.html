@@ -13,7 +13,7 @@
    Le Lecteur rend compte de ce qu'IL a pu corriger. Ce qu'il ne peut pas corriger
    (la question libre) reste « en attente » d'un professeur humain.
    Données : progression.js → lireEpreuveEleve('m1_epreuve') (compte : RPC lire_epreuve_eleve ; invité : copie locale).
-   Textes en français (les 19 autres langues restent à faire, comme pour les nouveaux textes de l'épreuve).
+   Langues (13-12-2026) : kebbek_langue. Verdicts du Lecteur = ceux de sequence-m1.js (20 langues). Textes de la page : fr / en / es, anglais pour les autres (à traduire, relecture native requise).
    ================================================================== */
 :root {
   --beige: #FFF5E8; --brun-fonce: #4A3B33; --brun-clair: #8A7364;
@@ -72,10 +72,11 @@ h2 { margin: 0 0 8px; font-size: 1.05rem; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="progression.js"></script>
+<script src="entraide-accord.js"></script>
 </head>
 <body>
-<a class="retour" href="memoires.html" aria-label="Retour aux mémoires">&#8249;</a>
-<main id="racine"><p class="discret vide">Le Lecteur retrouve tes résultats…</p></main>
+<a class="retour" href="memoires.html" id="lienRetour" aria-label="Retour">&#8249;</a>
+<main id="racine"><p class="discret vide">…</p></main>
 
 <script>
 (function () {
@@ -87,8 +88,313 @@ h2 { margin: 0 0 8px; font-size: 1.05rem; }
   const EPREUVE = EPREUVES[MEMOIRE] || EPREUVES.m1;
   const racine = document.getElementById('racine');
 
+  // ---- Langue : la même que le reste du site (kebbek_langue) ----
+  const LANGUES = ['fr','en','es','it','pt','ca','eo','zh','ja','ko','vi','ht','tl','id','nl','de','fa','sv','no','ru'];
+  let LANGUE = 'fr';
+  try { const l = localStorage.getItem('kebbek_langue'); if (LANGUES.indexOf(l) >= 0) LANGUE = l; } catch (e) {}
+  document.documentElement.lang = LANGUE;
+  document.documentElement.dir = LANGUE === 'fa' ? 'rtl' : 'ltr';
+  // Verdicts du Lecteur : copiés de sequence-m1.js (ev_100, ev_90, ev_80, ev_60, ev_rep, ev_bas), 20 langues. À garder alignés.
+  const VERDICTS_PAR_LANGUE = {
+ "fr": {
+  "ev_100": "Aucune erreur. Aucune ! Je n’en reviens pas… Bek est entre de très bonnes mains !",
+  "ev_90": "Très bien ! Je suis confiant : Bek peut compter sur toi.",
+  "ev_80": "C’est bien. Je suis satisfait de ton travail.",
+  "ev_60": "Ce n’est pas mal, mais ce n’est pas encore assez solide. Je te suggère de réviser {x} avant de continuer.",
+  "ev_rep": "Il y a trop d’erreurs dans une même section. Je te demande de répéter la section {x} avant de continuer. Les mémoires de Bek sont fragiles : on ne peut pas les abîmer.",
+  "ev_bas": "Ce n’est pas encore assez solide, et je ne veux pas risquer les mémoires de Bek. Je te demande de reprendre {x} avant de continuer."
+ },
+ "en": {
+  "ev_100": "Not a single mistake. Not one! I can hardly believe it… Bek is in very good hands!",
+  "ev_90": "Very good! I’m confident: Bek can count on you.",
+  "ev_80": "Good. I’m satisfied with your work.",
+  "ev_60": "Not bad, but not solid enough yet. I suggest you review {x} before continuing.",
+  "ev_rep": "There are too many mistakes in one section. I’m asking you to repeat section {x} before continuing. Bek’s memories are fragile: we can’t afford to damage them.",
+  "ev_bas": "It’s not solid enough yet, and I don’t want to risk Bek’s memories. I’m asking you to go back over {x} before continuing."
+ },
+ "es": {
+  "ev_100": "¡Ningún error! ¡Ni uno! No me lo puedo creer… ¡Bek está en muy buenas manos!",
+  "ev_90": "¡Muy bien! Estoy tranquilo: Bek puede contar contigo.",
+  "ev_80": "Bien. Estoy satisfecho con tu trabajo.",
+  "ev_60": "No está mal, pero todavía no es lo bastante sólido. Te sugiero repasar {x} antes de continuar.",
+  "ev_rep": "Hay demasiados errores en una misma sección. Te pido que repitas la sección {x} antes de continuar. Los recuerdos de Bek son frágiles: no podemos estropearlos.",
+  "ev_bas": "Todavía no es lo bastante sólido, y no quiero arriesgar los recuerdos de Bek. Te pido que vuelvas a trabajar {x} antes de continuar."
+ },
+ "it": {
+  "ev_100": "Nessun errore. Nemmeno uno! Non ci posso credere… Bek è in ottime mani!",
+  "ev_90": "Molto bene! Sono tranquillo: Bek può contare su di te.",
+  "ev_80": "Bene. Sono soddisfatto del tuo lavoro.",
+  "ev_60": "Non male, ma non è ancora abbastanza solido. Ti suggerisco di ripassare {x} prima di continuare.",
+  "ev_rep": "Ci sono troppi errori in una stessa sezione. Ti chiedo di ripetere la sezione {x} prima di continuare. I ricordi di Bek sono fragili: non possiamo rovinarli.",
+  "ev_bas": "Non è ancora abbastanza solido e non voglio rischiare i ricordi di Bek. Ti chiedo di riprendere {x} prima di continuare."
+ },
+ "pt": {
+  "ev_100": "Nenhum erro. Nem um! Não acredito… A Bek está em ótimas mãos!",
+  "ev_90": "Muito bem! Estou tranquilo: a Bek pode contar consigo.",
+  "ev_80": "Bom. Estou satisfeito com o seu trabalho.",
+  "ev_60": "Nada mau, mas ainda não está suficientemente sólido. Sugiro que reveja {x} antes de continuar.",
+  "ev_rep": "Há demasiados erros numa mesma secção. Peço-lhe que repita a secção {x} antes de continuar. As memórias da Bek são frágeis: não as podemos estragar.",
+  "ev_bas": "Ainda não está suficientemente sólido e não quero arriscar as memórias da Bek. Peço-lhe que volte a trabalhar {x} antes de continuar."
+ },
+ "ca": {
+  "ev_100": "Cap error. Ni un! No m’ho puc creure… La Bek està en molt bones mans!",
+  "ev_90": "Molt bé! Estic tranquil: la Bek pot comptar amb tu.",
+  "ev_80": "Bé. Estic satisfet amb la teva feina.",
+  "ev_60": "No està gens malament, però encara no és prou sòlid. Et suggereixo que repassis {x} abans de continuar.",
+  "ev_rep": "Hi ha massa errors en una mateixa secció. Et demano que repeteixis la secció {x} abans de continuar. Els records de la Bek són fràgils: no els podem malmetre.",
+  "ev_bas": "Encara no és prou sòlid i no vull arriscar els records de la Bek. Et demano que tornis a treballar {x} abans de continuar."
+ },
+ "eo": {
+  "ev_100": "Neniu eraro. Eĉ ne unu! Mi apenaŭ kredas… Bek estas en tre bonaj manoj!",
+  "ev_90": "Tre bone! Mi estas trankvila: Bek povas kalkuli je vi.",
+  "ev_80": "Bone. Mi estas kontenta pri via laboro.",
+  "ev_60": "Ne malbone, sed ankoraŭ ne sufiĉe solida. Mi sugestas, ke vi relegu {x} antaŭ ol daŭrigi.",
+  "ev_rep": "Estas tro da eraroj en unu sama sekcio. Mi petas vin ripeti la sekcion {x} antaŭ ol daŭrigi. La memoroj de Bek estas delikataj: ni ne povas difekti ilin.",
+  "ev_bas": "Ankoraŭ ne sufiĉe solida, kaj mi ne volas riski la memorojn de Bek. Mi petas vin reprovi {x} antaŭ ol daŭrigi."
+ },
+ "zh": {
+  "ev_100": "一个错误也没有！我简直不敢相信……Bek 交到了最可靠的人手里！",
+  "ev_90": "非常好！我很放心：Bek 可以依靠你。",
+  "ev_80": "不错。我对你的表现很满意。",
+  "ev_60": "还不错，但还不够扎实。建议你在继续之前先复习 {x}。",
+  "ev_rep": "同一部分里错误太多了。请你在继续之前重做第 {x} 部分。Bek 的记忆很脆弱，我们不能弄坏它们。",
+  "ev_bas": "还不够扎实，我不想拿 Bek 的记忆冒险。请你在继续之前重新学习 {x}。"
+ },
+ "ja": {
+  "ev_100": "ミスは一つもありません！信じられません……Bek は安心して任せられます！",
+  "ev_90": "とてもよくできました！安心しました。Bek はあなたを頼りにできます。",
+  "ev_80": "よくできました。あなたの頑張りに満足しています。",
+  "ev_60": "悪くありませんが、まだ十分に固まっていません。先へ進む前に {x} を復習することをおすすめします。",
+  "ev_rep": "同じ部分でミスが多すぎます。先へ進む前に、セクション {x} をもう一度やってください。Bek の記憶はこわれやすいので、傷つけるわけにはいきません。",
+  "ev_bas": "まだ十分に固まっていませんし、Bek の記憶を危険にさらしたくありません。先へ進む前に {x} をやり直してください。"
+ },
+ "ko": {
+  "ev_100": "실수가 하나도 없어요! 믿을 수가 없네요… Bek은 아주 든든한 손에 있어요!",
+  "ev_90": "아주 좋아요! 안심이 돼요. Bek이 믿고 기댈 수 있겠어요.",
+  "ev_80": "좋아요. 결과에 만족해요.",
+  "ev_60": "나쁘지 않지만 아직 충분히 단단하지 않아요. 계속하기 전에 {x}을(를) 복습해 보세요.",
+  "ev_rep": "한 부분에서 실수가 너무 많아요. 계속하기 전에 {x} 부분을 다시 해 주세요. Bek의 기억은 깨지기 쉬워서 망가뜨릴 수 없어요.",
+  "ev_bas": "아직 충분히 단단하지 않아요. Bek의 기억을 위험하게 할 수는 없어요. 계속하기 전에 {x}을(를) 다시 공부해 주세요."
+ },
+ "vi": {
+  "ev_100": "Không sai một lỗi nào! Tôi gần như không tin nổi… Bek đang ở trong đôi tay rất đáng tin!",
+  "ev_90": "Rất tốt! Tôi rất yên tâm: Bek có thể trông cậy vào bạn.",
+  "ev_80": "Tốt lắm. Tôi hài lòng với bài làm của bạn.",
+  "ev_60": "Cũng khá, nhưng chưa đủ vững. Tôi gợi ý bạn ôn lại {x} trước khi tiếp tục.",
+  "ev_rep": "Có quá nhiều lỗi trong cùng một phần. Tôi đề nghị bạn làm lại phần {x} trước khi tiếp tục. Ký ức của Bek rất mong manh: chúng ta không thể làm hỏng chúng.",
+  "ev_bas": "Vẫn chưa đủ vững, và tôi không muốn đặt ký ức của Bek vào rủi ro. Tôi đề nghị bạn học lại {x} trước khi tiếp tục."
+ },
+ "ht": {
+  "ev_100": "Pa gen yon sèl erè. Okenn! Mwen pa kapab kwè sa… Bek nan bon men!",
+  "ev_90": "Trè byen! Mwen gen konfyans: Bek ka konte sou ou.",
+  "ev_80": "Byen. Mwen satisfè ak travay ou.",
+  "ev_60": "Se pa mal, men li poko ase solid. Mwen sijere w revize {x} anvan w kontinye.",
+  "ev_rep": "Gen twòp erè nan yon sèl seksyon. Mwen mande w repete seksyon {x} anvan w kontinye. Souvni Bek yo frajil: nou pa ka pèmèt nou kraze yo.",
+  "ev_bas": "Li poko ase solid, e mwen pa vle riske souvni Bek yo. Mwen mande w reprann {x} anvan w kontinye."
+ },
+ "tl": {
+  "ev_100": "Walang pagkakamali. Wala talaga! Hindi ako makapaniwala… Nasa mabuting kamay si Bek!",
+  "ev_90": "Napakahusay! Panatag ako: maaasahan ka ni Bek.",
+  "ev_80": "Magaling. Nasisiyahan ako sa gawa mo.",
+  "ev_60": "Hindi masama, pero hindi pa sapat ang tibay. Iminumungkahi kong repasuhin mo ang {x} bago magpatuloy.",
+  "ev_rep": "Napakaraming mali sa iisang seksyon. Hinihiling kong ulitin mo ang seksyon {x} bago magpatuloy. Marupok ang mga alaala ni Bek: hindi natin sila puwedeng sirain.",
+  "ev_bas": "Hindi pa sapat ang tibay, at ayokong ipagsapalaran ang mga alaala ni Bek. Hinihiling kong balikan mo ang {x} bago magpatuloy."
+ },
+ "id": {
+  "ev_100": "Tidak ada kesalahan sama sekali! Aku hampir tidak percaya… Bek ada di tangan yang sangat baik!",
+  "ev_90": "Bagus sekali! Aku yakin: Bek bisa mengandalkanmu.",
+  "ev_80": "Bagus. Aku puas dengan hasilmu.",
+  "ev_60": "Lumayan, tetapi belum cukup kuat. Aku sarankan kamu mengulang {x} sebelum melanjutkan.",
+  "ev_rep": "Terlalu banyak kesalahan dalam satu bagian. Aku minta kamu mengulang bagian {x} sebelum melanjutkan. Ingatan Bek rapuh: kita tidak boleh merusaknya.",
+  "ev_bas": "Belum cukup kuat, dan aku tidak mau mengambil risiko dengan ingatan Bek. Aku minta kamu mempelajari ulang {x} sebelum melanjutkan."
+ },
+ "nl": {
+  "ev_100": "Geen enkele fout! Echt geen! Ik kan het bijna niet geloven… Bek is in goede handen!",
+  "ev_90": "Heel goed! Ik heb vertrouwen: Bek kan op je rekenen.",
+  "ev_80": "Goed. Ik ben tevreden over je werk.",
+  "ev_60": "Niet slecht, maar nog niet stevig genoeg. Ik raad je aan {x} te herhalen voordat je verdergaat.",
+  "ev_rep": "Er zijn te veel fouten in dezelfde sectie. Ik vraag je sectie {x} te herhalen voordat je verdergaat. De herinneringen van Bek zijn kwetsbaar: we mogen ze niet beschadigen.",
+  "ev_bas": "Nog niet stevig genoeg, en ik wil de herinneringen van Bek niet in gevaar brengen. Ik vraag je {x} opnieuw door te nemen voordat je verdergaat."
+ },
+ "de": {
+  "ev_100": "Kein einziger Fehler! Ich kann es kaum glauben… Bek ist in besten Händen!",
+  "ev_90": "Sehr gut! Ich bin zuversichtlich: Bek kann sich auf dich verlassen.",
+  "ev_80": "Gut. Ich bin mit deiner Arbeit zufrieden.",
+  "ev_60": "Nicht schlecht, aber noch nicht stabil genug. Ich empfehle dir, {x} zu wiederholen, bevor du weitermachst.",
+  "ev_rep": "In einem Abschnitt sind zu viele Fehler. Ich bitte dich, Abschnitt {x} zu wiederholen, bevor du weitermachst. Beks Erinnerungen sind zerbrechlich: Wir dürfen sie nicht beschädigen.",
+  "ev_bas": "Noch nicht stabil genug, und ich will Beks Erinnerungen nicht aufs Spiel setzen. Ich bitte dich, {x} noch einmal durchzugehen, bevor du weitermachst."
+ },
+ "fa": {
+  "ev_100": "حتی یک اشتباه هم نداشتی! باورم نمی‌شود… Bek در دستان خیلی خوبی است!",
+  "ev_90": "عالی! خیالم راحت است: Bek می‌تواند روی تو حساب کند.",
+  "ev_80": "خوب است. از کارت راضی‌ام.",
+  "ev_60": "بد نیست، اما هنوز به اندازهٔ کافی محکم نیست. پیشنهاد می‌کنم پیش از ادامه {x} را مرور کنی.",
+  "ev_rep": "در یک بخش اشتباه‌ها زیاد است. از تو می‌خواهم پیش از ادامه بخش {x} را تکرار کنی. خاطره‌های Bek شکننده‌اند: نباید آن‌ها را خراب کنیم.",
+  "ev_bas": "هنوز به اندازهٔ کافی محکم نیست و نمی‌خواهم خاطره‌های Bek را به خطر بیندازم. از تو می‌خواهم پیش از ادامه {x} را دوباره کار کنی."
+ },
+ "sv": {
+  "ev_100": "Inte ett enda fel! Jag kan knappt tro det… Bek är i goda händer!",
+  "ev_90": "Mycket bra! Jag är trygg: Bek kan lita på dig.",
+  "ev_80": "Bra. Jag är nöjd med ditt arbete.",
+  "ev_60": "Inte illa, men inte tillräckligt stabilt än. Jag föreslår att du repeterar {x} innan du fortsätter.",
+  "ev_rep": "Det är för många fel i samma avsnitt. Jag ber dig göra om avsnitt {x} innan du fortsätter. Beks minnen är sköra: vi får inte skada dem.",
+  "ev_bas": "Det är inte tillräckligt stabilt än, och jag vill inte riskera Beks minnen. Jag ber dig gå igenom {x} igen innan du fortsätter."
+ },
+ "no": {
+  "ev_100": "Ikke en eneste feil! Jeg kan nesten ikke tro det… Bek er i gode hender!",
+  "ev_90": "Veldig bra! Jeg er trygg: Bek kan stole på deg.",
+  "ev_80": "Bra. Jeg er fornøyd med arbeidet ditt.",
+  "ev_60": "Ikke dårlig, men ikke solid nok ennå. Jeg foreslår at du repeterer {x} før du fortsetter.",
+  "ev_rep": "Det er for mange feil i samme del. Jeg ber deg gjøre del {x} på nytt før du fortsetter. Beks minner er skjøre: vi kan ikke ødelegge dem.",
+  "ev_bas": "Det er ikke solid nok ennå, og jeg vil ikke risikere Beks minner. Jeg ber deg gå gjennom {x} på nytt før du fortsetter."
+ },
+ "ru": {
+  "ev_100": "Ни одной ошибки! Ни одной! Не могу поверить… Bek в надёжных руках!",
+  "ev_90": "Очень хорошо! Я спокоен: Bek может на тебя рассчитывать.",
+  "ev_80": "Хорошо. Я доволен твоей работой.",
+  "ev_60": "Неплохо, но ещё недостаточно прочно. Предлагаю повторить {x}, прежде чем идти дальше.",
+  "ev_rep": "Слишком много ошибок в одном разделе. Прошу тебя повторить раздел {x}, прежде чем идти дальше. Воспоминания Bek хрупки: мы не можем их испортить.",
+  "ev_bas": "Пока недостаточно прочно, а я не хочу рисковать воспоминаниями Bek. Прошу тебя заново пройти {x}, прежде чем идти дальше."
+ }
+};
+  // Textes de la page : fr / en / es. Les autres langues affichent l'anglais (À TRADUIRE + relecture native).
+  const TEXTES = {
+ "fr": {
+  "titre": "Évaluation et résultats",
+  "chargement": "Le Lecteur retrouve tes résultats…",
+  "retour": "Retour aux mémoires",
+  "rien": "Je n’ai encore rien à évaluer. Termine l’épreuve de la mémoire, et je me mets au travail avec mon plus beau sérieux.",
+  "vide": "Hmm. Je n’ai rien à corriger dans cette passation. Je ne peux pas évaluer le vide, même si j’ai essayé.",
+  "eval": "Évaluation du Lecteur",
+  "passation": "passation n°",
+  "contenu": "contenu v",
+  "taux": "de ce que le Lecteur a pu corriger",
+  "repeter": "Répéter",
+  "par_section": "Section par section",
+  "par_question": "Question par question",
+  "sans_rep": "(aucune réponse)",
+  "passee_rep": "(passée)",
+  "attendu": "Attendu :",
+  "p_ok": "Juste",
+  "p_presque": "Juste (accent ou apostrophe)",
+  "p_partiel": "En partie juste",
+  "p_non": "À revoir",
+  "p_passe": "Passée",
+  "lue_par": "Lue par {p}",
+  "attente_de": "En attente de {p}",
+  "attente_prof": "En attente d’un professeur",
+  "un_prof": "un professeur",
+  "pro_titre": "Ce que le Lecteur ne peut pas faire seul",
+  "pro_bulle": "Je lis le code, pas l’écriture libre. Alors, en coulisse, j’ai ajouté la ligne « Cours privés » au menu principal, avec le nom de {p}, qui sait lire. Je suis un logiciel gratuit tout neuf : je fais beaucoup de choses, mais pas tout. Et puis, avoir besoin d’un humain, ça fait très sérieux.",
+  "quelquun": "quelqu’un",
+  "mot_de": "Mot de {p}",
+  "valide_par": "✔ Validé par {p}",
+  "envoyee": "⏳ Ta demande est envoyée à {p}. Elle attend sa lecture.",
+  "ancienne": "Une ancienne passation a déjà été validée. Pour celle-ci, tu peux faire une nouvelle demande.",
+  "btn": "Demander la validation par un professeur",
+  "invite": "Crée un compte pour garder tes réponses : elles seront prêtes si tu choisis un jour d’être accompagné par un professeur.",
+  "gratuit": "Tes réponses sont gardées. Si tu choisis plus tard d’être accompagné par un professeur, il pourra les lire et les valider.",
+  "formules": "Voir les formules",
+  "ok": "Demande envoyée. Le Lecteur croise les doigts (il n’en a pas).",
+  "pas_abonne": "Ton assistance en ligne n’est pas active.",
+  "erreur": "Impossible pour l’instant. Réessaie un peu plus tard.",
+  "locale": "fr-CA"
+ },
+ "en": {
+  "titre": "Evaluation and results",
+  "chargement": "The Reader is looking for your results…",
+  "retour": "Back to the memories",
+  "rien": "I have nothing to evaluate yet. Finish the memory’s test and I’ll get to work, with my most serious face.",
+  "vide": "Hmm. There is nothing to grade in this attempt. I can’t evaluate emptiness, even though I tried.",
+  "eval": "The Reader’s evaluation",
+  "passation": "attempt no.",
+  "contenu": "content v",
+  "taux": "of what the Reader was able to grade",
+  "repeter": "Repeat",
+  "par_section": "Section by section",
+  "par_question": "Question by question",
+  "sans_rep": "(no answer)",
+  "passee_rep": "(skipped)",
+  "attendu": "Expected:",
+  "p_ok": "Correct",
+  "p_presque": "Correct (accent or apostrophe)",
+  "p_partiel": "Partly correct",
+  "p_non": "To review",
+  "p_passe": "Skipped",
+  "lue_par": "Read by {p}",
+  "attente_de": "Waiting for {p}",
+  "attente_prof": "Waiting for a teacher",
+  "un_prof": "a teacher",
+  "pro_titre": "What the Reader can’t do alone",
+  "pro_bulle": "I read code, not free writing. So, behind the scenes, I added the “Private lessons” line to the main menu, with the name of {p}, who can read. I’m a brand-new free piece of software: I can do a lot, but not everything. Besides, needing a human sounds very professional.",
+  "quelquun": "someone",
+  "mot_de": "Note from {p}",
+  "valide_par": "✔ Validated by {p}",
+  "envoyee": "⏳ Your request was sent to {p}. It’s waiting to be read.",
+  "ancienne": "An earlier attempt was already validated. For this one, you can make a new request.",
+  "btn": "Ask a teacher to validate",
+  "invite": "Create an account to keep your answers: they’ll be ready if you ever choose to be guided by a teacher.",
+  "gratuit": "Your answers are saved. If you later choose to work with a teacher, they will be able to read and validate them.",
+  "formules": "See the plans",
+  "ok": "Request sent. The Reader is crossing its fingers (it has none).",
+  "pas_abonne": "Your online assistance is not active.",
+  "erreur": "Not possible right now. Please try again a little later.",
+  "locale": "en-CA"
+ },
+ "es": {
+  "titre": "Evaluación y resultados",
+  "chargement": "El Lector está buscando tus resultados…",
+  "retour": "Volver a las memorias",
+  "rien": "Todavía no tengo nada que evaluar. Termina la prueba de la memoria y me pongo a trabajar con mi cara más seria.",
+  "vide": "Mmm. No hay nada que corregir en este intento. No puedo evaluar el vacío, aunque lo intenté.",
+  "eval": "Evaluación del Lector",
+  "passation": "intento n.º",
+  "contenu": "contenido v",
+  "taux": "de lo que el Lector pudo corregir",
+  "repeter": "Repetir",
+  "par_section": "Sección por sección",
+  "par_question": "Pregunta por pregunta",
+  "sans_rep": "(sin respuesta)",
+  "passee_rep": "(omitida)",
+  "attendu": "Esperado:",
+  "p_ok": "Correcta",
+  "p_presque": "Correcta (acento o apóstrofo)",
+  "p_partiel": "En parte correcta",
+  "p_non": "Por repasar",
+  "p_passe": "Omitida",
+  "lue_par": "Leída por {p}",
+  "attente_de": "A la espera de {p}",
+  "attente_prof": "A la espera de un profesor",
+  "un_prof": "un profesor",
+  "pro_titre": "Lo que el Lector no puede hacer solo",
+  "pro_bulle": "Yo leo código, no escritura libre. Así que, entre bambalinas, añadí la línea «Clases particulares» al menú principal, con el nombre de {p}, que sí sabe leer. Soy un software gratuito recién estrenado: hago muchas cosas, pero no todo. Además, necesitar a un humano suena muy profesional.",
+  "quelquun": "alguien",
+  "mot_de": "Nota de {p}",
+  "valide_par": "✔ Validada por {p}",
+  "envoyee": "⏳ Tu solicitud fue enviada a {p}. Está esperando su lectura.",
+  "ancienne": "Un intento anterior ya fue validado. Para este, puedes hacer una nueva solicitud.",
+  "btn": "Pedir la validación de un profesor",
+  "invite": "Crea una cuenta para guardar tus respuestas: estarán listas si algún día eliges que te acompañe un profesor.",
+  "gratuit": "Tus respuestas están guardadas. Si más adelante eliges que te acompañe un profesor, podrá leerlas y validarlas.",
+  "formules": "Ver las fórmulas",
+  "ok": "Solicitud enviada. El Lector cruza los dedos (no tiene).",
+  "pas_abonne": "Tu asistencia en línea no está activa.",
+  "erreur": "No es posible por ahora. Inténtalo un poco más tarde.",
+  "locale": "es"
+ }
+};
+  function t(cle, vars) {
+    const l = TEXTES[LANGUE] || TEXTES.en;
+    let s = (l[cle] != null ? l[cle] : (TEXTES.en[cle] != null ? TEXTES.en[cle] : cle));
+    if (vars) Object.keys(vars).forEach(function (k) { s = s.split('{' + k + '}').join(vars[k]); });
+    return s;
+  }
+  document.title = t('titre') + ' — Keb & Bek';
+  document.getElementById('lienRetour').setAttribute('aria-label', t('retour'));
+  const VERDICTS = VERDICTS_PAR_LANGUE[LANGUE] || VERDICTS_PAR_LANGUE.fr;
+
   // ---- Mêmes règles que l'évaluation du Lecteur (sequence-m1.js, evaluerEpreuve) : à garder alignées si l'épreuve change (VERSION_CONTENU_EPREUVE) ----
-  const SECTIONS = { 1: 'Je mange', 2: 'un / une, le / la', 3: 'Je regarde', 4: 'J’aime…' };
+  const SECTIONS = { 1: 'Je mange', 2: 'un / une, le / la', 3: 'Je regarde', 4: 'J’aime…' };      // noms = formes françaises : rien à traduire
   const SECTION_DE_QUESTION = { 'dictee-1': [1, 2], 'dictee-2': [3, 2], 'dictee-3': [4, 3], 'dictee-4': [4, 1], 'image-poutine': [1, 2], 'image-tele': [4, 3], 'image-jouer': [4], 'defi-1': [1], 'defi-2': [4] };
   const POINTS = { ok: 1, presque: 1, partiel: 0.5, non: 0, passe: 0 };
   function evaluer(liste) {
@@ -113,23 +419,19 @@ h2 { margin: 0 0 8px; font-size: 1.05rem; }
   }
   const nomCourt = function (n) { return '« ' + SECTIONS[n] + ' »'; };
   const nomLong = function (n) { return n + ' (« ' + SECTIONS[n] + ' »)'; };
-  const VERDICTS = {
-    ev_100: 'Aucune erreur. Aucune ! Je n’en reviens pas… Bek est entre de très bonnes mains !',
-    ev_90: 'Très bien ! Je suis confiant : Bek peut compter sur toi.',
-    ev_80: 'C’est bien. Je suis satisfait de ton travail.',
-    ev_60: 'Ce n’est pas mal, mais ce n’est pas encore assez solide. Je te suggère de réviser {x} avant de continuer.',
-    ev_rep: 'Il y a trop d’erreurs dans une même section. Je te demande de répéter la section {x} avant de continuer. Les mémoires de Bek sont fragiles : on ne peut pas les abîmer.',
-    ev_bas: 'Ce n’est pas encore assez solide, et je ne veux pas risquer les mémoires de Bek. Je te demande de reprendre {x} avant de continuer.'
-  };
   const POSES = {   // images/reveil (déjà sur le dépôt)
     ev_100: 'bek_heureuse_bouche-fermee_01-01.webp', ev_90: 'bek_confiante_01-01.webp', ev_80: 'bek-comprehensive_bouche-fermee_01-01.webp',
     ev_60: 'bek_penchee_01-01.webp', ev_rep: 'bek_decue_01-01.webp', ev_bas: 'bek_decue_01-01.webp', attente: 'bek-examine_bouche-fermee_01-01.webp'
   };
-  const PUCES = { ok: ['ok', 'Juste'], presque: ['ok', 'Juste (accent ou apostrophe)'], partiel: ['', 'En partie juste'], non: ['non', 'À revoir'], passe: ['non', 'Passée'] };
+  const PUCES = { ok: 'ok', presque: 'ok', partiel: '', non: 'non', passe: 'non' };
 
   function echapper(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function date(iso) { try { return new Date(iso).toLocaleDateString('fr-CA', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } }
+  function date(iso) { try { return new Date(iso).toLocaleDateString(t('locale'), { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } }
   function image(nom, alt) { return '<img src="images/reveil/' + nom + '" alt="' + alt + '" onerror="this.style.display=\'none\'">'; }
+  function carteSimple(texte, avecRetour) {
+    return '<h1>' + echapper(t('titre')) + '</h1><section class="carte"><div class="lecteur">' + image(POSES.attente, 'Bek') + '<div class="bulle">' + echapper(texte) + '</div></div>' +
+      (avecRetour ? '<div class="actions"><a class="bouton" href="memoires.html">' + echapper(t('retour')) + '</a></div>' : '') + '</section>';
+  }
 
   function rendre(d, assistance) {
     const liste = Array.isArray(d.resultats) ? d.resultats : Object.keys(d.resultats || {}).map(function (k) { return d.resultats[k]; });
@@ -139,91 +441,90 @@ h2 { margin: 0 0 8px; font-size: 1.05rem; }
     const demandeCourante = dem && new Date(dem.demandee_le).getTime() >= termine - 60000;        // la demande vise-t-elle la passation actuelle ?
     const validee = !!(dem && dem.statut === 'validee' && demandeCourante);
     const enAttente = !!(dem && dem.statut === 'en_attente' && demandeCourante);
-    const prof = d.prof_prenom ? d.prof_prenom : 'un professeur';
-    let h = '<h1>Évaluation et résultats</h1>';
+    const profPrenom = (dem && dem.corrige_par_prenom) || d.prof_prenom || null;      // qui a lu : le correcteur (entraide) ou, à défaut, le professeur lié
+    const prof = echapper(profPrenom ? profPrenom : t('un_prof'));
+    let h = '<h1>' + echapper(t('titre')) + '</h1>';
 
     // --- Le verdict du Lecteur ---
     if (ev) {
-      let texte = VERDICTS[ev.niveau];
       const x = ev.niveau === 'ev_rep' ? nomLong(ev.aRevoir[0]) : ev.aRevoir.map(nomCourt).join(' / ');
-      texte = texte.replace('{x}', x);
+      const texte = (VERDICTS[ev.niveau] || VERDICTS_PAR_LANGUE.fr[ev.niveau]).split('{x}').join(x);
       h += '<section class="carte"><div class="lecteur">' + image(POSES[ev.niveau], 'Bek') + '<div class="bulle">' + echapper(texte) +
-        '<small>Évaluation du Lecteur · passation n° ' + (d.passations || 1) + (d.termine_le ? ' · ' + echapper(date(d.termine_le)) : '') + (d.bilan && d.bilan.version ? ' · contenu v' + d.bilan.version : '') + '</small></div></div>' +
-        '<div class="taux"><b>' + ev.taux + ' %</b><span>de ce que le Lecteur a pu corriger</span></div>';
+        '<small>' + echapper(t('eval')) + ' · ' + echapper(t('passation')) + ' ' + (d.passations || 1) + (d.termine_le ? ' · ' + echapper(date(d.termine_le)) : '') + (d.bilan && d.bilan.version ? ' · ' + echapper(t('contenu')) + d.bilan.version : '') + '</small></div></div>' +
+        '<div class="taux"><b>' + ev.taux + ' %</b><span>' + echapper(t('taux')) + '</span></div>';
       if (ev.aRevoir.length) {
-        h += '<div class="actions">' + ev.aRevoir.map(function (n) { return '<a class="bouton" href="' + EPREUVE.page + '?f=' + n + '&seul=1">Répéter « ' + echapper(SECTIONS[n]) + ' »</a>'; }).join('') + '</div>';
+        h += '<div class="actions">' + ev.aRevoir.map(function (n) { return '<a class="bouton" href="' + EPREUVE.page + '?f=' + n + '&seul=1">' + echapper(t('repeter')) + ' « ' + echapper(SECTIONS[n]) + ' »</a>'; }).join('') + '</div>';
       }
       h += '</section>';
 
       // --- Par section ---
-      h += '<section class="carte"><h2>Section par section</h2><div class="sections">' + [1, 2, 3, 4].map(function (n) {
+      h += '<section class="carte"><h2>' + echapper(t('par_section')) + '</h2><div class="sections">' + [1, 2, 3, 4].map(function (n) {
         const o = ev.par[n]; if (!o) return '';
         const p = Math.round(o.somme / o.n * 100), cl = o.rates * 2 > o.n ? 'faible' : (p >= 80 ? 'bien' : '');
         return '<div class="sec"><span class="sec-nom">' + n + ' · ' + echapper(SECTIONS[n]) + '</span><span class="sec-score">' + (o.n - o.rates) + ' / ' + o.n + '</span><div class="barre"><i class="' + cl + '" style="width:' + p + '%"></i></div></div>';
       }).join('') + '</div></section>';
     } else {
-      h += '<section class="carte"><div class="lecteur">' + image(POSES.attente, 'Bek') + '<div class="bulle">Hmm. Je n’ai rien à corriger dans cette passation. Je ne peux pas évaluer le vide, même si j’ai essayé.</div></div></section>';
+      h += '<section class="carte"><div class="lecteur">' + image(POSES.attente, 'Bek') + '<div class="bulle">' + echapper(t('vide')) + '</div></div></section>';
     }
 
     // --- Questions : ce que le Lecteur a corrigé / ce qui attend un humain ---
-    h += '<section class="carte"><h2>Question par question</h2>' + liste.map(function (r) {
+    h += '<section class="carte"><h2>' + echapper(t('par_question')) + '</h2>' + liste.map(function (r) {
       if (r.statut === 'libre' || r.type === 'libre') {
-        const etat = validee ? ['ok', 'Lue par ' + echapper(prof)] : (enAttente ? ['attente', 'En attente de ' + echapper(prof)] : ['attente', 'En attente d’un professeur']);
+        const etat = validee ? ['ok', t('lue_par', { p: prof })] : (enAttente ? ['attente', t('attente_de', { p: prof })] : ['attente', t('attente_prof')]);
         return '<div class="q ' + (validee ? 'ok' : 'attente') + '"><div class="q-tete"><span>' + echapper(r.cle) + '</span><span class="puce ' + etat[0] + '">' + etat[1] + '</span></div>' +
-          '<p class="q-texte">' + echapper(r.question) + '</p><p class="q-rep">' + echapper(r.reponse || '(passée)') + '</p></div>';
+          '<p class="q-texte">' + echapper(r.question) + '</p><p class="q-rep">' + echapper(r.reponse || t('passee_rep')) + '</p></div>';
       }
-      const p = PUCES[r.statut] || ['', echapper(r.statut)];
-      return '<div class="q ' + (r.statut === 'ok' || r.statut === 'presque' ? 'ok' : (r.statut === 'non' || r.statut === 'passe' ? 'non' : '')) + '"><div class="q-tete"><span>' + echapper(r.cle) + '</span><span class="puce ' + p[0] + '">' + p[1] + '</span></div>' +
-        '<p class="q-texte">' + echapper(r.question) + '</p><p class="q-rep">' + echapper(r.reponse || '(aucune réponse)') + '</p>' +
-        (r.statut !== 'ok' && r.statut !== 'presque' && r.attendu ? '<p class="q-attendu">Attendu : ' + echapper(r.attendu) + '</p>' : '') + '</div>';
+      const puce = t('p_' + r.statut) !== 'p_' + r.statut ? t('p_' + r.statut) : echapper(r.statut);
+      const bon = r.statut === 'ok' || r.statut === 'presque';
+      return '<div class="q ' + (bon ? 'ok' : (r.statut === 'non' || r.statut === 'passe' ? 'non' : '')) + '"><div class="q-tete"><span>' + echapper(r.cle) + '</span><span class="puce ' + (PUCES[r.statut] || '') + '">' + puce + '</span></div>' +
+        '<p class="q-texte">' + echapper(r.question) + '</p><p class="q-rep">' + echapper(r.reponse || t('sans_rep')) + '</p>' +
+        (!bon && r.attendu ? '<p class="q-attendu">' + echapper(t('attendu')) + ' ' + echapper(r.attendu) + '</p>' : '') + '</div>';
     }).join('') + '</section>';
 
     // --- Le professeur ---
-    h += '<section class="carte" id="cartePro"><h2>Ce que le Lecteur ne peut pas faire seul</h2>' +
-      '<div class="lecteur">' + image('bek-examine_bouche-fermee_01-01.webp', '') + '<div class="bulle">Je lis le code, pas l’écriture libre. Alors, en coulisse, j’ai ajouté la ligne « Cours privés » au menu principal, avec le nom de ' + (d.prof_prenom ? echapper(d.prof_prenom) : 'quelqu’un') + ', qui sait lire. Je suis un logiciel gratuit tout neuf : je fais beaucoup de choses, mais pas tout. Et puis, avoir besoin d’un humain, ça fait très sérieux.</div></div>';
-    if (d.commentaire_prof) h += '<div class="note-prof"><b>Mot de ' + echapper(prof) + (d.commentaire_le ? ' · ' + echapper(date(d.commentaire_le)) : '') + '</b><br>' + echapper(d.commentaire_prof) + '</div>';
+    h += '<section class="carte" id="cartePro"><h2>' + echapper(t('pro_titre')) + '</h2>' +
+      '<div class="lecteur">' + image('bek-examine_bouche-fermee_01-01.webp', '') + '<div class="bulle">' + echapper(t('pro_bulle', { p: d.prof_prenom ? d.prof_prenom : t('quelquun') })) + '</div></div>';
+    if (d.commentaire_prof) h += '<div class="note-prof"><b>' + echapper(t('mot_de', { p: profPrenom ? profPrenom : t('un_prof') })) + (d.commentaire_le ? ' · ' + echapper(date(d.commentaire_le)) : '') + '</b><br>' + echapper(d.commentaire_prof) + '</div>';
     if (validee) {
-      h += '<div class="note-prof"><b>✔ Validé par ' + echapper(prof) + (dem.validee_le ? ' · ' + echapper(date(dem.validee_le)) : '') + '</b>' + (dem.commentaire_prof ? '<br>' + echapper(dem.commentaire_prof) : '') + '</div>';
+      h += '<div class="note-prof"><b>' + echapper(t('valide_par', { p: profPrenom ? profPrenom : t('un_prof') })) + (dem.validee_le ? ' · ' + echapper(date(dem.validee_le)) : '') + '</b>' + (dem.commentaire_prof ? '<br>' + echapper(dem.commentaire_prof) : '') + '</div>';
     } else if (enAttente) {
-      h += '<p class="discret">⏳ Ta demande est envoyée à ' + echapper(prof) + '. Elle attend sa lecture.</p>';
+      h += '<p class="discret">' + echapper(t('envoyee', { p: profPrenom ? profPrenom : t('un_prof') })) + '</p>';
     } else if (dem && !demandeCourante) {
-      h += '<p class="discret">Une ancienne passation a déjà été validée. Pour celle-ci, tu peux faire une nouvelle demande.</p>';
+      h += '<p class="discret">' + echapper(t('ancienne')) + '</p>';
     }
     if (!validee && !enAttente) {
       if (assistance && assistance.actif) {
-        h += '<div class="actions"><button type="button" class="bouton" id="btnValider">Demander la validation par un professeur</button></div><p class="msg" id="msgValider"></p>';
+        h += '<div class="actions"><button type="button" class="bouton" id="btnValider">' + echapper(t('btn')) + '</button></div><p class="msg" id="msgValider"></p>';
       } else if (assistance && assistance.raison === 'invite') {
-        h += '<p class="discret">Crée un compte pour garder tes réponses : elles seront prêtes si tu choisis un jour d’être accompagné par un professeur.</p>';
+        h += '<p class="discret">' + echapper(t('invite')) + '</p>';
       } else {
-        h += '<p class="discret">Tes réponses sont gardées. Si tu choisis plus tard d’être accompagné par un professeur, il pourra les lire et les valider.</p>' +
-          '<div class="actions"><a class="bouton bouton-clair" href="tarifs.html">Voir les formules</a></div>';
+        h += '<p class="discret">' + echapper(t('gratuit')) + '</p><div class="actions"><a class="bouton bouton-clair" href="tarifs.html">' + echapper(t('formules')) + '</a></div>';
       }
     }
-    h += '</section><div class="actions"><a class="bouton bouton-clair" href="memoires.html">Retour aux mémoires</a></div>';
+    h += '</section><div class="actions"><a class="bouton bouton-clair" href="memoires.html">' + echapper(t('retour')) + '</a></div>';
     racine.innerHTML = h;
 
     const btn = document.getElementById('btnValider');
     if (btn) btn.addEventListener('click', async function () {
       const msg = document.getElementById('msgValider'); btn.disabled = true; msg.className = 'msg'; msg.textContent = '';
       let r = { ok: false, raison: 'erreur' };
+      try { if (window.KebBekEntraide) await window.KebBekEntraide.demanderSiPremiereFois(); } catch (e) {}      // 1re demande : l'accord pour l'entraide (jamais bloquant : « plus tard » est permis)
       try { r = await prog.demanderValidationEpreuve(EPREUVE.id, liste, d.bilan || null); } catch (e) {}
-      if (r && r.ok) { msg.className = 'msg ok'; msg.textContent = 'Demande envoyée. Le Lecteur croise les doigts (il n’en a pas).'; return; }
+      if (r && r.ok) { msg.className = 'msg ok'; msg.textContent = t('ok'); return; }
       msg.className = 'msg err'; btn.disabled = false;
-      msg.textContent = r && (r.raison === 'pas_abonne' || r.raison === 'expire') ? 'Ton assistance en ligne n’est pas active.' : 'Impossible pour l’instant. Réessaie un peu plus tard.';
+      msg.textContent = r && (r.raison === 'pas_abonne' || r.raison === 'expire') ? t('pas_abonne') : t('erreur');
     });
   }
 
   async function lancer() {
+    racine.innerHTML = '<p class="discret vide">' + echapper(t('chargement')) + '</p>';
     let d = { trouve: false }, assistance = null;
     try { if (prog) { await prog.restaurerSessionEtProfil(); d = await prog.lireEpreuveEleve(EPREUVE.id); assistance = await prog.lireAssistance(); } } catch (e) { console.warn('Évaluation indisponible.', e); }
     if (!d || !d.trouve) {
       // dernier recours : la copie gardée sur cet appareil par memoire-1.html
       try { const l = JSON.parse(localStorage.getItem('kebbek_m1_epreuve') || 'null'); if (l && l.resultats) d = { trouve: true, resultats: l.resultats, bilan: l.bilan, termine_le: l.date, passations: 1, demande: null }; } catch (e) {}
     }
-    if (!d || !d.trouve) {
-      racine.innerHTML = '<h1>Évaluation et résultats</h1><section class="carte"><div class="lecteur">' + image(POSES.attente, 'Bek') + '<div class="bulle">Je n’ai encore rien à évaluer. Termine l’épreuve de la mémoire, et je me mets au travail avec mon plus beau sérieux.</div></div><div class="actions"><a class="bouton" href="memoires.html">Retour aux mémoires</a></div></section>';
-      return;
-    }
+    if (!d || !d.trouve) { racine.innerHTML = carteSimple(t('rien'), true); return; }
     rendre(d, assistance);
   }
   lancer();

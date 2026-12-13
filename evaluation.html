@@ -507,6 +507,8 @@ h2 { margin: 0 0 8px; font-size: 1.05rem; }
     }
     h += '</section><div class="actions"><a class="bouton bouton-clair" href="memoires.html">' + echapper(t('retour')) + '</a></div>';
     racine.innerHTML = h;
+    // demande déjà envoyée (ex. depuis l'épreuve) sans que la question ait été posée : on la pose ici (ne s'affiche que s'il n'a jamais répondu)
+    if (enAttente && window.KebBekEntraide) window.KebBekEntraide.demanderSiPremiereFois().catch(function () {});
 
     const btn = document.getElementById('btnValider');
     if (btn) btn.addEventListener('click', async function () {

@@ -130,6 +130,8 @@
       if (interrompue) enregistrerAbandon({ motif: 'fermeture', repondues: 0, total: 0, resultats: [] });
       try { localStorage.setItem(CLE_EPREUVE_EN_COURS, String(Date.now())); } catch (e) {}
     }
+    // 🆕 Saut à l'épreuve (mémoire non terminée, réparation non faite) : un échec ne termine pas la mémoire. Décidé avant de commencer.
+    const saut = n === 6 && !seul && !lu(CLE_M1_LOCAL) && !lu(CLE_F5_LOCAL);
     instance = window.KebBekM1.demarrer('memoire', { fragment: n, suite: n < DERNIER, reprendreA: reprendreA || 0, seul: seul }, {
       onAbandon: function (info) { return enregistrerAbandon(info); },
       onDemandeValidation: function (info) { return (prog && prog.demanderValidationEpreuve) ? prog.demanderValidationEpreuve(info.epreuve, info.resultats, info.bilan) : { ok: false, raison: 'invite' }; },   // 🆕 bouton « Demander la validation par un professeur »
@@ -138,6 +140,14 @@
       onResultat: function (r) { if (n === 6 && !seul) resultatsEpreuve.push(r); },
       onTermine: async function (info) {
         if (seul) { versMemoires(); return; }       // 🆕 répétition d'un seul fragment : on ne chaîne pas, on ne touche à rien
+        const niveau = info && info.evaluation && info.evaluation.niveau;
+        if (saut && (niveau === 'ev_rep' || niveau === 'ev_bas')) {
+          // échec au saut : résultats gardés (le premier compte), position et fragments intacts
+          try { localStorage.removeItem(CLE_EPREUVE_EN_COURS); } catch (e) {}
+          await Promise.race([gardeEpreuve(info), new Promise(function (resolve) { setTimeout(resolve, 3000); })]);
+          window.location.href = 'evaluation.html?m=m1';
+          return;
+        }
         effacerPosition();                        // le fragment est fini : le suivant recommence à son introduction
         if (n === 6) { try { localStorage.removeItem(CLE_EPREUVE_EN_COURS); } catch (e) {} }
         const ecrireEpreuve = (n === 6) ? gardeEpreuve(info) : Promise.resolve(false);

@@ -259,7 +259,7 @@ h2 { margin: 0 0 8px; font-size: 1.05rem; }
 };
   // Textes de la page : fr / en / es. Les autres langues affichent l'anglais (À TRADUIRE + relecture native).
   const TEXTES = {
- "fr": {
+ "fr": { "premier": "Premier résultat :", "abandon": "abandon",
   "titre": "Évaluation et résultats",
   "chargement": "Le Lecteur retrouve tes résultats…",
   "retour": "Retour aux mémoires",
@@ -300,7 +300,7 @@ h2 { margin: 0 0 8px; font-size: 1.05rem; }
   "erreur": "Impossible pour l’instant. Réessaie un peu plus tard.",
   "locale": "fr-CA"
  },
- "en": {
+ "en": { "premier": "First result:", "abandon": "left partway",
   "titre": "Evaluation and results",
   "chargement": "The Reader is looking for your results…",
   "retour": "Back to the memories",
@@ -341,7 +341,7 @@ h2 { margin: 0 0 8px; font-size: 1.05rem; }
   "erreur": "Not possible right now. Please try again a little later.",
   "locale": "en-CA"
  },
- "es": {
+ "es": { "premier": "Primer resultado:", "abandon": "abandonada",
   "titre": "Evaluación y resultados",
   "chargement": "El Lector está buscando tus resultados…",
   "retour": "Volver a las memorias",
@@ -450,7 +450,8 @@ h2 { margin: 0 0 8px; font-size: 1.05rem; }
       const x = ev.niveau === 'ev_rep' ? nomLong(ev.aRevoir[0]) : ev.aRevoir.map(nomCourt).join(' / ');
       const texte = (VERDICTS[ev.niveau] || VERDICTS_PAR_LANGUE.fr[ev.niveau]).split('{x}').join(x);
       h += '<section class="carte"><div class="lecteur">' + image(POSES[ev.niveau], 'Bek') + '<div class="bulle">' + echapper(texte) +
-        '<small>' + echapper(t('eval')) + ' · ' + echapper(t('passation')) + ' ' + (d.passations || 1) + (d.termine_le ? ' · ' + echapper(date(d.termine_le)) : '') + (d.bilan && d.bilan.version ? ' · ' + echapper(t('contenu')) + d.bilan.version : '') + '</small></div></div>' +
+        '<small>' + echapper(t('eval')) + ' · ' + echapper(t('passation')) + ' ' + (d.passations || 1) + (d.termine_le ? ' · ' + echapper(date(d.termine_le)) : '') + (d.bilan && d.bilan.version ? ' · ' + echapper(t('contenu')) + d.bilan.version : '') +
+        (d.premiere ? ' · ' + echapper(t('premier')) + ' ' + echapper(d.premiere.abandon ? t('abandon') : ((d.premiere.bilan && d.premiere.bilan.taux != null ? d.premiere.bilan.taux + ' %' : '—'))) : '') + '</small></div></div>' +
         '<div class="taux"><b>' + ev.taux + ' %</b><span>' + echapper(t('taux')) + '</span></div>';
       if (ev.aRevoir.length) {
         h += '<div class="actions">' + ev.aRevoir.map(function (n) { return '<a class="bouton" href="' + EPREUVE.page + '?f=' + n + '&seul=1">' + echapper(t('repeter')) + ' « ' + echapper(SECTIONS[n]) + ' »</a>'; }).join('') + '</div>';

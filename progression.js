@@ -709,6 +709,23 @@
     catch (err) { console.warn('progression.js : enregistrerEpreuve (invité) a échoué.', err); return false; }
   }
 
+  // 🆕 (13-12-2026) LIRE UNE PASSATION + LE RETOUR DU PROFESSEUR (page « Évaluation et résultats »).
+  //   lireEpreuveEleve(epreuveId) → { trouve, resultats[], bilan, termine_le, passations, commentaire_prof, commentaire_le, prof_prenom,
+  //                                   demande: null | { statut: 'en_attente' | 'validee', demandee_le, validee_le, commentaire_prof } }
+  //   Compte : RPC lire_epreuve_eleve. Invité : copie locale (aucun retour de professeur). Ne lève jamais.
+  async function lireEpreuveEleve(epreuveId) {
+    if (sessionActuelle && profilActifId && clientSupabase) {
+      try {
+        const { data, error } = await clientSupabase.rpc('lire_epreuve_eleve', { p_eleve_id: profilActifId, p_epreuve_id: epreuveId });
+        if (!error && data && data.trouve) return data;
+        if (error) console.warn('progression.js : lireEpreuveEleve refusée.', error);
+      } catch (e) { console.warn('progression.js : lireEpreuveEleve a échoué.', e); }
+    }
+    const l = epreuvesInviteLocales()[epreuveId];
+    if (!l) return { trouve: false };
+    return { trouve: true, resultats: l.resultats || [], bilan: l.bilan || null, termine_le: l.date || null, passations: 1, commentaire_prof: null, commentaire_le: null, prof_prenom: null, demande: null };
+  }
+
   // 🆕 (07-12-2026) ASSISTANCE EN LIGNE : un élève qui a un abonnement avec un professeur (heures + date de validité) peut demander que ses réponses d'épreuve soient VALIDÉES,
   // en direct ou non. Serveur : RPC lire_assistance_eleve, demander_validation_epreuve (voir migration_validation_abonnements_BROUILLON.sql). Best-effort comme le reste : ne lève jamais.
   //   lireAssistance()  → { actif: bool, raison: null | 'pas_abonne' | 'expire' | 'invite' | 'erreur', heures_restantes, valide_jusqu_au }
@@ -989,6 +1006,7 @@
     lirePersonnageChoisi,
     migrerPersonnageInviteVersCompte,
     lireAssistance,
+    lireEpreuveEleve,
     demanderValidationEpreuve,
     enregistrerAbandonEpreuve,
     envoyerSignalement,

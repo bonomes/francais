@@ -286,3 +286,6 @@
    margin:auto centre quand il y a de la place et colle en haut sinon. L'en-tête reste visible pendant le défilement. */
 #ecranProfesseur { margin: auto; padding: 12px 0; }
 .kbp-entete { position: sticky; top: 0; z-index: 5; background: #FFFFFF; padding: 6px 0; }
+
+/* Le body centre en flex : « safe » évite que le haut d'un contenu trop grand sorte de la zone défilable. */
+html body { align-items: safe center; }

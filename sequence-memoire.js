@@ -235,7 +235,7 @@
       aideBouton: 'Le Lecteur\u00a0: aide',
       aideInviteTactile: 'Appuie sur moi si tu ne comprends pas quelque chose\u00a0!',
       aideInviteSouris: 'Clique sur moi si tu ne comprends pas quelque chose\u00a0!',
-      aideTitre: 'Le Lecteur t\u2019explique',
+      aideTitre: 'Le Lecteur traduit',
       aideMots: 'Les mots de cette m\u00e9moire',
       aideEquiv: '',
       aideFermer: 'Fermer'
@@ -243,24 +243,24 @@
     en: {
       sens_je: 'I', sens_parle: '(I) speak', sens_francais: 'French', sens_parles: '(you) speak',
       bekFin: '\u2026but that\u2019s all I remember.',
-      lecteurFin: 'Poor thing, completely lost. Something must be wrong with her identity files.',
+      lecteurFin: 'Poor Bek, totally lost. Her identity files must be a mess.',
       // 🆕 Rencontre avec le Lecteur — rendu vivant par langue (pas de traduction littérale)
       rencBekQuoi: 'Whoa! What is that?!',
       rencPensee: 'An AI, I guess?',
-      rencLect1: 'Hi Bek! Where I come from, they call me the Reader.',
-      rencLect2: 'We just repaired one of your memory files. At first glance, there must be others that are broken.',
-      rencLect3: 'If you like, with a human\u2019s help, we can look into it together.',
-      rencLect4: 'So, will you help me repair Bek?',
-      rencReponse: 'Looks like I don\u2019t have much choice.',
+      rencLect1: 'Hi Bek! Back where I come from, they call me the Reader.',
+      rencLect2: 'We just fixed one of your memory files. Odds are there are plenty more broken ones out there.',
+      rencLect3: 'If you’re up for it, we could look into it together — with a human’s help.',
+      rencLect4: 'So… will you help me fix Bek?',
+      rencReponse: 'Guess I don’t have much choice.',
       rencRecapGarcon: 'His name is {nom}, and he\u2019s a boy.',
       rencRecapFille: 'Her name is {nom}, and she\u2019s a girl.',
       rencRecapHomme: 'His name is {nom}, and he\u2019s a man.',
       rencRecapFemme: 'Her name is {nom}, and she\u2019s a woman.',
-      rencLect5: 'Human, do you confirm?',
+      rencLect5: 'Human, can you confirm that?',
       rencBekHumain: 'A human? I just met one!',
       rencBekOui: 'Yes.',
-      rencLect6: 'Bek, I\u2019m going to try to understand what happened. Do you trust this human with your files?',
-      rencLect7: 'Very well. Human, the files are in your care. I need your permission so we can work together efficiently.',
+      rencLect6: 'Bek, I’m trying to piece together what happened here. Do you trust this human with your files?',
+      rencLect7: 'Alright. Human, the files are in your hands now. Before we go on, I’ll need your permission for a few things.',
       fenTitre: 'Check your details',
       fenPrenom: 'First name',
       fenConfirmer: 'Confirm',
@@ -280,7 +280,7 @@
       aideBouton: 'The Reader: help',
       aideInviteTactile: 'Tap me if you don\u2019t understand something!',
       aideInviteSouris: 'Click me if you don\u2019t understand something!',
-      aideTitre: 'The Reader explains',
+      aideTitre: 'The Reader translates',
       aideMots: 'Words in this memory',
       aideEquiv: 'In your language',
       aideFermer: 'Close'
@@ -318,7 +318,6 @@
       aideBouton: 'El Lector: ayuda',
       aideInviteTactile: '\u00a1Toca sobre m\u00ed si no entiendes algo!',
       aideInviteSouris: '\u00a1Haz clic en m\u00ed si no entiendes algo!',
-      aideTitre: 'El Lector te explica',
       aideMots: 'Palabras de este recuerdo',
       aideEquiv: 'En tu idioma',
       aideFermer: 'Cerrar'
@@ -356,7 +355,6 @@
       aideBouton: 'Il Lettore: aiuto',
       aideInviteTactile: 'Toccami se non capisci qualcosa!',
       aideInviteSouris: 'Cliccami se non capisci qualcosa!',
-      aideTitre: 'Il Lettore ti spiega',
       aideMots: 'Le parole di questo ricordo',
       aideEquiv: 'Nella tua lingua',
       aideFermer: 'Chiudi'
@@ -394,7 +392,6 @@
       aideBouton: 'O Leitor: ajuda',
       aideInviteTactile: 'Toque em mim se voc\u00ea n\u00e3o entender alguma coisa!',
       aideInviteSouris: 'Clique em mim se voc\u00ea n\u00e3o entender alguma coisa!',
-      aideTitre: 'O Leitor explica',
       aideMots: 'As palavras desta lembran\u00e7a',
       aideEquiv: 'Na sua l\u00edngua',
       aideFermer: 'Fechar'
@@ -432,7 +429,6 @@
       aideBouton: 'El Lector: ajuda',
       aideInviteTactile: 'Toca\u2019m si no entens alguna cosa!',
       aideInviteSouris: 'Fes-me clic si no entens alguna cosa!',
-      aideTitre: 'El Lector t\u2019explica',
       aideMots: 'Les paraules d\u2019aquest record',
       aideEquiv: 'En la teva llengua',
       aideFermer: 'Tanca'
@@ -470,7 +466,6 @@
       aideBouton: 'La Legilo: helpo',
       aideInviteTactile: 'Tu\u015du min, se vi ion ne komprenas!',
       aideInviteSouris: 'Alklaku min, se vi ion ne komprenas!',
-      aideTitre: 'La Legilo klarigas',
       aideMots: 'La vortoj de \u0109i tiu memora\u0135o',
       aideEquiv: 'En via lingvo',
       aideFermer: 'Fermi'
@@ -508,7 +503,6 @@
       aideBouton: '\u9605\u8bfb\u5668\uff1a\u5e2e\u52a9',
       aideInviteTactile: '\u5982\u679c\u6709\u4e0d\u660e\u767d\u7684\u5730\u65b9\uff0c\u5c31\u70b9\u70b9\u6211\uff01',
       aideInviteSouris: '\u5982\u679c\u6709\u4e0d\u660e\u767d\u7684\u5730\u65b9\uff0c\u5c31\u70b9\u6211\uff01',
-      aideTitre: '\u9605\u8bfb\u5668\u6765\u89e3\u91ca',
       aideMots: '\u8fd9\u6bb5\u8bb0\u5fc6\u91cc\u7684\u8bcd',
       aideEquiv: '\u7528\u4f60\u7684\u8bed\u8a00\u8bf4',
       aideFermer: '\u5173\u95ed'
@@ -546,7 +540,6 @@
       aideBouton: 'リーダーに聞く',
       aideInviteTactile: '分からないことがあれば、私に触ってくださいね！',
       aideInviteSouris: '分からないことがあれば、私を押してくださいね！',
-      aideTitre: 'リーダーが説明します',
       aideMots: '\u3053\u306e\u8a18\u61b6\u306e\u8a00\u8449',
       aideEquiv: '日本語では',
       aideFermer: '\u9589\u3058\u308b'
@@ -584,7 +577,6 @@
       aideBouton: '\ub9ac\ub354: \ub3c4\uc6c0\ub9d0',
       aideInviteTactile: '\ubaa8\ub974\ub294 \uac8c \uc788\uc73c\uba74 \uc800\ub97c \ub20c\ub7ec \ubcf4\uc138\uc694!',
       aideInviteSouris: '\ubaa8\ub974\ub294 \uac8c \uc788\uc73c\uba74 \uc800\ub97c \ud074\ub9ad\ud574 \ubcf4\uc138\uc694!',
-      aideTitre: '\ub9ac\ub354\uac00 \uc124\uba85\ud574\uc694',
       aideMots: '\uc774 \uae30\uc5b5 \uc18d\uc758 \ub2e8\uc5b4',
       aideEquiv: '\ub0b4 \uc5b8\uc5b4\ub85c',
       aideFermer: '\ub2eb\uae30'
@@ -622,7 +614,6 @@
       aideBouton: 'Tr\u00ecnh \u0111\u1ecdc: tr\u1ee3 gi\u00fap',
       aideInviteTactile: 'Ch\u1ea1m v\u00e0o m\u00ecnh n\u1ebfu b\u1ea1n kh\u00f4ng hi\u1ec3u \u0111i\u1ec1u g\u00ec nh\u00e9!',
       aideInviteSouris: 'Nh\u1ea5p v\u00e0o m\u00ecnh n\u1ebfu b\u1ea1n kh\u00f4ng hi\u1ec3u \u0111i\u1ec1u g\u00ec nh\u00e9!',
-      aideTitre: 'Tr\u00ecnh \u0111\u1ecdc gi\u1ea3i th\u00edch',
       aideMots: 'C\u00e1c t\u1eeb trong k\u00fd \u1ee9c n\u00e0y',
       aideEquiv: 'Trong ng\u00f4n ng\u1eef c\u1ee7a b\u1ea1n',
       aideFermer: '\u0110\u00f3ng'
@@ -660,7 +651,6 @@
       aideBouton: 'Lekt\u00e8 a: \u00e8d',
       aideInviteTactile: 'Touche m si ou pa konprann yon bagay!',
       aideInviteSouris: 'Klike sou mwen si ou pa konprann yon bagay!',
-      aideTitre: 'Lekt\u00e8 a eksplike',
       aideMots: 'Mo yo nan souvni sa a',
       aideEquiv: 'Nan lang ou',
       aideFermer: 'F\u00e8men'
@@ -698,7 +688,6 @@
       aideBouton: 'Ang Tagabasa: tulong',
       aideInviteTactile: 'I-tap mo ako kung may hindi ka naiintindihan!',
       aideInviteSouris: 'I-click mo ako kung may hindi ka naiintindihan!',
-      aideTitre: 'Ipinapaliwanag ng Tagabasa',
       aideMots: 'Mga salita sa alaalang ito',
       aideEquiv: 'Sa wika mo',
       aideFermer: 'Isara'
@@ -736,7 +725,6 @@
       aideBouton: 'Si Pembaca: bantuan',
       aideInviteTactile: 'Sentuh aku kalau ada yang tidak kamu pahami!',
       aideInviteSouris: 'Klik aku kalau ada yang tidak kamu pahami!',
-      aideTitre: 'Si Pembaca menjelaskan',
       aideMots: 'Kata-kata dalam kenangan ini',
       aideEquiv: 'Dalam bahasamu',
       aideFermer: 'Tutup'
@@ -774,7 +762,6 @@
       aideBouton: 'De Lezer: hulp',
       aideInviteTactile: 'Tik op mij als je iets niet begrijpt!',
       aideInviteSouris: 'Klik op mij als je iets niet begrijpt!',
-      aideTitre: 'De Lezer legt uit',
       aideMots: 'De woorden van deze herinnering',
       aideEquiv: 'In jouw taal',
       aideFermer: 'Sluiten'
@@ -812,7 +799,6 @@
       aideBouton: 'Der Leser: Hilfe',
       aideInviteTactile: 'Tipp mich an, wenn du etwas nicht verstehst!',
       aideInviteSouris: 'Klick mich an, wenn du etwas nicht verstehst!',
-      aideTitre: 'Der Leser erkl\u00e4rt',
       aideMots: 'Die W\u00f6rter dieser Erinnerung',
       aideEquiv: 'In deiner Sprache',
       aideFermer: 'Schlie\u00dfen'
@@ -850,7 +836,6 @@
       aideBouton: '\u062e\u0648\u0627\u0646\u0646\u062f\u0647: \u0631\u0627\u0647\u0646\u0645\u0627',
       aideInviteTactile: '\u0627\u06af\u0631 \u0686\u06cc\u0632\u06cc \u0631\u0627 \u0646\u0641\u0647\u0645\u06cc\u062f\u06cc\u060c \u0631\u0648\u06cc \u0645\u0646 \u0628\u0632\u0646!',
       aideInviteSouris: '\u0627\u06af\u0631 \u0686\u06cc\u0632\u06cc \u0631\u0627 \u0646\u0641\u0647\u0645\u06cc\u062f\u06cc\u060c \u0631\u0648\u06cc \u0645\u0646 \u06a9\u0644\u06cc\u06a9 \u06a9\u0646!',
-      aideTitre: '\u062e\u0648\u0627\u0646\u0646\u062f\u0647 \u062a\u0648\u0636\u06cc\u062d \u0645\u06cc\u200c\u062f\u0647\u062f',
       aideMots: '\u06a9\u0644\u0645\u0647\u200c\u0647\u0627\u06cc \u0627\u06cc\u0646 \u062e\u0627\u0637\u0631\u0647',
       aideEquiv: '\u0628\u0647 \u0632\u0628\u0627\u0646 \u062a\u0648',
       aideFermer: '\u0628\u0633\u062a\u0646'
@@ -888,7 +873,6 @@
       aideBouton: 'L\u00e4saren: hj\u00e4lp',
       aideInviteTactile: 'Tryck p\u00e5 mig om du inte f\u00f6rst\u00e5r n\u00e5got!',
       aideInviteSouris: 'Klicka p\u00e5 mig om du inte f\u00f6rst\u00e5r n\u00e5got!',
-      aideTitre: 'L\u00e4saren f\u00f6rklarar',
       aideMots: 'Orden i det h\u00e4r minnet',
       aideEquiv: 'P\u00e5 ditt spr\u00e5k',
       aideFermer: 'St\u00e4ng'
@@ -926,7 +910,6 @@
       aideBouton: 'Leseren: hjelp',
       aideInviteTactile: 'Trykk p\u00e5 meg hvis du ikke forst\u00e5r noe!',
       aideInviteSouris: 'Klikk p\u00e5 meg hvis du ikke forst\u00e5r noe!',
-      aideTitre: 'Leseren forklarer',
       aideMots: 'Ordene i dette minnet',
       aideEquiv: 'P\u00e5 ditt spr\u00e5k',
       aideFermer: 'Lukk'
@@ -964,7 +947,6 @@
       aideBouton: '\u0427\u0438\u0442\u0430\u0442\u0435\u043b\u044c: \u043f\u043e\u043c\u043e\u0449\u044c',
       aideInviteTactile: '\u041a\u043e\u0441\u043d\u0438\u0441\u044c \u043c\u0435\u043d\u044f, \u0435\u0441\u043b\u0438 \u0447\u0442\u043e-\u0442\u043e \u043d\u0435\u043f\u043e\u043d\u044f\u0442\u043d\u043e!',
       aideInviteSouris: '\u041d\u0430\u0436\u043c\u0438 \u043d\u0430 \u043c\u0435\u043d\u044f, \u0435\u0441\u043b\u0438 \u0447\u0442\u043e-\u0442\u043e \u043d\u0435\u043f\u043e\u043d\u044f\u0442\u043d\u043e!',
-      aideTitre: '\u0427\u0438\u0442\u0430\u0442\u0435\u043b\u044c \u043e\u0431\u044a\u044f\u0441\u043d\u044f\u0435\u0442',
       aideMots: '\u0421\u043b\u043e\u0432\u0430 \u0438\u0437 \u044d\u0442\u043e\u0433\u043e \u0432\u043e\u0441\u043f\u043e\u043c\u0438\u043d\u0430\u043d\u0438\u044f',
       aideEquiv: '\u041d\u0430 \u0442\u0432\u043e\u0451\u043c \u044f\u0437\u044b\u043a\u0435',
       aideFermer: '\u0417\u0430\u043a\u0440\u044b\u0442\u044c'
@@ -2612,18 +2594,14 @@
       }).join('');
       const a = getAide(actif);
       let html = '<h3 class="mem-aide-mot" dir="ltr">' + echapper(MOTS[actif]) + '</h3>';
+      // 🆕 (14-12-2026) Aide MINIMALE, comme une simple traduction : le Lecteur ne sait pas encore qu'il doit
+      // enseigner (c'est un essai). Seulement le mot et son équivalent dans la langue de l'élève : ni nature
+      // grammaticale, ni formes, ni explications. Sans équivalent, on garde la première remarque de la langue.
       if (a) {
-        html += '<span class="mem-aide-nature">' + echapper(a.nature) + '</span>';
         if (a.equiv) {
-          html += '<p class="mem-aide-equiv">' +
-            (T('aideEquiv') ? '<span class="mem-aide-equiv-lib">' + echapper(T('aideEquiv')) + '</span> ' : '') +
-            '<strong dir="ltr">' + echapper(a.equiv) + '</strong></p>';
-        }
-        (a.texte || []).forEach(function (para) { html += '<p class="mem-aide-para">' + echapper(para) + '</p>'; });
-        if (a.formes && a.formes.length) {
-          html += '<ul class="mem-aide-formes">' + a.formes.map(function (f) {
-            return '<li><b dir="ltr">' + echapper(f[0]) + '</b><span>' + echapper(f[1]) + '</span></li>';
-          }).join('') + '</ul>';
+          html += '<p class="mem-aide-equiv"><strong dir="ltr">' + echapper(a.equiv) + '</strong></p>';
+        } else if (a.texte && a.texte.length) {
+          html += '<p class="mem-aide-para">' + echapper(a.texte[0]) + '</p>';
         }
       }
       aideCarte.innerHTML = html;

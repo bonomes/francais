@@ -194,6 +194,9 @@
   ];
   const RENCONTRE = { approche: 1500, penseeMin: 2800, penseeMax: 5200, penseeParSigne: 90 };
 
+  // 🆕 (14-12-2026) Une fois la traduction « débloquée » par la commande, elle le reste tant que la page n'est pas rechargée.
+  let aideTraduitDebloque = false;
+
   const DICO = {
     fr: {
       sens_je: 'moi', sens_parle: '(moi) parler', sens_francais: 'la langue fran\u00e7aise', sens_parles: '(toi) parler',
@@ -233,6 +236,9 @@
       sonBouton: 'Son',
       astuceClavier: 'Astuce\u00a0: tu peux aussi taper les mots au clavier.',
       aideBouton: 'Le Lecteur\u00a0: aide',
+      aideCmd: 'Tu peux me dire ce que \u00e7a veut dire\u00a0?',
+      aideCharge1: 'Hmm, une traduction\u2026 je dois avoir \u00e7a quelque part.',
+      aideCharge2: 'Oh. \u00c7a marche.',
       aideInviteTactile: 'Appuie sur moi si tu ne comprends pas quelque chose\u00a0!',
       aideInviteSouris: 'Clique sur moi si tu ne comprends pas quelque chose\u00a0!',
       aideTitre: 'Le Lecteur traduit',
@@ -278,6 +284,9 @@
       sonBouton: 'Sound',
       astuceClavier: 'Tip: you can also type the words on your keyboard.',
       aideBouton: 'The Reader: help',
+      aideCmd: 'Can you tell me what this says?',
+      aideCharge1: 'A translation\u2026 I must have one of those somewhere.',
+      aideCharge2: 'Oh. That actually worked.',
       aideInviteTactile: 'Tap me if you don\u2019t understand something!',
       aideInviteSouris: 'Click me if you don\u2019t understand something!',
       aideTitre: 'The Reader translates',
@@ -1554,7 +1563,10 @@
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="mem-son-haut-parleur" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/>' +
           '<path class="mem-son-ondes" d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/><path class="mem-son-barre" d="M4 4l16 16"/></svg></button>' +
         (iconeLecteur ? '<button type="button" class="mem-lecteur mem-lecteur-cache" aria-label="' + echapper(T('aideBouton')) + '">' + iconeLecteur + '</button>' : '') +
-        (iconeLecteur ? '<div class="mem-invite mem-invite-cachee" aria-hidden="true"><p class="mem-invite-texte"></p></div>' : '') +
+        (iconeLecteur ? '<div class="mem-invite mem-invite-cachee">' +
+          '<button type="button" class="mem-cmd"><span class="mem-invite-texte"></span></button>' +
+          '<div class="mem-charge"><p class="mem-charge-texte" aria-live="polite"></p><div class="mem-barre" aria-hidden="true"><i></i></div></div>' +
+        '</div>' : '') +
         (iconeLecteur ? '<div class="mem-lb mem-lb-cachee"><p class="mem-lb-texte"></p>' +
           '<button type="button" class="mem-lb-fleche" aria-label="' + echapper(T('suite')) + '">' +
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>' : '') +
@@ -1588,6 +1600,9 @@
     const lecteurEl = conteneur.querySelector('.mem-lecteur');
     const lb = conteneur.querySelector('.mem-lb');
     const invite = conteneur.querySelector('.mem-invite');
+    const cmd = conteneur.querySelector('.mem-cmd');
+    const chargeTexte = conteneur.querySelector('.mem-charge-texte');
+    const barre = conteneur.querySelector('.mem-barre i');
     const astuce = conteneur.querySelector('.mem-astuce');
     const eclatEl = conteneur.querySelector('.mem-eclat');
     const flashEl = conteneur.querySelector('.mem-flash');
@@ -1601,12 +1616,18 @@
     let aideOuverte = false;
     let aideUtilisee = false;
     let aideBloquee = false;
+    let aideDebloquee = aideTraduitDebloque;   // la traduction n'existe qu'une fois la commande donnée
+    let chargement = false;                    // mise en scène « le Lecteur cherche » en cours
+    let chargeRapide = false;
+    let chargeSaut = null;
+    let motDemande = null;                     // mot touché avant la commande : on l'ouvre ensuite
+    let minuteurInvite = null;
     let dernierFocus = null;
     if (LANGUES_POLICE_SYSTEME.indexOf(langue) !== -1) scene.classList.add('mem-police-systeme');
     // Persan : les textes de l'interface se lisent de droite à gauche ; la phrase
     // française et ses tuiles (mem-phrase, mem-plateau) restent de gauche à droite.
     if (LANGUES_DROITE_A_GAUCHE.indexOf(langue) !== -1) {
-      ['.rbek-bulle-texte', '.mem-astuce', '.mem-sens', '.mem-invite-texte', '.mem-lb-texte', '.mem-aide-feuille'].forEach(function (sel) {
+      ['.rbek-bulle-texte', '.mem-astuce', '.mem-sens', '.mem-invite-texte', '.mem-charge-texte', '.mem-lb-texte', '.mem-aide-feuille'].forEach(function (sel) {
         const el = conteneur.querySelector(sel);
         if (el) el.setAttribute('dir', 'rtl');
       });
@@ -2101,7 +2122,7 @@
 
     // Astuce, une seule fois, seulement s'il y a un clavier (pas sur un téléphone)
     function montrerAstuce() {
-      if (!astuce || astuceVue || aideOuverte || aideBloquee) return;
+      if (!astuce || astuceVue || aideOuverte || aideBloquee || chargement) return;
       const tactile = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
       let dejaVue = false;
       try { dejaVue = localStorage.getItem('kebbek_astuce_clavier') === '1'; } catch (e) {}
@@ -2612,7 +2633,12 @@
     }
     function surToucheAide(e) { if (e.key === 'Escape') fermerAide(); }
     function ouvrirAide(idVoulu) {
-      if (!aide || aideOuverte || aideBloquee || arrete) return;
+      if (!aide || aideOuverte || aideBloquee || arrete || chargement) return;
+      if (!aideDebloquee) {                       // le Lecteur n'a encore rien traduit : il faut le lui demander
+        motDemande = idVoulu || null;
+        montrerInvite(true);
+        return;
+      }
       aideOuverte = true;
       aideUtilisee = true;
       masquerInvite();
@@ -2646,20 +2672,79 @@
       });
     }
 
-    // Invitation discrète au début : une bulle près du Lecteur, qui s'efface seule
-    function montrerInvite() {
-      if (!invite || aideUtilisee || aideOuverte || aideBloquee) return;
-      const tactile = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-      invite.querySelector('.mem-invite-texte').textContent = T(tactile ? 'aideInviteTactile' : 'aideInviteSouris');
+    // 🆕 (14-12-2026) Commande de l'élève : un bouton près du Lecteur, formulé comme une vraie demande.
+    // Il apparaît après un court délai (ou quand on touche le Lecteur / un mot), puis le Lecteur « cherche »
+    // (bulle + barre de chargement qui bloque à 99 %) et découvre qu'il sait traduire. Une seule fois.
+    function montrerInvite(force) {
+      if (!invite || aideDebloquee || aideOuverte || aideBloquee || chargement) return;
+      invite.querySelector('.mem-invite-texte').textContent = T('aideCmd');
       invite.classList.remove('mem-invite-cachee');
       lecteurEl.classList.add('mem-lecteur-appel');
       lecteurReagit('mem-lecteur-saut', 650);
-      planifier(masquerInvite, 7000);
+      clearTimeout(minuteurInvite);
+      minuteurInvite = planifier(masquerInvite, force === true ? 9000 : 7000);
     }
     function masquerInvite() {
-      if (!invite) return;
+      if (!invite || chargement) return;
       invite.classList.add('mem-invite-cachee');
       if (lecteurEl) lecteurEl.classList.remove('mem-lecteur-appel');
+    }
+    function pauseCharge(ms) {
+      return new Promise(function (resolve) {
+        if (chargeRapide) { planifier(resolve, 80); return; }
+        chargeSaut = resolve;
+        planifier(resolve, ms);
+      });
+    }
+    function accelererCharge() {
+      if (!chargement) return;
+      chargeRapide = true;
+      if (chargeSaut) { const r = chargeSaut; chargeSaut = null; r(); }
+    }
+    async function lancerCommande() {
+      if (!aide || chargement || aideDebloquee || aideOuverte || aideBloquee || arrete) return;
+      chargement = true;
+      chargeRapide = false;
+      clearTimeout(minuteurInvite);
+      const motVoulu = motDemande;
+      motDemande = null;
+      lecteurEl.classList.remove('mem-lecteur-appel');
+      cmd.classList.add('mem-cmd-envoye');                      // la demande est « envoyée »
+      await pauseCharge(450);
+      if (arrete || aideBloquee) { chargement = false; return; }
+
+      invite.classList.add('mem-invite-charge');                // la bulle du Lecteur prend la place du bouton
+      chargeTexte.textContent = T('aideCharge1');
+      barre.style.transition = 'none';
+      barre.style.width = '0%';
+      void barre.offsetWidth;
+      barre.style.transition = 'width 1.5s ease-out';
+      barre.style.width = '99%';
+      lecteurReagit('mem-lecteur-saut', 650);
+      await pauseCharge(1700);                                  // il cherche…
+      await pauseCharge(1000);                                  // …et la barre bloque à 99 %
+      if (arrete || aideBloquee) { chargement = false; return; }
+
+      chargeTexte.textContent = T('aideCharge2');               // « Oh. Ça marche. »
+      barre.style.transition = 'width 0.25s ease-out';
+      barre.style.width = '100%';
+      lecteurReagit('mem-lecteur-saut', 650);
+      await pauseCharge(900);
+      if (arrete || aideBloquee) { chargement = false; return; }
+
+      aideDebloquee = true;
+      aideTraduitDebloque = true;
+      chargement = false;
+      invite.classList.add('mem-invite-cachee');
+      planifier(function () {
+        invite.classList.remove('mem-invite-charge');
+        cmd.classList.remove('mem-cmd-envoye');
+      }, 400);
+      ouvrirAide(motVoulu);
+    }
+    if (invite) {
+      cmd.addEventListener('click', lancerCommande);
+      invite.addEventListener('pointerdown', accelererCharge);  // un toucher pendant la recherche l'accélère
     }
 
     // ---------- Souvenir reconstitué : on sort de la mémoire ----------

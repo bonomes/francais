@@ -118,7 +118,10 @@
 @media (max-width: 719px) {
   .mns-scene { align-items: flex-start; overflow-y: auto; }
   .mns-disposition { flex-direction: column; gap: 8px; justify-content: flex-start; padding-top: 4px; }
-  .mns-col-gauche { flex: 0 0 auto; width: 100%; }
+  .mns-col-gauche { flex: 0 0 auto; width: 100%; position: relative; z-index: 1; }
+  /* 🆕 (13-12-2026) Bek est ANCRÉE au bas de l'écran, hors du flux : avant, elle était empilée sous la colonne
+     du Lecteur et montait/descendait chaque fois que la bulle ou la fenêtre apparaissait ou disparaissait. */
+  .mns-col-bek { position: absolute; left: 0; right: 0; bottom: 10px; z-index: 0; justify-content: flex-end; pointer-events: none; }
   .mns-bek { height: clamp(180px, calc(100dvh - 500px), 340px); }
   .mns-carte-menu { padding: 12px 14px 6px; gap: 10px; }
   .mns-carte-menu .kbm-salutation { font-size: 1.3rem; }

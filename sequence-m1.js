@@ -758,6 +758,7 @@
       quipErreur: ['Presque. Ce qui, en français comme ailleurs, veut dire «\u00a0non\u00a0».', 'Prends ton temps. J’ai tout le mien.', 'Intéressant. Mais non.'],
       astuceClavier: 'Astuce\u00a0: tu peux aussi taper les mots au clavier.',
       quipOk: ['Voilà.', 'Exact.', 'Pas mal du tout.', 'On progresse.'],
+      quipHesite: ['Je ne dis rien. J’admire le plafond.', 'Toujours là ? Je patiente. C’est ma spécialité.'],
       quipUne: 'Une poutine, pas «\u00a0un\u00a0». La grammaire décide, pas toi.',
       quipPoutine: '\u00c0 grands coups de fourchette. Une actrice engag\u00e9e.',
       quipSandwich: 'Elle a l\u2019air d\u2019appr\u00e9cier son sandwich. Une actrice convaincante.',
@@ -891,6 +892,7 @@
       quipErreur: ['Almost. Which, in French as elsewhere, means “no”.', 'Take your time. I have all of mine.', 'Interesting. But no.'],
       astuceClavier: 'Tip: you can also type the words on your keyboard.',
       quipOk: ['There.', 'Exactly.', 'Not bad at all.', 'We’re getting somewhere.'],
+      quipHesite: ['I’m not saying anything. Just admiring the ceiling.', 'Still there? I’m waiting. It’s kind of my specialty.'],
       quipUne: 'A poutine, not “un”. Grammar decides, not you.',
       quipPoutine: 'Forkful after forkful. Now that’s commitment.',
       quipSandwich: 'She looks like she’s loving that sandwich. Very convincing.',
@@ -4665,6 +4667,33 @@
       lectIcone.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && lectZone.classList.contains('m1-lect-repos')) { e.preventDefault(); rappelerAstuce(); } });
     }
     function auHasard(liste) { return liste[Math.floor(Math.random() * liste.length)]; }
+    // 🆕 (14-12-2026) Hésitation : si l'élève ne touche à rien pendant un moment dans un exercice guidé, le Lecteur glisse une courte pique
+    // (deux fois au plus par scène). Jamais dans l'épreuve (fragment 6 : « sans mon aide »), ni pendant une voix ou une bulle déjà affichée.
+    // options.delaiHesite (ms) permet de raccourcir le délai pour les essais.
+    (function hesitation() {
+      if (fragment === 6) return;
+      const delai = options.delaiHesite > 0 ? options.delaiHesite : 25000;
+      let dernier = Date.now(), dites = 0, derniere = -1;
+      function geste() { dernier = Date.now(); }
+      conteneur.addEventListener('pointerdown', geste, true);
+      conteneur.addEventListener('keydown', geste, true);
+      (function tic() {
+        if (arrete) return;
+        const occupe = voixActive() || indiceActif || lectZone.classList.contains('m1-lect-visible');
+        if (occupe) dernier = Date.now();
+        else if (dites < 2 && Date.now() - dernier >= delai) {
+          const liste = T('quipHesite');
+          if (liste && liste.length) {
+            let i = Math.floor(Math.random() * liste.length);
+            if (liste.length > 1 && i === derniere) i = (i + 1) % liste.length;
+            derniere = i; dites++;
+            lecteurIndice(liste[i], 3800, false);
+          }
+          dernier = Date.now();
+        }
+        planifier(tic, 1500);
+      })();
+    })();
 
     // ---------- Aides d'affichage ----------
     // 🆕 (08-11-2026) MOTS CLÉS : dans une consigne, *mot* est mis en évidence (surligneur) : le verbe ou la notion à remarquer (aimer, écrire, un/une…).

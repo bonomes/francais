@@ -131,6 +131,8 @@
 .lect-btn-clair { color: #4A3F38; background: #EFE9E3; }
 .lect-btn-clair:hover:not(:disabled) { background: #E5DDD5; }
 .lect-btn.lect-cache { opacity: 0; visibility: hidden; pointer-events: none; }
+/* 🆕 (14-12-2026) Dans la bulle d'arrivée du Lecteur, le bouton caché ne réserve plus de place (plus de vide en bas du cadre). */
+.lect-lecteur-bulle .lect-btn.lect-cache { display: none; }
 
 /* ---------- Installation ---------- */
 .lect-carte-install { text-align: center; padding-top: 22px; }

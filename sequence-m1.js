@@ -740,7 +740,7 @@
 
   const DICO = {
     fr: {
-      titre: 'Première mémoire', quitter: 'Quitter la mémoire', son: 'Son', suite: 'Suite', continuer: 'Continuer', valider: 'Valider',
+      titre: 'L’essai du Lecteur', quitter: 'Quitter l’essai', son: 'Son', suite: 'Suite', continuer: 'Continuer', valider: 'Valider',
       intro: 'J’ai la responsabilité de bien te former, pour ne pas bousiller les souvenirs de Bek.\nCependant, je vais t’avouer quelque chose\u00a0: je n’ai jamais enseigné le français.\nAlors… on essaie quelques phrases simples, pour voir si tu retiens. Ensuite, je m’ajusterai.\nÇa va\u00a0? Tu me suis\u00a0? Bon.\nJ’ai demandé à Bek de faire l’actrice et j’ai téléchargé quelques accessoires gratuits. Comme ça, j’espère que tu comprendras plus facilement. Action\u00a0!',
       c_mange: '*Touche* les mots pour les *entendre*.',
       c_lire: '*Touche* les mots pour les *entendre* et voir leur *sens*.',
@@ -873,16 +873,16 @@
       cult_film: 'Le mot «\u00a0film\u00a0» vient de l’anglais, où il désignait une mince pellicule. En français, il est masculin\u00a0: un film.'
     },
     en: {
-      titre: 'First memory', quitter: 'Leave the memory', son: 'Sound', suite: 'Next', continuer: 'Continue', valider: 'Check',
-      intro: 'I have the responsibility of training you properly, so I don’t wreck Bek’s memories.\nHowever, I have a confession: I’ve never taught French.\nSo… let’s try a few simple sentences, to see if you retain them. Then I’ll adjust.\nOkay? Are you following me? Good.\nI asked Bek to play the actress, and I downloaded a few free props. That way, I hope you’ll understand more easily. Action!',
+      titre: 'The Reader’s trial run', quitter: 'Leave the trial run', son: 'Sound', suite: 'Next', continuer: 'Continue', valider: 'Check',
+      intro: 'It’s my job to get you trained properly, so we don’t wreck Bek’s memories.\nOkay, confession time: I’ve never taught French. Not once.\nSo here’s the plan: a few easy sentences, see what sticks, and I’ll adjust as I go.\nYou with me? …Good. Good.\nI’ve got Bek playing the actress, and I downloaded some free props. It should make things clearer. Lights, camera… action!',
       c_mange: '*Tap* the words to *hear* them.',
       c_lire: '*Tap* the words to *hear* them and see what they *mean*.',
-      c_ordre: 'Bek forgot her line… Put the words *in order*.',
+      c_ordre: 'Bek blanked on her line… Put the words *in order*.',
       c_ecrire_part: 'Fill in the *missing* words.',
       c_ecrire: 'Write the sentence *in French*.',
       c_image: 'You are Bek. What are you *doing* now?',
       c_audio: '*Listen*, then *pick* the right words.',
-      reecouter: 'Listen again', bande_voir: 'Show the words', bande_cacher: 'Hide the words', bande_ordre: 'The words of the sentence, in random order', sans_son: 'I can’t hear anything', construire_vide: 'Tap the words to build your sentence.',
+      reecouter: 'Listen again', bande_voir: 'Show the words', bande_cacher: 'Hide the words', bande_ordre: 'The words of the sentence, all mixed up', sans_son: 'I can’t hear anything', construire_vide: 'Tap the words to build your sentence.',
       role_s: 'subject', role_v: 'verb', role_o: 'object', genre_m: 'masculine', genre_f: 'feminine',
       noteE_titre: 'Note', noteE: 'In French, a verb changes its ending depending on who is doing the action. After “je”, verbs ending in -er end in -e: je mange. You don’t hear that -e, a bit like the silent “e” in “make”.',
       tr_mange: 'I eat.', tr_sandwich: 'I eat a sandwich.', tr_poutine: 'I eat a poutine.', tr_parle: 'I speak French.',
@@ -892,18 +892,18 @@
       astuceClavier: 'Tip: you can also type the words on your keyboard.',
       quipOk: ['There.', 'Exactly.', 'Not bad at all.', 'We’re getting somewhere.'],
       quipUne: 'A poutine, not “un”. Grammar decides, not you.',
-      quipPoutine: 'Fork first, no hesitation. A committed actress.',
-      quipSandwich: 'She seems to enjoy her sandwich. A convincing actress.',
+      quipPoutine: 'Forkful after forkful. Now that’s commitment.',
+      quipSandwich: 'She looks like she’s loving that sandwich. Very convincing.',
       quipReponse: 'Here’s the answer. Don’t tell anyone.',
       quipAccent: 'Almost! Check the accents.',
       quipSansSon: 'No sound? Here’s the text. I won’t say a word.',
       cult_titre: 'Did you know?',
       cult_sandwich: 'According to legend, the word “sandwich” comes from an English earl who ate his meat between two slices of bread so he wouldn’t have to leave his card game.',
       cult_poutine: 'Poutine is fries, cheese curds (which squeak against your teeth) and brown gravy. It was born in Quebec in the late 1950s, and several villages claim the honour.',
-      fin: 'First scene done. You can now say what you eat. It worked? It worked! I mean: of course. I am, after all, an advanced intelligence model.',
+      fin: 'Scene one: done. You can now say what you eat. Did it work? It worked! I mean… of course it did. I’m an advanced AI model, after all.',
       // ---- 🆕 fragment 2: a/an and the ----
-      intro2: 'Same actress, same appetite. But listen closely: the little word in front of “sandwich” has changed.',
-      fin2: 'You can now tell the difference between what we discover and what we already know. Everything seems to be going well. Phew. Uh, not phew. I’m in control.',
+      intro2: 'Same actress, same appetite. But listen closely: that little word before “sandwich” just changed.',
+      fin2: 'You can now tell something new from something you already know. Things are going well. Whew. Uh… no whew. I’m totally in control.',
       sens_le: 'the (masculine word: the thing we’re talking about)', sens_la: 'the (feminine word: the thing we’re talking about)', sens_pizza: 'pizza',
       tr_sandwichle: 'I eat the sandwich.', tr_poutinela: 'I eat the poutine.', tr_pizzaune: 'I eat a pizza.', tr_pizzala: 'I eat the pizza.',
       noteL_titre: 'Note',
@@ -919,13 +919,13 @@
       quipUne2: 'Feminine: “une”, not “un”. Same rule as before.',
       quipUn2: 'Masculine: “un”, not “une”. Same rule as before.',
       quipLeSandwich: 'The sandwich. The one she knows very well by now.',
-      quipLaPoutine: 'The poutine, already seen earlier: hence \u201cla\u201d.',
+      quipLaPoutine: 'The poutine we saw earlier — that’s why it’s “la”.',
       quipPizza: 'A pizza. At least nobody argues about that one.',
       cult_pizza: 'The word “pizza” comes from Italian. In French it is feminine: une pizza, la pizza.',
       // ---- 🆕 (07-11-2026) fragment 3: le/la; fragment 4: je joue ----
       sens_joue: 'play (I play)',
       tr_regpoutinela: 'I watch the poutine.', tr_regsandwichle: 'I watch the sandwich.', tr_jejoue: 'I play.',
-      quipRegPoutineLa: 'The poutine. This time, we only look at it. The script demands it.',
+      quipRegPoutineLa: 'The poutine. This time she only looks at it. The script says so.',
       quipRegSandwichLe: 'The same sandwich. She knows it by now. She still isn’t eating it.',
       quipJeJoue: 'With “je”, the verb loses its -r: jouer → joue. Like mange, like regarde.',
       // ---- 🆕 leave / resume ----
@@ -933,11 +933,11 @@
       quitter_titre: 'Leave and continue later?', quitter_info: 'Your progress is saved.', quitter_oui: 'Leave', quitter_non: 'Stay',
       retour_etape: 'Go back',
       // ---- 🆕 fragment 5: the repair ----
-      intro5: 'All the scenes, one after another. I won’t say anything. Well, almost nothing.',
-      fin5: 'Four scenes, six sentences. No food wasted.',
+      intro5: 'All the scenes, back to back. I won’t say a word. Well… almost.',
+      fin5: 'Four scenes, six sentences, zero food wasted.',
       // ---- 🆕 (08-11-2026) fragment 6: the test ----
-      intro6: 'Last scene. Nobody whispers your lines. Some things only a human can do: listen, write, remember. It doesn’t really count here… but what you write will be graded. That way, I’ll know if I’m doing a good job. Uh… if you’re doing a good job.',
-      fin6: 'Curtain! What you wrote is kept in my memory. Yes, really! I have one.',
+      intro6: 'Final scene. Nobody’s feeding you your lines. Some things only a human can do: listen, write, remember. It’s not the real thing yet… but what you write will be graded. That’s how I’ll find out if I’m doing a good job. I mean… if you’re doing a good job.',
+      fin6: 'And… curtain! What you wrote is saved in my memory. Yep, I’ve got one!',
       c_dictee: '*Listen*, then *write what you hear*. The word list is a help: you can’t *tap* it.',
       c_ecoute_ecris: '*Listen*, then *write what you hear*.',
       val_bouton: 'Ask a teacher to validate', val_envoyee: 'Sent! A teacher will check your answers, even if you’re not there. They are saved.', val_pas_abonne: 'This option is for students who take lessons with a teacher.', val_expire: 'Your online assistance has ended. Your teacher can renew it with you.', val_invite: 'Create an account to ask for validation.', val_erreur: 'Not possible right now. Your answers are saved: try again a little later.',
@@ -949,8 +949,8 @@
       liste_mots: 'Words you can use',
       c_aimeq: 'You are Bek. What do you *like* doing? Write a *full sentence*.',
       lec_certif: 'Now, questions about Bek. To answer them, you have to remember what you learned about her. Nothing to pick from: write it yourself. I’ll check your answer, and it will be kept. You may get it wrong. But it could have consequences later.',
-      c_certif1: 'In the scenes Bek played, what things does she *eat*? Write them with “*un*” or “*une*”.',
-      quipCompOk: 'All three, with the right article. Exactly. She won\u2019t say a word: she\u2019s an actress.',
+      c_certif1: 'In the scenes Bek acted out, what does she *eat*? Write each one with “*un*” or “*une*”.',
+      quipCompOk: 'All three, with the right article. Correct. And she’s not saying a word — she’s an actress.',
       quipCompEssai: 'Not yet. The green boxes are right. Fix the others. One last try.',
       quipCompFin: 'Not this time. She eats a sandwich, a poutine and a pizza. It’s noted.',
       comp_reponse: 'Answer: un sandwich, une poutine, une pizza.',
@@ -967,14 +967,14 @@
       c_defi2: 'Challenge (2/2). Combine “*étudier*” with “*aimer*”, with “*je*”. Write a sentence.',
       presqueAccent: 'Accepted. But look at the accents.', presqueApostrophe: 'Accepted. But don’t forget the apostrophe.',
       quipEchec: 'Not this time. It’s noted. Moving on.',
-      c_rep: 'The line is all jumbled. Put each word in its box, *from left to right*.',
+      c_rep: 'The line got scrambled. Drop each word into its box, *left to right*.',
       tr_aimepizza: 'I like pizza.',
-      repApres1: 'A film. The script has taste, at least.',
+      repApres1: 'A movie. The script has taste, at least.',
       repApres3: 'I like pizza. A firm opinion, at last.',
       repApres5: 'One sentence left. You can guess which one.',
       // ---- 🆕 fragment 4: j'aime ----
-      intro4: 'Now she says what she likes. She takes her role very seriously. You’ll see, her acting is touching.',
-      fin4: 'Eating, watching, liking: the play is taking shape. A true masterpiece.',
+      intro4: 'Now she tells us what she likes. She’s taking the role very seriously. Wait till you see it — it’s actually touching.',
+      fin4: 'Eating, watching, liking: the play is coming together. An absolute masterpiece.',
       sens_j: 'I (“je” before a vowel)', sens_aime: 'like / love', sens_manger: 'to eat (dictionary form)', sens_regarder: 'to watch (dictionary form)', sens_jouer: 'to play (dictionary form)', sens_tele: 'TV (short for télévision)',
       tr_aimepoutine: 'I like poutine.', tr_aimemanger: 'I like to eat.', tr_aimetele: 'I like watching TV.', tr_aimejouer: 'I like to play.', tr_aimeregpoutine: 'I like watching poutine.', tr_aimemangerpoutine: 'I like eating poutine.',
       noteJ_titre: 'Note',
@@ -984,15 +984,15 @@
       quipJe: 'Before “aime”, “je” becomes “j’”. Vowels deserve respect.',
       quipInf: 'After “j’aime”, the verb stays as it is in the dictionary: -er, not -e.',
       quipApostrophe: 'Almost! Don’t forget the apostrophe.',
-      quipAimePoutine: 'She loves poutine, in the scene. She puts her whole heart into it.',
-      quipAimeManger: 'Eating. A running theme of the play.',
+      quipAimePoutine: 'She loves poutine, in the scene. She’s giving it everything.',
+      quipAimeManger: 'Eating. A real through-line in this play.',
       quipAimeJouer: 'Playing. At what? She doesn’t say. One more mystery.',
       quipAimeRegPoutine: 'Looking at poutine. We’re back to this. Still contemplative.',
       cult_tele: 'In Quebec as in France, people mostly say “la télé”. It’s short for “télévision”, a feminine word.',
       // ---- 🆕 fragment 3 (formerly 2): “regarder” ----
-      intro3: 'This time, she isn’t eating. She’s watching. Subtle difference.',
-      finSuite: 'First scene done. There are more.',
-      fin3: 'You can now say what you watch and what you eat. Don’t mix them up. They’re two different actions, from what I understand of humankind.',
+      intro3: 'This time she’s not eating. She’s watching. Subtle, I know.',
+      finSuite: 'Scene one: done. More to come.',
+      fin3: 'Now you can say what you watch and what you eat. Don’t mix them up. They’re two different things, as far as I can tell from studying humans.',
       sens_regarde: 'look at / watch', sens_film: 'film, movie',
       tr_regarde: 'I look. / I watch.', tr_film: 'I watch a movie.', tr_regpoutine: 'I look at a poutine.', tr_regsandwich: 'I look at a sandwich.',
       noteR_titre: 'Note',
@@ -1006,9 +1006,7 @@
       cult_film: 'The word “film” comes from English, where it meant a thin layer. In French it is masculine: un film.'
     },  // ---- 🆕 (03-11-2026) autres langues : mêmes 20 langues que le menu ----
     es: {
-      titre: 'Primer recuerdo',
       retour_etape: 'Volver atrás',
-      quitter: 'Salir del recuerdo',
       son: 'Sonido',
       suite: 'Siguiente',
       continuer: 'Continuar',
@@ -1175,9 +1173,7 @@
       cult_film: 'La palabra «film» viene del inglés, donde designaba una película fina. En francés es masculina: un film.'
     },
     it: {
-      titre: 'Primo ricordo',
       retour_etape: 'Torna indietro',
-      quitter: 'Esci dal ricordo',
       son: 'Audio',
       suite: 'Avanti',
       continuer: 'Continua',
@@ -1344,9 +1340,7 @@
       cult_film: 'La parola «film» viene dall’inglese, dove indicava una pellicola sottile. In francese è maschile: un film.'
     },
     pt: {
-      titre: 'Primeira lembrança',
       retour_etape: 'Voltar',
-      quitter: 'Sair da lembrança',
       son: 'Som',
       suite: 'Próximo',
       continuer: 'Continuar',
@@ -1513,9 +1507,7 @@
       cult_film: 'A palavra «film» vem do inglês, onde designava uma película fina. Em francês é masculina: un film.'
     },
     ca: {
-      titre: 'Primer record',
       retour_etape: 'Torna enrere',
-      quitter: 'Surt del record',
       son: 'So',
       suite: 'Següent',
       continuer: 'Continua',
@@ -1682,9 +1674,7 @@
       cult_film: 'La paraula «film» ve de l’anglès, on designava una pel·lícula fina. En francès és masculina: un film.'
     },
     eo: {
-      titre: 'Unua memoraĵo',
       retour_etape: 'Reen',
-      quitter: 'Forlasi la memoraĵon',
       son: 'Sono',
       suite: 'Sekva',
       continuer: 'Daŭrigi',
@@ -1851,9 +1841,7 @@
       cult_film: 'La vorto «film» devenas de la angla, kie ĝi signifis maldikan tavolon. En la franca ĝi estas vira: un film.'
     },
     zh: {
-      titre: '第一段记忆',
       retour_etape: '返回上一步',
-      quitter: '离开这段记忆',
       son: '声音',
       suite: '下一步',
       continuer: '继续',
@@ -2020,9 +2008,7 @@
       cult_film: '“film”这个词来自英语，在英语里原指一层薄膜。在法语里它是阳性：un film。'
     },
     ja: {
-      titre: '最初の記憶',
       retour_etape: '前に戻る',
-      quitter: '記憶を閉じる',
       son: 'サウンド',
       suite: '次へ',
       continuer: '続ける',
@@ -2176,9 +2162,7 @@
       quipEchec: '今回は残念でした。記録しました。先へ進みましょう。'
     },
     ko: {
-      titre: '첫 번째 기억',
       retour_etape: '이전으로',
-      quitter: '기억에서 나가기',
       son: '소리',
       suite: '다음',
       continuer: '계속',
@@ -2345,9 +2329,7 @@
       cult_film: '“film”이라는 단어는 영어에서 왔고, 영어에서는 얇은 막을 뜻했어요. 프랑스어에서는 남성이에요: un film.'
     },
     vi: {
-      titre: 'Ký ức đầu tiên',
       retour_etape: 'Quay lại',
-      quitter: 'Rời khỏi ký ức',
       son: 'Âm thanh',
       suite: 'Tiếp',
       continuer: 'Tiếp tục',
@@ -2514,9 +2496,7 @@
       cult_film: 'Từ “film” đến từ tiếng Anh, nơi nó chỉ một lớp màng mỏng. Trong tiếng Pháp nó là giống đực: un film.'
     },
     ht: {
-      titre: 'Premye souvni',
       retour_etape: 'Retounen',
-      quitter: 'Soti nan souvni a',
       son: 'Son',
       suite: 'Swivan',
       continuer: 'Kontinye',
@@ -2683,9 +2663,7 @@
       cult_film: 'Mo « film » lan soti nan lang anglè a, kote li te vle di yon fèy mens. An fransè, li maskilen: un film.'
     },
     tl: {
-      titre: 'Unang alaala',
       retour_etape: 'Bumalik',
-      quitter: 'Lumabas sa alaala',
       son: 'Tunog',
       suite: 'Susunod',
       continuer: 'Magpatuloy',
@@ -2852,9 +2830,7 @@
       cult_film: 'Ang salitang “film” ay galing sa Ingles, kung saan tumutukoy ito sa manipis na pelikula o patong. Sa Pranses, panlalaki ito: un film.'
     },
     id: {
-      titre: 'Kenangan pertama',
       retour_etape: 'Kembali',
-      quitter: 'Keluar dari kenangan',
       son: 'Suara',
       suite: 'Lanjut',
       continuer: 'Lanjut',
@@ -3021,9 +2997,7 @@
       cult_film: 'Kata “film” berasal dari bahasa Inggris, yang artinya lapisan tipis. Dalam bahasa Prancis, kata ini maskulin: un film.'
     },
     nl: {
-      titre: 'Eerste herinnering',
       retour_etape: 'Terug',
-      quitter: 'De herinnering verlaten',
       son: 'Geluid',
       suite: 'Volgende',
       continuer: 'Verder',
@@ -3190,9 +3164,7 @@
       cult_film: 'Het woord “film” komt uit het Engels, waar het een dun laagje betekende. In het Frans is het mannelijk: un film.'
     },
     de: {
-      titre: 'Erste Erinnerung',
       retour_etape: 'Zurück',
-      quitter: 'Erinnerung verlassen',
       son: 'Ton',
       suite: 'Weiter',
       continuer: 'Weiter',
@@ -3359,9 +3331,7 @@
       cult_film: 'Das Wort „film“ stammt aus dem Englischen, wo es eine dünne Schicht bezeichnete. Im Französischen ist es maskulin: un film.'
     },
     fa: {
-      titre: 'اولین خاطره',
       retour_etape: 'بازگشت',
-      quitter: 'خروج از خاطره',
       son: 'صدا',
       suite: 'بعدی',
       continuer: 'ادامه',
@@ -3528,9 +3498,7 @@
       cult_film: 'واژهٔ «film» از انگلیسی آمده، جایی که به معنای لایه‌ای نازک بود. در فرانسه مذکر است: un film.'
     },
     sv: {
-      titre: 'Första minnet',
       retour_etape: 'Tillbaka',
-      quitter: 'Lämna minnet',
       son: 'Ljud',
       suite: 'Nästa',
       continuer: 'Fortsätt',
@@ -3697,9 +3665,7 @@
       cult_film: 'Ordet ”film” kommer från engelskan, där det betydde ett tunt skikt. På franska är det maskulint: un film.'
     },
     no: {
-      titre: 'Første minne',
       retour_etape: 'Tilbake',
-      quitter: 'Forlat minnet',
       son: 'Lyd',
       suite: 'Neste',
       continuer: 'Fortsett',
@@ -3866,9 +3832,7 @@
       cult_film: 'Ordet «film» kommer fra engelsk, der det betydde et tynt lag. På fransk er det maskulint: un film.'
     },
     ru: {
-      titre: 'Первое воспоминание',
       retour_etape: 'Назад',
-      quitter: 'Выйти из воспоминания',
       son: 'Звук',
       suite: 'Далее',
       continuer: 'Продолжить',

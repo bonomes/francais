@@ -67,8 +67,8 @@
       installation: 'Downloading \u201cThe Reader\u201d\u2026',
       termine: 'Download complete',
       ouvrir: 'Open',
-      lecteur1: 'Hi, thanks a lot for downloading me. I\u2019m the Reader. Do you need my humble services?',
-      lecteur2: 'Ah, I see a .mem file on this page. Easy. You can open it now.',
+      lecteur1: 'Hey, thanks a ton for downloading me! I\u2019m the Reader. Got a job for me?',
+      lecteur2: 'Oh, I see a .mem file on this page. Piece of cake. Go ahead, open it.',
       plonger: 'Dive in'
     },
     es: {
@@ -485,20 +485,25 @@
       zone.className = 'lect-lecteur-zone';
       zone.innerHTML =
         '<div class="lect-lecteur-bulle" role="status">' +
-          '<p class="lect-lecteur-texte">' + echapper(T('lecteur1')) + '</p>' +
-          '<p class="lect-lecteur-texte lect-lecteur-texte2" style="visibility:hidden">' + echapper(T('lecteur2')) + '</p>' +
+          '<p class="lect-lecteur-texte" id="lectTexte" style="transition:opacity .22s ease">' + echapper(T('lecteur1')) + '</p>' +
           '<button type="button" class="lect-btn lect-cache" id="lectPlonger">' + echapper(T('ouvrir')) + '</button>' +
         '</div>' +
         '<div class="lect-lecteur" aria-label="' + echapper(T('nomLecteur')) + '">' + htmlIcone(options, 'lect-lecteur-img') + '</div>';
       voile.appendChild(zone);
       planifier(function () { zone.classList.add('lect-lecteur-visible'); }, 40);
-      // 🆕 (13-12-2026) Deux temps : il se présente, puis il voit le fichier .mem et invite à l'ouvrir (le bouton arrive avec la 2e phrase).
+      // 🆕 (14-12-2026) Deux bulles successives dans le MÊME cadre : il se présente, puis le texte est REMPLACÉ
+      // (pas de cadre à moitié vide, pas de cadre qui double de taille) par « je vois un fichier .mem » + le bouton.
       planifier(function () {
-        const p2 = zone.querySelector('.lect-lecteur-texte2');
-        const b = zone.querySelector('#lectPlonger');
-        if (p2) p2.style.visibility = 'visible';
-        if (b) { b.classList.remove('lect-cache'); b.focus(); }
-      }, 2800);
+        const p = zone.querySelector('#lectTexte');
+        const bouton = zone.querySelector('#lectPlonger');
+        if (!p) return;
+        p.style.opacity = '0';
+        planifier(function () {
+          p.textContent = T('lecteur2');
+          p.style.opacity = '1';
+          if (bouton) { bouton.classList.remove('lect-cache'); bouton.focus(); }
+        }, 240);
+      }, 3200);
 
       zone.querySelector('#lectPlonger').addEventListener('click', function () {
         zone.querySelector('#lectPlonger').disabled = true;

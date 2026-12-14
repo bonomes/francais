@@ -9,6 +9,10 @@
    cherche un professeur ; te corriger poliment ; travailler en arrière-plan), puis
    la fenêtre de confirmation. Le gag du refus vaut pour les deux demandes.
 
+   🆕 (14-12-2026) Après la seconde autorisation : assembler2() (« préparation du cours » : leçons, évaluations, corrections… puis un ⚠ « contenu complet des mémoires : trop volumineux »),
+   puis le Lecteur annonce que m1 est un ESSAI improvisé, pas une vraie mémoire (essai1/essai2). Les étapes d'assemblage qui échouent (assembler : alerte) finissent en triangle ⚠, jamais en coche.
+   Offre de compte : « Plus tard » fait apparaître la ligne « Connexion / Créer un compte » dans le menu à une ligne (mémorisée : kebbek_menu_ligne_compte).
+
    🆕 (08-11-2026) Étape perdue ? Si kebbek_menu_etape manque (autre navigateur, données effacées), on cherche d'abord des traces de la
    première mémoire (local, puis compte : chapitres 'menu_autorise' / 'm1') avant de rejouer le tutoriel : voir verifierVisiteFaite().
 

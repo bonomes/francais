@@ -75,6 +75,17 @@ h2 { margin: 0 0 8px; font-size: 1.05rem; }
 .ev-titre { font-weight: 800; font-size: 1rem; } .ev-meta { font-size: .78rem; color: var(--brun-clair); grid-column: 1; }
 .ev-taux { font-size: 1.5rem; font-weight: 800; color: var(--peche-fonce); grid-row: 1 / span 2; grid-column: 2; }
 .ev-puces { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+/* --- Voix (14-12-2026) --- */
+.voix-titre { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.voix-phrase { border-left: 5px solid var(--peche); background: var(--beige); border-radius: 6px 14px 14px 6px; padding: 10px 12px; margin-top: 8px; }
+.voix-phrase.ok { border-left-color: #6FAE7B; } .voix-phrase.revoir { border-left-color: #E8B04A; background: #FFF3D6; }
+.voix-texte { margin: 0 0 6px; font-weight: 800; font-size: 1.02rem; }
+.voix-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.voix-actions .bouton { padding: 7px 12px; font-size: .82rem; box-shadow: 0 3px 0 0 var(--brun-fonce); }
+.bouton-rec { background: var(--rouge); } .bouton-rec.en-cours { animation: pulsVoix 1s ease-in-out infinite; }
+@keyframes pulsVoix { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .bouton-rec.en-cours { animation: none; } }
+.voix-note { font-size: .82rem; color: var(--brun-clair); margin: 6px 0 0; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="progression.js"></script>
@@ -105,7 +116,16 @@ h2 { margin: 0 0 8px; font-size: 1.05rem; }
       e_lecteur: 'Corrigée par le Lecteur', e_attente: 'En attente d’un professeur', e_validee: 'Validée par un professeur', e_afaire: 'Pas encore faite',
       s_date: 'Date (récente d’abord)', s_taux: 'Résultat (le plus bas d’abord)', s_titre: 'Mémoire',
       passation: 'passation n°', vide: 'Aucune évaluation ne correspond à ces filtres.', rien: 'Tu n’as pas encore d’évaluation. Elles apparaîtront ici dès que tu auras terminé une épreuve.',
-      afaire_txt: 'À faire', du: 'du', pourcent: '%' , locale: 'fr-CA' },
+      afaire_txt: 'À faire', du: 'du', pourcent: '%' , locale: 'fr-CA',
+      v_titre: 'Mes enregistrements', v_intro: 'Lis chaque phrase à voix haute, puis compare ta voix à celle de Bek. Tout reste sur ton appareil tant que tu n’envoies rien.',
+      v_apercevoir: 'à vérifier', v_enreg: 'Enregistrer', v_stop: 'Arrêter', v_ecouter: 'Ma voix', v_officiel: 'Voix de Bek', v_comparer: 'Comparer', v_refaire: 'Refaire',
+      v_envoyer: 'Envoyer à mon professeur', v_envoi_ok: 'Envoyé ! Ton professeur écoutera ça au prochain cours.', v_micro: 'Le micro n’est pas disponible. Vérifie la permission du navigateur.',
+      v_pas_abonne: 'L’envoi au professeur est réservé aux élèves qui ont un professeur. Tu peux t’enregistrer et te comparer à Bek quand même.',
+      v_expire: 'Ton assistance en ligne est terminée : l’envoi est suspendu.', v_pas_de_consentement: 'Ton professeur doit d’abord recevoir l’autorisation signée par ton parent.',
+      v_verrou: 'Ton professeur doit d’abord vérifier tes enregistrements de « {m} ». Tu peux continuer les leçons.', v_invite: 'Connecte-toi pour envoyer tes enregistrements.', v_erreur: 'Impossible pour l’instant. Réessaie un peu plus tard.',
+      v_rien: 'Enregistre au moins une phrase avant d’envoyer.', v_attente: 'En attente d’écoute', v_tres_bon: 'Très bon', v_bon: 'Bon', v_passable: 'Passable : à retravailler au prochain cours', v_a_revoir: 'À revoir au prochain cours',
+      v_vie_privee: 'Ta voix ne sert qu’à vérifier ta prononciation. Elle est gardée seulement le temps que ton professeur l’écoute et la classe (30 jours au plus), puis supprimée.',
+      v_retirer: 'Retirer mon autorisation', v_retire: 'Autorisation retirée : tes enregistrements envoyés ont été supprimés.', v_enregistre: 'Enregistré' },
     en: { titre: 'My evaluations', chargement: 'The Reader is sorting your evaluations…', retour: 'Back to the memories',
       intro: 'All your evaluations in one place. Tap one to see the details.',
       f_type: 'Type', f_etat: 'Status', f_tri: 'Sort by', tous: 'All', tout: 'All',
@@ -113,7 +133,16 @@ h2 { margin: 0 0 8px; font-size: 1.05rem; }
       e_lecteur: 'Graded by the Reader', e_attente: 'Waiting for a teacher', e_validee: 'Validated by a teacher', e_afaire: 'Not done yet',
       s_date: 'Date (newest first)', s_taux: 'Result (lowest first)', s_titre: 'Memory',
       passation: 'attempt no.', vide: 'No evaluation matches these filters.', rien: 'You have no evaluations yet. They will appear here once you finish a test.',
-      afaire_txt: 'To do', du: 'on', pourcent: '%', locale: 'en-CA' },
+      afaire_txt: 'To do', du: 'on', pourcent: '%', locale: 'en-CA',
+      v_titre: 'My recordings', v_intro: 'Read each sentence out loud, then compare your voice with Bek’s. Everything stays on your device until you send it.',
+      v_apercevoir: 'to be checked', v_enreg: 'Record', v_stop: 'Stop', v_ecouter: 'My voice', v_officiel: 'Bek’s voice', v_comparer: 'Compare', v_refaire: 'Redo',
+      v_envoyer: 'Send to my teacher', v_envoi_ok: 'Sent! Your teacher will listen to it at the next class.', v_micro: 'The microphone is not available. Check your browser’s permission.',
+      v_pas_abonne: 'Sending to a teacher is for students who have a teacher. You can still record yourself and compare with Bek.',
+      v_expire: 'Your online assistance has ended: sending is paused.', v_pas_de_consentement: 'Your teacher first needs the permission signed by your parent.',
+      v_verrou: 'Your teacher has to check your recordings from “{m}” first. You can keep going with the lessons.', v_invite: 'Sign in to send your recordings.', v_erreur: 'Not possible right now. Please try again a little later.',
+      v_rien: 'Record at least one sentence before sending.', v_attente: 'Waiting to be heard', v_tres_bon: 'Very good', v_bon: 'Good', v_passable: 'Fair: we’ll work on it at the next class', v_a_revoir: 'To review at the next class',
+      v_vie_privee: 'Your voice is only used to check your pronunciation. It is kept just long enough for your teacher to listen and grade it (30 days at most), then deleted.',
+      v_retirer: 'Withdraw my permission', v_retire: 'Permission withdrawn: your sent recordings were deleted.', v_enregistre: 'Recorded' },
     es: { titre: 'Mis evaluaciones', chargement: 'El Lector está ordenando tus evaluaciones…', retour: 'Volver a las memorias',
       intro: 'Todas tus evaluaciones en un solo lugar. Toca una para ver el detalle.',
       f_type: 'Tipo', f_etat: 'Estado', f_tri: 'Ordenar por', tous: 'Todos', tout: 'Todas',
@@ -140,6 +169,125 @@ h2 { margin: 0 0 8px; font-size: 1.05rem; }
     const etat = validee ? 'validee' : (aLibre ? 'attente' : 'lecteur');
     const taux = d.bilan && typeof d.bilan.taux === 'number' ? d.bilan.taux : null;
     return Object.assign({}, entree, { etat: etat, taux: taux, quand: d.termine_le || null, passations: d.passations || 1, aLibre: aLibre, validee: validee, enAttente: !!(dem && dem.statut === 'en_attente' && courante) });
+  }
+
+  // ==================== VOIX (14-12-2026) ====================
+  // L'élève s'enregistre dans son navigateur (IndexedDB, rien n'est envoyé). Pour l'envoi au professeur : abonnement actif + consentement du parent + une seule mémoire « à vérifier » à la fois.
+  // Pour ajouter des phrases : une ligne dans VOIX (id stable, texte, audio officiel). Serveur : sql/20261214_enregistrements_voix.sql ; client : progression.js.
+  const VOIX = [
+    { memoire: 'm1', titre: 'L’essai du Lecteur', phrases: [
+      { id: 'je-mange-un-sandwich', texte: 'Je mange un sandwich.', audio: 'audio/fr/bek_je-mange-un-sandwich_01.mp3' },
+      { id: 'je-mange-une-poutine', texte: 'Je mange une poutine.', audio: 'audio/fr/bek_je-mange-une-poutine_01.mp3' },
+      { id: 'je-regarde-la-poutine', texte: 'Je regarde la poutine.', audio: 'audio/fr/bek_je-regarde-la-poutine_01.mp3' },
+      { id: 'jaime-la-poutine', texte: 'J’aime la poutine.', audio: 'audio/fr/bek_jaime-la-poutine_01.mp3' },
+      { id: 'jaime-manger-un-sandwich', texte: 'J’aime manger un sandwich.', audio: 'audio/fr/bek_jaime-manger-un-sandwich_01.mp3' }
+    ] }
+  ];
+  const DUREE_MAX_MS = 15000;
+  let local = {}, serveur = { ok: false, abonne: false, consentement: false, enregistrements: [], verrou: null };
+  let encours = null, lecteurAudio = null, msgVoix = {};
+  const cleLocale = function (m, p) { return ((prog && prog.profilActifId) || 'invite') + ':' + m + ':' + p; };
+
+  function bdLocale() {
+    return new Promise(function (ok, ko) {
+      try { const r = indexedDB.open('kebbek_voix', 1); r.onupgradeneeded = function () { r.result.createObjectStore('v'); }; r.onsuccess = function () { ok(r.result); }; r.onerror = function () { ko(r.error); }; } catch (e) { ko(e); }
+    });
+  }
+  async function bdLire(cle) { try { const bd = await bdLocale(); return await new Promise(function (ok) { const q = bd.transaction('v').objectStore('v').get(cle); q.onsuccess = function () { ok(q.result || null); }; q.onerror = function () { ok(null); }; }); } catch (e) { return null; } }
+  async function bdEcrire(cle, v) { try { const bd = await bdLocale(); await new Promise(function (ok) { const tx = bd.transaction('v', 'readwrite'); tx.objectStore('v').put(v, cle); tx.oncomplete = ok; tx.onerror = ok; }); } catch (e) {} }
+
+  async function chargerVoix() {
+    try { if (prog) serveur = await prog.lireEnregistrementsVoix(); } catch (e) {}
+    for (const m of VOIX) for (const ph of m.phrases) { const v = await bdLire(cleLocale(m.memoire, ph.id)); if (v && v.blob) local[m.memoire + ':' + ph.id] = v; }
+  }
+  function etatServeur(m, p) { return (serveur.enregistrements || []).find(function (x) { return x.memoire_id === m && x.phrase_id === p; }) || null; }
+  function titreMemoire(id) { const v = VOIX.find(function (x) { return x.memoire === id; }); return v ? v.titre : id; }
+  function arreterSon() { if (lecteurAudio) { try { lecteurAudio.pause(); } catch (e) {} lecteurAudio = null; } }
+  function jouer(src, apres) {
+    arreterSon();
+    const a = new Audio(src); lecteurAudio = a;
+    a.onended = function () { if (lecteurAudio === a) lecteurAudio = null; if (apres) apres(); };
+    a.play().catch(function () {});
+  }
+
+  function voixHtml() {
+    let h = '<section class="carte"><h2>' + echapper(t('v_titre')) + '</h2><p class="discret">' + echapper(t('v_intro')) + '</p>';
+    VOIX.forEach(function (m) {
+      const nb = (serveur.enregistrements || []).filter(function (x) { return x.memoire_id === m.memoire && x.a_audio; }).length;
+      h += '<div class="voix-titre"><h2 style="margin:10px 0 0">' + echapper(m.titre) + '</h2>' + (nb ? '<span class="puce attente">' + echapper(t('v_apercevoir')) + '</span>' : '') + '</div>';
+      m.phrases.forEach(function (ph) {
+        const cle = m.memoire + ':' + ph.id, mien = local[cle], sv = etatServeur(m.memoire, ph.id), ici = encours && encours.cle === cle;
+        let puce = '';
+        if (sv && sv.a_audio && !sv.verdict) puce = '<span class="puce attente">' + echapper(t('v_attente')) + '</span>';
+        else if (sv && sv.verdict) puce = '<span class="puce ' + (sv.verdict === 'tres_bon' || sv.verdict === 'bon' ? 'ok' : 'attente') + '">' + echapper(t('v_' + sv.verdict)) + '</span>';
+        else if (mien) puce = '<span class="puce">' + echapper(t('v_enregistre')) + '</span>';
+        const cl = sv && (sv.verdict === 'tres_bon' || sv.verdict === 'bon') ? 'ok' : (sv && (sv.verdict === 'passable' || sv.verdict === 'a_revoir') ? 'revoir' : '');
+        h += '<div class="voix-phrase ' + cl + '"><p class="voix-texte">' + echapper(ph.texte) + ' ' + puce + '</p><div class="voix-actions">' +
+          '<button type="button" class="bouton bouton-clair" data-v="officiel" data-m="' + m.memoire + '" data-p="' + ph.id + '">' + echapper(t('v_officiel')) + '</button>' +
+          '<button type="button" class="bouton bouton-rec' + (ici ? ' en-cours' : '') + '" data-v="' + (ici ? 'stop' : 'rec') + '" data-m="' + m.memoire + '" data-p="' + ph.id + '">' + echapper(ici ? t('v_stop') : (mien ? t('v_refaire') : t('v_enreg'))) + '</button>' +
+          (mien ? '<button type="button" class="bouton bouton-clair" data-v="mien" data-m="' + m.memoire + '" data-p="' + ph.id + '">' + echapper(t('v_ecouter')) + '</button>' +
+                  '<button type="button" class="bouton bouton-clair" data-v="comparer" data-m="' + m.memoire + '" data-p="' + ph.id + '">' + echapper(t('v_comparer')) + '</button>' : '') +
+          '</div></div>';
+      });
+      const aEnvoyer = m.phrases.some(function (ph) { return local[m.memoire + ':' + ph.id]; });
+      h += '<div class="actions"><button type="button" class="bouton" data-v="envoyer" data-m="' + m.memoire + '"' + (aEnvoyer ? '' : ' disabled') + '>' + echapper(t('v_envoyer')) + '</button>' +
+        (serveur.consentement ? '<button type="button" class="bouton bouton-clair" data-v="retirer">' + echapper(t('v_retirer')) + '</button>' : '') + '</div>';
+      const mg = msgVoix[m.memoire];
+      h += '<p class="msg ' + (mg ? mg[1] : '') + '" role="status">' + echapper(mg ? mg[0] : '') + '</p>';
+    });
+    return h + '<p class="voix-note">' + echapper(t('v_vie_privee')) + '</p></section>';
+  }
+
+  async function demarrerEnregistrement(m, p) {
+    arreterEnregistrement(true);
+    try {
+      const flux = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const types = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/webm'];
+      const mime = (window.MediaRecorder && types.find(function (x) { return MediaRecorder.isTypeSupported(x); })) || '';
+      const rec = new MediaRecorder(flux, mime ? { mimeType: mime, audioBitsPerSecond: 32000 } : { audioBitsPerSecond: 32000 });
+      const morceaux = [], cle = m + ':' + p, debut = Date.now();
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) morceaux.push(e.data); };
+      rec.onstop = async function () {
+        flux.getTracks().forEach(function (x) { x.stop(); });
+        const en = encours; encours = null; if (en && en.minuteur) clearTimeout(en.minuteur);
+        if (en && en.annule) { rendre(); return; }
+        const blob = new Blob(morceaux, { type: rec.mimeType || mime || 'audio/webm' }), duree = Date.now() - debut;
+        if (blob.size && duree > 300) { local[cle] = { blob: blob, duree: duree }; await bdEcrire(cleLocale(m, p), local[cle]); }
+        rendre();
+      };
+      encours = { cle: cle, rec: rec, minuteur: setTimeout(function () { arreterEnregistrement(false); }, DUREE_MAX_MS) };
+      rec.start(); rendre();
+    } catch (e) { msgVoix[m] = [t('v_micro'), 'err']; encours = null; rendre(); }
+  }
+  function arreterEnregistrement(annule) {
+    if (!encours) return;
+    encours.annule = !!annule;
+    try { if (encours.rec.state !== 'inactive') encours.rec.stop(); } catch (e) {}
+  }
+  async function envoyerMemoire(m) {
+    const def = VOIX.find(function (x) { return x.memoire === m; }); if (!def || !prog) return;
+    const aEnv = def.phrases.filter(function (ph) { return local[m + ':' + ph.id]; });
+    if (!aEnv.length) { msgVoix[m] = [t('v_rien'), 'err']; rendre(); return; }
+    msgVoix[m] = ['…', '']; rendre();
+    let derniere = { ok: true };
+    for (const ph of aEnv) { const v = local[m + ':' + ph.id]; derniere = await prog.envoyerEnregistrementVoix(m, ph.id, v.blob, v.duree); if (!derniere.ok) break; }
+    if (derniere.ok) msgVoix[m] = [t('v_envoi_ok'), 'ok'];
+    else { const r = derniere.raison || 'erreur'; const txt = t('v_' + r); msgVoix[m] = [(r === 'verrou' ? txt.replace('{m}', titreMemoire(derniere.memoire_id)) : (txt === 'v_' + r ? t('v_erreur') : txt)), 'err']; }
+    try { serveur = await prog.lireEnregistrementsVoix(); } catch (e) {}
+    rendre();
+  }
+  function brancherVoix() {
+    racine.addEventListener('click', async function (e) {
+      const b = e.target.closest('button[data-v]'); if (!b) return;
+      const a = b.dataset.v, m = b.dataset.m, p = b.dataset.p, cle = m + ':' + p;
+      if (a === 'rec') demarrerEnregistrement(m, p);
+      else if (a === 'stop') arreterEnregistrement(false);
+      else if (a === 'envoyer') envoyerMemoire(m);
+      else if (a === 'mien' && local[cle]) jouer(URL.createObjectURL(local[cle].blob));
+      else if (a === 'officiel') { const ph = VOIX.find(function (x) { return x.memoire === m; }).phrases.find(function (x) { return x.id === p; }); jouer(ph.audio); }
+      else if (a === 'comparer' && local[cle]) { const ph = VOIX.find(function (x) { return x.memoire === m; }).phrases.find(function (x) { return x.id === p; }); jouer(ph.audio, function () { setTimeout(function () { if (local[cle]) jouer(URL.createObjectURL(local[cle].blob)); }, 350); }); }
+      else if (a === 'retirer' && prog) { const r = await prog.retirerConsentementVoix(); VOIX.forEach(function (x) { msgVoix[x.memoire] = [r.ok ? t('v_retire') : t('v_erreur'), r.ok ? 'ok' : 'err']; }); serveur = await prog.lireEnregistrementsVoix(); rendre(); }
+    });
   }
   let lignes = [];
   const filtre = { type: '', etat: '', tri: 'date' };
@@ -171,7 +319,7 @@ h2 { margin: 0 0 8px; font-size: 1.05rem; }
         (l.taux != null ? '<span class="ev-taux">' + l.taux + ' ' + t('pourcent') + '</span>' : '') +
         '<span class="ev-meta">' + echapper(t('t_' + l.type)) + (l.quand ? ' · ' + echapper(t('du')) + ' ' + echapper(date(l.quand)) + ' · ' + echapper(t('passation')) + ' ' + l.passations : '') + '</span>' +
         '<span class="ev-puces">' + puces + '</span></a>';
-    }).join('') : '<p class="discret vide">' + echapper(t('vide')) + '</p>') + '</div></section>' +
+    }).join('') : '<p class="discret vide">' + echapper(t('vide')) + '</p>') + '</div></section>' + voixHtml() +
       '<div class="actions"><a class="bouton bouton-clair" href="memoires.html">' + echapper(t('retour')) + '</a></div>';
     racine.innerHTML = h;
     ['fType:type', 'fEtat:etat', 'fTri:tri'].forEach(function (p) {
@@ -187,6 +335,8 @@ h2 { margin: 0 0 8px; font-size: 1.05rem; }
       try { if (prog) d = await prog.lireEpreuveEleve(e.id); } catch (x) {}
       return resumer(e, d);
     }));
+    await chargerVoix();
+    brancherVoix();
     rendre();
   }
   lancer();

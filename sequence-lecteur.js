@@ -302,9 +302,10 @@
         '<circle cx="60" cy="62" r="38" fill="#F0A98B"/>' +
         '<circle cx="60" cy="62" r="28" fill="#FFF0E4" stroke-width="3"/>' +
       '</g>' +
-      '<circle cx="50" cy="58" r="4.2" fill="#4A3B33"/>' +
-      '<circle cx="70" cy="58" r="4.2" fill="#4A3B33"/>' +
-      '<path d="M51 70q9 8 18 0" fill="none" stroke="#4A3B33" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<circle class="lect-oeil" cx="50" cy="58" r="4.2" fill="#4A3B33"/>' +
+      '<circle class="lect-oeil" cx="70" cy="58" r="4.2" fill="#4A3B33"/>' +
+      '<path class="lect-bouche-sourire" d="M51 70q9 8 18 0" fill="none" stroke="#4A3B33" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<path class="lect-bouche-moue" visibility="hidden" d="M52 77q8-9 16 0" fill="none" stroke="#4A3B33" stroke-width="3.5" stroke-linecap="round"/>' +
       '<path d="M40 48q6-10 18-11" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".9"/>' +
       '</svg>';
   }

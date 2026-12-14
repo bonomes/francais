@@ -54,7 +54,8 @@
       installation: 'T\u00e9l\u00e9chargement de \u00ab\u00a0Le Lecteur\u00a0\u00bb\u2026',
       termine: 'T\u00e9l\u00e9chargement termin\u00e9',
       ouvrir: 'Ouvrir',
-      lecteur1: 'Salut\u00a0! Je suis Le Lecteur. Je peux ouvrir ce souvenir\u2026 et t\u2019aider \u00e0 le comprendre.',
+      lecteur1: 'Salut, gros merci de m\u2019avoir t\u00e9l\u00e9charg\u00e9. Je suis le Lecteur. On a besoin de mes humbles services\u00a0?',
+      lecteur2: 'Ah, je vois un fichier .mem sur cette page. Fastoche. Tu peux l\u2019ouvrir, maintenant.',
       plonger: 'Plonger'
     },
     en: {
@@ -66,7 +67,8 @@
       installation: 'Downloading \u201cThe Reader\u201d\u2026',
       termine: 'Download complete',
       ouvrir: 'Open',
-      lecteur1: 'Hi! I\u2019m The Reader. I can open this memory\u2026 and help you understand it.',
+      lecteur1: 'Hi, thanks a lot for downloading me. I\u2019m the Reader. Do you need my humble services?',
+      lecteur2: 'Ah, I see a .mem file on this page. Easy. You can open it now.',
       plonger: 'Dive in'
     },
     es: {
@@ -78,7 +80,6 @@
       installation: 'Descargando \u00abEl Lector\u00bb\u2026',
       termine: 'Descarga completada',
       ouvrir: 'Abrir',
-      lecteur1: '\u00a1Hola! Soy El Lector. Puedo abrir este recuerdo\u2026 y ayudarte a entenderlo.',
       plonger: 'Sumergirse'
     },
     it: {
@@ -90,7 +91,6 @@
       installation: 'Download di \u00abIl Lettore\u00bb in corso\u2026',
       termine: 'Download completato',
       ouvrir: 'Apri',
-      lecteur1: 'Ciao! Sono Il Lettore. Posso aprire questo ricordo\u2026 e aiutarti a capirlo.',
       plonger: 'Immergiti'
     },
     pt: {
@@ -102,7 +102,6 @@
       installation: 'Baixando \u00abO Leitor\u00bb\u2026',
       termine: 'Download conclu\u00eddo',
       ouvrir: 'Abrir',
-      lecteur1: 'Oi! Eu sou O Leitor. Posso abrir esta lembran\u00e7a\u2026 e ajudar voc\u00ea a entend\u00ea-la.',
       plonger: 'Mergulhar'
     },
     ca: {
@@ -114,7 +113,6 @@
       installation: 'S\u2019est\u00e0 baixant \u00abEl Lector\u00bb\u2026',
       termine: 'Baixada completada',
       ouvrir: 'Obre',
-      lecteur1: 'Hola! S\u00f3c El Lector. Puc obrir aquest record\u2026 i ajudar-te a entendre\u2019l.',
       plonger: 'Submergeix-te'
     },
     eo: {
@@ -126,7 +124,6 @@
       installation: 'El\u015dutado de \u00abLa Legilo\u00bb\u2026',
       termine: 'El\u015duto fini\u011dis',
       ouvrir: 'Malfermi',
-      lecteur1: 'Saluton! Mi estas La Legilo. Mi povas malfermi \u0109i tiun memora\u0135on\u2026 kaj helpi vin kompreni \u011din.',
       plonger: 'Plon\u011di'
     },
     zh: {
@@ -138,7 +135,6 @@
       installation: '\u6b63\u5728\u4e0b\u8f7d\u201c\u9605\u8bfb\u5668\u201d\u2026',
       termine: '\u4e0b\u8f7d\u5b8c\u6210',
       ouvrir: '\u6253\u5f00',
-      lecteur1: '\u4f60\u597d\uff01\u6211\u662f\u9605\u8bfb\u5668\u3002\u6211\u53ef\u4ee5\u6253\u5f00\u8fd9\u6bb5\u8bb0\u5fc6\u2026\u2026\u5e76\u5e2e\u4f60\u7406\u89e3\u5b83\u3002',
       plonger: '\u6f5c\u5165'
     },
     ja: {
@@ -150,7 +146,6 @@
       installation: '\u300c\u30ea\u30fc\u30c0\u30fc\u300d\u3092\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u4e2d\u2026',
       termine: '\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u5b8c\u4e86',
       ouvrir: '\u958b\u304f',
-      lecteur1: 'はじめまして！私は「リーダー」です。この記憶を開いて、理解するお手伝いもできますよ。',
       plonger: '\u98db\u3073\u8fbc\u3080'
     },
     ko: {
@@ -162,7 +157,6 @@
       installation: '\u201c\ub9ac\ub354\u201d \ub2e4\uc6b4\ub85c\ub4dc \uc911\u2026',
       termine: '\ub2e4\uc6b4\ub85c\ub4dc \uc644\ub8cc',
       ouvrir: '\uc5f4\uae30',
-      lecteur1: '\uc548\ub155\ud558\uc138\uc694! \uc800\ub294 \ub9ac\ub354\uc608\uc694. \uc774 \uae30\uc5b5\uc744 \uc5f4\uc5b4 \ub4dc\ub9b4 \uc218 \uc788\uace0\u2026 \uc774\ud574\ud558\ub294 \uac83\ub3c4 \ub3c4\uc640\ub4dc\ub9b4\uac8c\uc694.',
       plonger: '\ub6f0\uc5b4\ub4e4\uae30'
     },
     vi: {
@@ -174,7 +168,6 @@
       installation: '\u0110ang t\u1ea3i xu\u1ed1ng \u201cTr\u00ecnh \u0111\u1ecdc\u201d\u2026',
       termine: 'T\u1ea3i xu\u1ed1ng ho\u00e0n t\u1ea5t',
       ouvrir: 'M\u1edf',
-      lecteur1: 'Ch\u00e0o b\u1ea1n! M\u00ecnh l\u00e0 Tr\u00ecnh \u0111\u1ecdc. M\u00ecnh c\u00f3 th\u1ec3 m\u1edf k\u00fd \u1ee9c n\u00e0y\u2026 v\u00e0 gi\u00fap b\u1ea1n hi\u1ec3u n\u00f3.',
       plonger: 'L\u1eb7n v\u00e0o'
     },
     ht: {
@@ -186,7 +179,6 @@
       installation: 'Ap telechaje \u00ab Lekt\u00e8 a \u00bb\u2026',
       termine: 'Telechajman fini',
       ouvrir: 'Louvri',
-      lecteur1: 'Bonjou! Mwen se Lekt\u00e8 a. Mwen ka louvri souvni sa a\u2026 epi ede w konprann li.',
       plonger: 'Plonje'
     },
     tl: {
@@ -198,7 +190,6 @@
       installation: 'Dina-download ang \u201cTagabasa\u201d\u2026',
       termine: 'Tapos na ang pag-download',
       ouvrir: 'Buksan',
-      lecteur1: 'Hi! Ako ang Tagabasa. Mabubuksan ko ang alaalang ito\u2026 at matutulungan kitang maintindihan ito.',
       plonger: 'Sumisid'
     },
     id: {
@@ -210,7 +201,6 @@
       installation: 'Mengunduh \u201cSi Pembaca\u201d\u2026',
       termine: 'Unduhan selesai',
       ouvrir: 'Buka',
-      lecteur1: 'Hai! Aku Si Pembaca. Aku bisa membuka kenangan ini\u2026 dan membantumu memahaminya.',
       plonger: 'Menyelam'
     },
     nl: {
@@ -222,7 +212,6 @@
       installation: 'Bezig met downloaden van \u201cDe Lezer\u201d\u2026',
       termine: 'Download voltooid',
       ouvrir: 'Openen',
-      lecteur1: 'Hoi! Ik ben De Lezer. Ik kan deze herinnering openen\u2026 en je helpen begrijpen wat erin zit.',
       plonger: 'Duiken'
     },
     de: {
@@ -234,7 +223,6 @@
       installation: '\u201eDer Leser\u201c wird heruntergeladen\u2026',
       termine: 'Download abgeschlossen',
       ouvrir: '\u00d6ffnen',
-      lecteur1: 'Hallo! Ich bin Der Leser. Ich kann diese Erinnerung \u00f6ffnen\u2026 und dir helfen, sie zu verstehen.',
       plonger: 'Eintauchen'
     },
     fa: {
@@ -246,7 +234,6 @@
       installation: '\u062f\u0631 \u062d\u0627\u0644 \u062f\u0627\u0646\u0644\u0648\u062f \u00ab\u062e\u0648\u0627\u0646\u0646\u062f\u0647\u00bb\u2026',
       termine: '\u062f\u0627\u0646\u0644\u0648\u062f \u06a9\u0627\u0645\u0644 \u0634\u062f',
       ouvrir: '\u0628\u0627\u0632 \u06a9\u0631\u062f\u0646',
-      lecteur1: '\u0633\u0644\u0627\u0645! \u0645\u0646 \u062e\u0648\u0627\u0646\u0646\u062f\u0647\u200c\u0627\u0645. \u0645\u06cc\u200c\u062a\u0648\u0627\u0646\u0645 \u0627\u06cc\u0646 \u062e\u0627\u0637\u0631\u0647 \u0631\u0627 \u0628\u0627\u0632 \u06a9\u0646\u0645\u2026 \u0648 \u06a9\u0645\u06a9\u062a \u06a9\u0646\u0645 \u0622\u0646 \u0631\u0627 \u0628\u0641\u0647\u0645\u06cc.',
       plonger: '\u0634\u06cc\u0631\u062c\u0647'
     },
     sv: {
@@ -258,7 +245,6 @@
       installation: 'Laddar ner \u201dL\u00e4saren\u201d\u2026',
       termine: 'Nedladdningen \u00e4r klar',
       ouvrir: '\u00d6ppna',
-      lecteur1: 'Hej! Jag \u00e4r L\u00e4saren. Jag kan \u00f6ppna det h\u00e4r minnet\u2026 och hj\u00e4lpa dig att f\u00f6rst\u00e5 det.',
       plonger: 'Dyk in'
     },
     no: {
@@ -270,7 +256,6 @@
       installation: 'Laster ned \u00abLeseren\u00bb\u2026',
       termine: 'Nedlastingen er fullf\u00f8rt',
       ouvrir: '\u00c5pne',
-      lecteur1: 'Hei! Jeg er Leseren. Jeg kan \u00e5pne dette minnet\u2026 og hjelpe deg med \u00e5 forst\u00e5 det.',
       plonger: 'Dykk inn'
     },
     ru: {
@@ -282,7 +267,6 @@
       installation: '\u0421\u043a\u0430\u0447\u0438\u0432\u0430\u043d\u0438\u0435 \u00ab\u0427\u0438\u0442\u0430\u0442\u0435\u043b\u044f\u00bb\u2026',
       termine: '\u0417\u0430\u0433\u0440\u0443\u0437\u043a\u0430 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0430',
       ouvrir: '\u041e\u0442\u043a\u0440\u044b\u0442\u044c',
-      lecteur1: '\u041f\u0440\u0438\u0432\u0435\u0442! \u042f \u0427\u0438\u0442\u0430\u0442\u0435\u043b\u044c. \u042f \u043c\u043e\u0433\u0443 \u043e\u0442\u043a\u0440\u044b\u0442\u044c \u044d\u0442\u043e \u0432\u043e\u0441\u043f\u043e\u043c\u0438\u043d\u0430\u043d\u0438\u0435\u2026 \u0438 \u043f\u043e\u043c\u043e\u0447\u044c \u0442\u0435\u0431\u0435 \u0435\u0433\u043e \u043f\u043e\u043d\u044f\u0442\u044c.',
       plonger: '\u041f\u043e\u0433\u0440\u0443\u0437\u0438\u0442\u044c\u0441\u044f'
     }
   };
@@ -502,12 +486,19 @@
       zone.innerHTML =
         '<div class="lect-lecteur-bulle" role="status">' +
           '<p class="lect-lecteur-texte">' + echapper(T('lecteur1')) + '</p>' +
-          '<button type="button" class="lect-btn" id="lectPlonger">' + echapper(T('plonger')) + '</button>' +
+          '<p class="lect-lecteur-texte lect-lecteur-texte2" style="visibility:hidden">' + echapper(T('lecteur2')) + '</p>' +
+          '<button type="button" class="lect-btn lect-cache" id="lectPlonger">' + echapper(T('ouvrir')) + '</button>' +
         '</div>' +
         '<div class="lect-lecteur" aria-label="' + echapper(T('nomLecteur')) + '">' + htmlIcone(options, 'lect-lecteur-img') + '</div>';
       voile.appendChild(zone);
       planifier(function () { zone.classList.add('lect-lecteur-visible'); }, 40);
-      planifier(function () { const b = zone.querySelector('#lectPlonger'); if (b) b.focus(); }, 700);
+      // 🆕 (13-12-2026) Deux temps : il se présente, puis il voit le fichier .mem et invite à l'ouvrir (le bouton arrive avec la 2e phrase).
+      planifier(function () {
+        const p2 = zone.querySelector('.lect-lecteur-texte2');
+        const b = zone.querySelector('#lectPlonger');
+        if (p2) p2.style.visibility = 'visible';
+        if (b) { b.classList.remove('lect-cache'); b.focus(); }
+      }, 2800);
 
       zone.querySelector('#lectPlonger').addEventListener('click', function () {
         zone.querySelector('#lectPlonger').disabled = true;

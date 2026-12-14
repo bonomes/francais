@@ -937,3 +937,46 @@
   .mem-cpt-boutons { flex-direction: column-reverse; }
   .mem-cpt-boutons .lect-btn { width: 100%; }
 }
+
+
+/* ---------- 🆕 (14-12-2026) Commande de l'élève + recherche du Lecteur ---------- */
+/* Tant qu'il ne cherche pas, l'invitation n'est que le bouton (pas de bulle blanche autour). */
+.mem-invite:not(.mem-invite-charge) { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.mem-invite:not(.mem-invite-charge)::after { display: none; }
+.mem-invite.mem-invite-charge { pointer-events: auto; min-width: min(60vw, 220px); }
+.mem-cmd {
+  display: block;
+  pointer-events: auto;
+  cursor: pointer;
+  margin: 0;
+  padding: 10px 16px;
+  text-align: left;
+  border: 2px solid var(--brun-fonce, #4A3B33);
+  border-radius: 18px 18px 18px 6px;
+  background: var(--peche, #F0A98B);
+  box-shadow: 0 4px 0 0 var(--brun-fonce, #4A3B33), 3px 6px 14px var(--ombre, rgba(102, 80, 69, 0.18));
+  color: var(--brun-fonce, #4A3B33);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.3s ease;
+}
+.mem-cmd .mem-invite-texte { display: block; }
+.mem-cmd:hover { transform: translateY(-1px); }
+.mem-cmd:active, .mem-cmd.mem-cmd-envoye { transform: translateY(3px); box-shadow: 0 1px 0 0 var(--brun-fonce, #4A3B33); }
+.mem-cmd.mem-cmd-envoye { opacity: 0.7; pointer-events: none; }
+.mem-cmd:focus-visible { outline: 3px solid var(--brun-fonce, #4A3B33); outline-offset: 3px; }
+.mem-invite.mem-invite-charge .mem-cmd { display: none; }
+.mem-charge { display: none; }
+.mem-invite.mem-invite-charge .mem-charge { display: block; }
+.mem-charge-texte {
+  margin: 0 0 8px;
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.3;
+  color: var(--brun-fonce, #4A3B33);
+}
+.mem-barre { height: 12px; border: 2px solid var(--brun-fonce, #4A3B33); border-radius: 99px; overflow: hidden; background: #FFFFFF; box-sizing: border-box; }
+.mem-barre i { display: block; width: 0; height: 100%; background: var(--peche-fonce, #E08867); border-radius: 99px; }
+
+/* La feuille d'aide : plus d'étiquette « Le Lecteur traduit », on voit directement le résultat. */
+.mem-aide-titre { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mem-aide-fermer { margin-left: auto; }

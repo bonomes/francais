@@ -239,6 +239,10 @@
       aideCmd: 'Tu peux me dire ce que \u00e7a veut dire\u00a0?',
       aideCharge1: 'Hmm, une traduction\u2026 je dois avoir \u00e7a quelque part.',
       aideCharge2: 'Oh. \u00c7a marche.',
+      chat1: 'Qu\u2019est-ce que tu fais\u00a0? Arr\u00eate, \u00e7a chatouille\u00a0!',
+      chat2: 'H\u00e9\u00a0! Pas touche au Lecteur\u00a0!',
+      chat3: 'Je ne suis pas un bouton, tu sais. Enfin\u2026 un peu quand m\u00eame.',
+      chat4: 'Continue comme \u00e7a et je vais vraiment me vexer.',
       aideInviteTactile: 'Appuie sur moi si tu ne comprends pas quelque chose\u00a0!',
       aideInviteSouris: 'Clique sur moi si tu ne comprends pas quelque chose\u00a0!',
       aideTitre: 'Le Lecteur traduit',
@@ -287,6 +291,10 @@
       aideCmd: 'Can you tell me what this says?',
       aideCharge1: 'A translation\u2026 I must have one of those somewhere.',
       aideCharge2: 'Oh. That actually worked.',
+      chat1: 'What are you doing? Stop tickling me.',
+      chat2: 'Hey! Hands off the Reader!',
+      chat3: 'I\u2019m not a button, you know. Well\u2026 I am a little.',
+      chat4: 'Keep that up and I\u2019ll get really upset.',
       aideInviteTactile: 'Tap me if you don\u2019t understand something!',
       aideInviteSouris: 'Click me if you don\u2019t understand something!',
       aideTitre: 'The Reader translates',
@@ -2228,6 +2236,7 @@
     function direLecteur(texte) {
       return new Promise(function (resolve) {
         if (!lb) { resolve(); return; }
+        effacerChatouille();
         lb.querySelector('.mem-lb-texte').textContent = texte;
         lb.classList.remove('mem-lb-cachee');
         const btn = lb.querySelector('.mem-lb-fleche');
@@ -2313,6 +2322,7 @@
     }
     function lecteurQuestion(texte, libelle) {
       return new Promise(function (resolve) {
+        effacerChatouille();
         placerBulleLecteur();
         lb.classList.add('mem-lb-question');           // pas de flèche : c'est le bouton qui répond
         lb.querySelector('.mem-lb-texte').textContent = texte;
@@ -2658,7 +2668,11 @@
       if (retour && retour.focus) retour.focus({ preventScroll: true });
     }
     if (aide) {
-      lecteurEl.addEventListener('click', function () { ouvrirAide(); });
+      lecteurEl.addEventListener('click', function () {
+        // sans aide possible (fin de la mémoire, Lecteur inactif) : il se fait chatouiller
+        if (aideBloquee || lecteurEl.classList.contains('mem-lecteur-inactif')) { chatouiller(); return; }
+        ouvrirAide();
+      });
       aideFermerBtn.addEventListener('click', fermerAide);
       aide.querySelector('.mem-aide-voile').addEventListener('click', fermerAide);
       aideMotsEl.addEventListener('click', function (e) {
@@ -2670,6 +2684,56 @@
         const c = e.target.closest ? e.target.closest('.mem-case-pleine') : null;
         if (c) ouvrirAide(c.dataset.id);
       });
+    }
+
+    // 🆕 (14-12-2026) Le Lecteur chatouillé : quand on le touche alors qu'il n'a rien à offrir (hors de ses
+    // répliques, une fois l'aide fermée à clé), il proteste de plus en plus fort, puis fait la moue.
+    // Pas de réplique à chaque toucher : la suivante attend que la bulle précédente ait disparu.
+    let chatNiveau = 0;
+    let chatDernier = 0;
+    let chatBulle = false;
+    let chatMinuteur = null;
+    let chatCalme = null;
+    function sceneCalme() {
+      return !!lb && lb.classList.contains('mem-lb-cachee') && bulle.classList.contains('rbek-bulle-cachee') &&
+        !scene.querySelector('.mem-reponse') && !aideOuverte && !chargement;
+    }
+    function effacerChatouille() {
+      if (!lb || lb.dataset.chat !== '1') return;
+      lb.dataset.chat = '';
+      chatBulle = false;
+      clearTimeout(chatMinuteur);
+      lb.classList.remove('mem-lb-question');
+      lb.classList.add('mem-lb-cachee');
+    }
+    function calmerLecteur() {
+      chatNiveau = 0;
+      if (lecteurEl) lecteurEl.classList.remove('mem-lecteur-moue');
+    }
+    function chatouiller() {
+      if (!lecteurEl || arrete) return;
+      const maintenant = Date.now();
+      if (maintenant - chatDernier > 8000) calmerLecteur();
+      chatDernier = maintenant;
+      clearTimeout(chatCalme);
+      chatCalme = planifier(calmerLecteur, 8000);       // il se calme si on le laisse tranquille
+      lecteurReagit(chatNiveau >= 3 ? 'mem-lecteur-oups' : 'mem-lecteur-saut', 650);
+      if (chatBulle || chatNiveau >= 4 || !sceneCalme()) return;
+      const texte = T('chat' + (chatNiveau + 1));
+      if (!texte) return;
+      chatNiveau++;
+      if (chatNiveau === 4) lecteurEl.classList.add('mem-lecteur-moue');
+      placerBulleLecteur();
+      lb.classList.add('mem-lb-question');               // pas de flèche : la bulle s'efface seule
+      lb.querySelector('.mem-lb-texte').textContent = texte;
+      lb.dataset.chat = '1';
+      chatBulle = true;
+      lb.classList.remove('mem-lb-cachee');
+      chatMinuteur = planifier(function () {
+        if (lb.dataset.chat !== '1') return;
+        effacerChatouille();
+        planifier(function () { if (lb.dataset.chat !== '1') lb.classList.remove('mem-lb-question'); }, 350);
+      }, Math.min(4800, 1800 + texte.length * 55));
     }
 
     // 🆕 (14-12-2026) Commande de l'élève : un bouton près du Lecteur, formulé comme une vraie demande.

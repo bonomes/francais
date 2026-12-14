@@ -244,12 +244,29 @@
   font-size: 0.7rem; font-weight: 800; color: #FFFFFF; line-height: 1;
 }
 .mns-etape-faite { color: #6B5D54; }
+/* 🆕 (14-12-2026) Étape « alerte » (ex. « Anomalies sérieuses détectées ») : jamais une coche, qui laisserait croire à une étape réussie.
+   La puce devient un triangle d'avertissement orangé avec « ! », qui rebondit une fois ; la ligne tressaille et passe en orangé. */
+.mns-etape-alerte { color: #A8561C; font-weight: 700; animation: mnsTressaille 0.45s ease-in-out 1; }
+.mns-etape-alerte .mns-etape-puce {
+  border: 0; border-radius: 0; background: #E08A2E;
+  clip-path: polygon(50% 4%, 98% 94%, 2% 94%);
+  animation: mnsRebond 0.5s cubic-bezier(.3,1.6,.5,1) 1;
+}
+.mns-etape-alerte .mns-etape-puce::after {
+  content: '!'; position: absolute; inset: 0;
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 1px;
+  font-size: 0.78rem; font-weight: 900; color: #FFFFFF; line-height: 1;
+}
+@keyframes mnsRebond { 0% { transform: scale(0.3); } 100% { transform: scale(1); } }
+@keyframes mnsTressaille { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
 .mns-assemble-barre { transition: transform 0.6s ease; }
 .mns-carte-assemblage.lect-carte-termine .lect-titre { color: #3d7a3d; }
+.mns-carte-assemblage.lect-carte-termine.mns-termine-alerte .lect-titre { color: #A8561C; }
 @keyframes mnsTourne { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
   .mns-etape-encours .mns-etape-puce { animation: none; border-color: var(--peche-fonce, #E08867); }
   .mns-etape, .mns-assemble-barre { transition: opacity 0.2s ease; }
+  .mns-etape-alerte, .mns-etape-alerte .mns-etape-puce { animation: none; }
   .mns-reflexion-texte, .mns-reflexion-points i { animation: none; }
   .mns-reflexion-texte { -webkit-text-fill-color: currentColor; background: none; color: #6B5D54; }
 }

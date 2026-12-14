@@ -88,6 +88,7 @@
   const CLE_AUTORISATION = 'kebbek_autorisation_lecteur';   // 'oui' | 'non' — décor seulement
   const CLE_VISITE = 'kebbek_menu_visite_v2';               // ANCIEN drapeau (tutoriel terminé, menu complet d'office) : lu seulement pour migrer
   const CLE_ETAPE = 'kebbek_menu_etape';                    // 'autorise' (menu à une ligne) | 'complet'
+  const CLE_LIGNE_COMPTE = 'kebbek_menu_ligne_compte';       // '1' : la ligne de compte a déjà été offerte dans le menu à une ligne
   const ID_PREMIERE_MEMOIRE = 'm1';                         // même id que MEMOIRES dans memoires.html
   const LANGUES_DROITE_A_GAUCHE = ['fa'];
   const DUREE_ENCOURS = 1200;     // « Retirer » semble réfléchir avant d'échouer
@@ -128,6 +129,11 @@
       confTitre: 'Autorisation accordée',
       confTexte: 'Tu pourras retirer cette autorisation à tout moment dans les paramètres.',
       lecteurFin: 'Parfait\u00a0! Alors commen\u00e7ons \u00e0 te pr\u00e9parer pour le premier souvenir. En attendant, je continue \u00e0 r\u00e9fl\u00e9chir et \u00e0 \u0153uvrer en arri\u00e8re-plan.',
+      assemble2Titre: 'Le Lecteur prépare ton cours',
+      assemble2Fini: 'Cours prêt… ou presque',
+      assemble2Etapes: ['Création des leçons', 'Création des évaluations', 'Réglage de la gentillesse des corrections', 'Contenu complet des mémoires : trop volumineux'],
+      essai1: 'Bon. Le contenu complet des mémoires, ça va me prendre du temps. Je m’y mets en arrière-plan.',
+      essai2: 'En attendant, j’ai improvisé une petite première partie. Ce n’est pas une vraie mémoire : juste un essai, pour vérifier que tout marche avant de passer aux choses sérieuses.',
       analyse1: '\u00c7a fait BEAUCOUP de fichiers. J\u2019ai seulement analys\u00e9 les m\u00e9moires les plus simples, et c\u2019est un vrai chaos l\u00e0-dedans.',
       analyse2: 'Ouf, je n\u2019ai jamais vu \u00e7a. Je vais aller me chercher un caf\u00e9.',
       analyse3: 'Bon. La solution la plus simple que j\u2019ai trouv\u00e9e pour sauver Bek, c\u2019est de t\u2019enseigner le fran\u00e7ais de A \u00e0 Z.',
@@ -136,8 +142,8 @@
       compteOffreTexte: 'Un courriel suffit\u00a0: on t\u2019envoie un code, sans mot de passe.',
       compteOffreCreer: 'Cr\u00e9er un compte',
       compteOffrePlusTard: 'Plus tard',
-      compteOffreApres: 'Pas de probl\u00e8me. La ligne \u00ab Connexion / Cr\u00e9er un compte \u00bb reste dans le menu, pour quand tu voudras.',
-      annonce1: 'Te revoilà ! Pendant que nous faisions la première leçon, j’ai travaillé en arrière-plan, comme tu me l’as autorisé.',
+      compteOffreApres: 'Pas de problème. J’ajoute un bouton « Connexion / Créer un compte » au menu, pour quand tu voudras.',
+      annonce1: 'Te revoilà ! Pendant l’essai, j’ai travaillé en arrière-plan, comme tu me l’as autorisé.',
       annonce2: 'J’ai ajouté quelques parties au menu. J’ai même trouvé un professeur qui pourra nous aider avec le français… vu qu’on aura visiblement besoin d’aide.',
       annonceFin: 'Le menu est à toi. De rien.',
       ok: 'OK',
@@ -197,6 +203,11 @@
       confTitre: 'Permission granted',
       confTexte: 'You can withdraw this permission at any time in the settings.',
       lecteurFin: 'Perfect! Let’s get you ready for the first memory. In the meantime, I’ll keep thinking and working in the background.',
+      assemble2Titre: 'The Reader is preparing your course',
+      assemble2Fini: 'Course ready… almost',
+      assemble2Etapes: ['Creating lessons', 'Creating tests', 'Adjusting how kind the corrections are', 'Full content of every memory: too big'],
+      essai1: 'Right. Writing up every memory in full is going to take a while. I’ll work on it in the background.',
+      essai2: 'In the meantime, I improvised a little first part. It’s not a real memory, just a trial run, to make sure everything works before we get to the real thing.',
       analyse1: 'That’s a LOT of files. I’ve only gone through the simplest memories, and it’s total chaos in there.',
       analyse2: 'Whew, I’ve never seen anything like it. I’m going to get a coffee.',
       analyse3: 'Okay. The simplest way I can see to save Bek is to teach you French, from A to Z.',
@@ -205,8 +216,8 @@
       compteOffreTexte: 'Just an email: we\u2019ll send you a code, no password needed.',
       compteOffreCreer: 'Create an account',
       compteOffrePlusTard: 'Later',
-      compteOffreApres: 'No problem. The \u201cLog in / Create an account\u201d line stays in the menu for whenever you want.',
-      annonce1: 'You’re back! While we were doing the first lesson, I worked in the background, as you allowed me to.',
+      compteOffreApres: 'No problem. I’m adding a “Sign in / Create an account” button to the menu for whenever you’re ready.',
+      annonce1: 'You’re back! While we were doing the trial run, I worked in the background, as you allowed me to.',
       annonce2: 'I added a few parts to the menu. I even found a teacher who can help us with French… since we’ll obviously need the help.',
       annonceFin: 'The menu is yours. You’re welcome.',
       ok: 'OK',
@@ -1157,6 +1168,12 @@
   function ecrireEtape(etape) {
     try { localStorage.setItem(CLE_ETAPE, etape); } catch (e) {}
   }
+  function lireLigneCompte() {
+    try { return localStorage.getItem(CLE_LIGNE_COMPTE) === '1'; } catch (e) { return false; }
+  }
+  function ecrireLigneCompte() {
+    try { localStorage.setItem(CLE_LIGNE_COMPTE, '1'); } catch (e) {}
+  }
   function lireAutorisation() {
     try { return localStorage.getItem(CLE_AUTORISATION) === 'oui'; } catch (e) { return false; }
   }
@@ -1406,19 +1423,24 @@
     }
     // Écran d'assemblage : le Lecteur « réfléchit » (un état, pas une tâche : texte qui scintille, sans case), puis les tâches s'accomplissent une à une (comme une IA).
     // 🆕 (10-11-2026) La « Réflexion » n'est plus une ligne de la liste : c'est le 2e libellé de assembleEtapes, affiché seul d'abord, qui s'efface quand les tâches arrivent.
-    async function assembler() {
-      const toutes = T('assembleEtapes');
-      const reflexion = toutes[1];
-      const etapes = toutes.filter(function (e, i) { return i !== 1; });   // ouverture, organisation, assemblage
-      const DUREES = [1100, 1500, 1300];
+    // 🆕 (14-12-2026) assembler(def) sert deux fois : l'analyse des fichiers de Bek (par défaut) et la préparation du cours (assembler2).
+    // def : { titre, fini, etapes (clés du dico), reflexion (bool), alerte (index de l'étape qui se termine en ⚠ et non en ✓),
+    //         poses { index: pose }, poseFin, durees }
+    // Une étape « alerte » ne se coche pas : elle devient un triangle d'avertissement orangé (un problème n'est pas une étape réussie).
+    async function assembler(def) {
+      def = Object.assign({ titre: 'assembleTitre', fini: 'assembleFini', etapes: 'assembleEtapes', reflexion: true, alerte: 1,
+        poses: { 1: 'bek-conscience', 3: 'bek-tres-concentree' }, poseFin: 'bek-heureuse-ferme', durees: [1100, 1500, 1300] }, def || {});
+      const toutes = T(def.etapes);
+      const reflexion = def.reflexion ? toutes[1] : '';
+      const etapes = def.reflexion ? toutes.filter(function (e, i) { return i !== 1; }) : toutes.slice();   // ouverture, anomalies, solution, organisation
       const DUREE_REFLEXION = 1900;
       montrer('bek-concentree');
       const f = creerFenetre(
         '<div class="lect-lecteur mns-assemble-lecteur">' + iconeLecteur + '</div>' +
-        '<h2 class="lect-titre mns-assemble-titre" id="mnsAssTitre">' + echapper(T('assembleTitre')) + '</h2>' +
+        '<h2 class="lect-titre mns-assemble-titre" id="mnsAssTitre">' + echapper(T(def.titre)) + '</h2>' +
         '<div class="mns-corps">' +
-          '<p class="mns-reflexion"><span class="mns-reflexion-texte">' + echapper(reflexion) + '</span><span class="mns-reflexion-points" aria-hidden="true"><i></i><i></i><i></i></span></p>' +
-          '<ul class="mns-etapes">' + etapes.map(function (e) {
+          (def.reflexion ? '<p class="mns-reflexion"><span class="mns-reflexion-texte">' + echapper(reflexion) + '</span><span class="mns-reflexion-points" aria-hidden="true"><i></i><i></i><i></i></span></p>' : '') +
+          '<ul class="mns-etapes">' + etapes.map(function (e, i) {
             return '<li class="mns-etape"><span class="mns-etape-puce" aria-hidden="true"></span><span>' + echapper(e) + '</span></li>';
           }).join('') + '</ul>' +
         '</div>' +
@@ -1431,26 +1453,36 @@
       const barre = f.carte.querySelector('.mns-assemble-barre');
       const titre = f.carte.querySelector('.mns-assemble-titre');
       const pense = f.carte.querySelector('.mns-reflexion');
-      pense.classList.add('mns-reflexion-visible');
-      await attendre(DUREE_REFLEXION);                           // d'abord elle réfléchit…
-      pense.classList.remove('mns-reflexion-visible');
-      await attendre(350);                                       // …puis les tâches s'enchaînent
+      if (pense) {
+        pense.classList.add('mns-reflexion-visible');
+        await attendre(DUREE_REFLEXION);                         // d'abord elle réfléchit…
+        pense.classList.remove('mns-reflexion-visible');
+        await attendre(350);                                     // …puis les tâches s'enchaînent
+      } else {
+        await attendre(500);
+      }
       for (let i = 0; i < lis.length; i++) {
         lis[i].classList.add('mns-etape-visible', 'mns-etape-encours');
-        if (i === 1) montrer('bek-conscience');                 // « Anomalies sérieuses » : mains levées, yeux ronds
-        if (i === 3) montrer('bek-tres-concentree');            // « Organisation » : elle plisse le front
-        await attendre(DUREES[i % DUREES.length]);
+        if (def.poses[i]) montrer(def.poses[i]);
+        await attendre(def.durees[i % def.durees.length]);
         lis[i].classList.remove('mns-etape-encours');
-        lis[i].classList.add('mns-etape-faite');
+        lis[i].classList.add(i === def.alerte ? 'mns-etape-alerte' : 'mns-etape-faite');
         barre.style.transform = 'scaleX(' + ((i + 1) / lis.length) + ')';
       }
       await attendre(450);
-      titre.textContent = T('assembleFini');
+      titre.textContent = T(def.fini);
       f.carte.classList.add('lect-carte-termine');
-      montrer('bek-heureuse-ferme');
+      f.carte.classList.toggle('mns-termine-alerte', def.alerte === lis.length - 1);   // finit sur un ⚠ : le titre ne passe pas au vert
+      montrer(def.poseFin);
       await attendre(1100);
       f.fermer();
       await attendre(350);
+    }
+    // 🆕 (14-12-2026) La préparation du cours (après la seconde autorisation) : leçons, évaluations, corrections… puis un ⚠ :
+    // le contenu complet des mémoires est trop volumineux. C'est ce qui amène l'essai (m1), annoncé comme tel.
+    function assembler2() {
+      return assembler({ titre: 'assemble2Titre', fini: 'assemble2Fini', etapes: 'assemble2Etapes', reflexion: false, alerte: 3,
+        poses: { 0: 'bek-observe', 2: 'bek-heureuse-ferme', 3: 'bek-decue' }, poseFin: 'bek-observe', durees: [1000, 1000, 1100, 1500] });
     }
     // Demande d'autorisation : refuser ne mène nulle part (la seconde fenêtre n'offre que deux « Autoriser »).
     // poses : [fenêtre, Lecteur qui insiste, seconde fenêtre]
@@ -1521,10 +1553,17 @@
         try { callbacks.onPermission(true); } catch (e) { console.warn('onPermission a échoué.', e); }
       }
 
-      // 5. l'aperçu se replie ; Mémoires reste seule : le reste viendra après la première mémoire
-      montrer('bek-heureuse-ferme');
-      await lecteurDit(T('lecteurFin'), true);
+      // 5. la préparation du cours (leçons, évaluations…), qui bute sur le contenu complet : place à l'essai
       await lecteurMasque();
+      await assembler2();
+      montrer('bek-observe');
+      lecteurAffiche(T('essai1'));
+      await attendre(350);
+      await lecteurDit(T('essai1'), true);
+      montrer('bek-heureuse-ferme');
+      await lecteurDit(T('essai2'), true);
+      await lecteurMasque();
+      // 6. l'aperçu se replie ; Mémoires reste seule : le reste viendra après l'essai
       apercu.classList.remove('mns-apercu-visible');
       await attendre(450);
       apercu.classList.add('mns-off');
@@ -1544,19 +1583,28 @@
       await lecteurMasque();
       const choix = await fenetre({ pose: 'bek-heureuse-ferme', icone: ICONE_COMPTE, titre: T('compteOffreTitre'), texte: T('compteOffreTexte'),
         boutons: [{ label: T('compteOffrePlusTard'), clair: true, valeur: 'plus-tard' }, { label: T('compteOffreCreer'), valeur: 'creer' }] });
+      if (persister) ecrireLigneCompte();                 // la ligne reste dans le menu à une ligne aux visites suivantes
       if (choix === 'creer') {
         try { callbacks.onCreerCompte(); } catch (e) { console.warn('onCreerCompte a échoué.', e); }
         return;
       }
+      // « Plus tard » : la ligne « Connexion / Créer un compte » apparaît pour de vrai dans le menu, à l'endroit où elle sera ensuite
+      const ligne = bouton.compte;
+      montrer('bek-tendue');
+      if (ligne) { revelerLigne('compte'); ligne.classList.add('mns-actif'); }
       lecteurAffiche(T('compteOffreApres'));
       await attendre(350);
       await lecteurDit(T('compteOffreApres'), true);
+      if (ligne) ligne.classList.remove('mns-actif');
       await lecteurMasque();
     }
     // Menu à une ligne : Mémoires pulse, elle seule est active.
     function attendreMemoire() {
       bouton[ENTREES[0].id].classList.add('mns-actif');
-      activerMenu([ENTREES[0]]);
+      const visibles = [ENTREES[0]];
+      const entreeCompte = ENTREES.filter(function (e) { return e.id === 'compte'; })[0];
+      if (entreeCompte && lireLigneCompte()) { revelerLigne('compte'); visibles.push(entreeCompte); }   // ligne de compte déjà offerte
+      activerMenu(visibles);
     }
     // Retour après la première mémoire : le Lecteur annonce ses ajouts, le reste du menu apparaît.
     async function annonce() {
@@ -1570,6 +1618,7 @@
       // les nouvelles lignes arrivent, Bek est surprise
       montrer('bek-conscience');
       for (let k = 1; k < ENTREES.length; k++) {
+        if (!bouton[ENTREES[k].id].classList.contains('kbm-entree-cachee')) continue;   // déjà là (ex. la ligne de compte)
         revelerLigne(ENTREES[k].id);
         await attendre(220);
       }

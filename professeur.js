@@ -66,7 +66,7 @@
   ];
 
   // 🆕 Épreuves lisibles par le professeur : id (resultats_epreuves.epreuve_id) → titre affiché
-  const EPREUVES = { m1_epreuve: 'Première mémoire \u2014 L\u2019\u00e9preuve' };
+  const EPREUVES = { m1_epreuve: 'L\u2019essai du Lecteur \u2014 L\u2019\u00e9preuve' };
   const STATUTS = {
     ok: ['Correct', 'ok'], presque: ['Presque (accent ou apostrophe)', 'presque'], partiel: ['Partiel', 'presque'],
     non: ['Incorrect', 'non'], libre: ['R\u00e9ponse libre', 'libre'], passe: ['Pass\u00e9e', 'non']

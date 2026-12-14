@@ -980,3 +980,9 @@
 /* La feuille d'aide : plus d'étiquette « Le Lecteur traduit », on voit directement le résultat. */
 .mem-aide-titre { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .mem-aide-fermer { margin-left: auto; }
+
+/* ---------- 🆕 Le Lecteur chatouillé : il reste touchable quand il est inactif, et peut bouder ---------- */
+.mem-lecteur.mem-lecteur-inactif { pointer-events: auto; cursor: default; }
+.mem-lecteur.mem-lecteur-moue .lect-bouche-sourire { visibility: hidden; }
+.mem-lecteur.mem-lecteur-moue .lect-bouche-moue { visibility: visible; }
+.mem-lecteur.mem-lecteur-moue .lect-oeil { transform: translateY(1.5px); }

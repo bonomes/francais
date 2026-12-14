@@ -87,6 +87,10 @@ textarea { width: 100%; font-family: inherit; font-size: .92rem; border: 1.5px s
 .corps { margin-top: 8px; border-top: 1px dashed var(--peche); padding-top: 4px; }
 .ssTitre { margin: 14px 0 0; font-size: .95rem; color: var(--brun-clair); }
 :focus-visible { outline: 3px solid var(--peche-fonce); outline-offset: 2px; }
+.voix-rec { border: 1.5px solid var(--peche); border-radius: 14px; padding: 8px 10px; margin-top: 8px; background: #fff; }
+.voix-rec.revoir { border-style: dashed; background: #FFF3D6; }
+.voix-rec p { margin: 0 0 6px; font-weight: 700; } .voix-rec .actions .bouton { padding: 7px 12px; font-size: .82rem; }
+.bouton.choisi { background: var(--vert); box-shadow: 0 4px 0 0 var(--brun-fonce); color: #fff; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="progression.js"></script>
@@ -103,6 +107,55 @@ textarea { width: 100%; font-family: inherit; font-size: .92rem; border: 1.5px s
   const EPREUVES = { m1_epreuve: 'L’essai du Lecteur — L’épreuve' };
   let client = null, aCorriger = [], corrigees = [], eleves = [];
   let onglet = 'a_corriger', ouvertes = {}, filtreEleve = '', messages = {};
+  // Voix (14-12-2026) : enregistrements d'élèves envoyés à CE professeur (jamais dans l'entraide). Serveur : sql/20261214_enregistrements_voix.sql
+  let voix = [], consents = [], msgVoix = '', sonEnCours = null;
+  const PHRASES = { 'je-mange-un-sandwich': 'Je mange un sandwich.', 'je-mange-une-poutine': 'Je mange une poutine.', 'je-regarde-la-poutine': 'Je regarde la poutine.', 'jaime-la-poutine': 'J’aime la poutine.', 'jaime-manger-un-sandwich': 'J’aime manger un sandwich.' };
+  const MEMOIRES = { m1: 'L’essai du Lecteur' };
+  const VERDICTS = [['tres_bon', 'Très bon'], ['bon', 'Bon'], ['passable', 'Passable'], ['a_revoir', 'À revoir']];
+  function vueVoix() {
+    const parEleve = {};
+    voix.forEach(function (v) { (parEleve[v.eleve_id] = parEleve[v.eleve_id] || { prenom: v.prenom, liste: [] }).liste.push(v); });
+    const ids = Object.keys(parEleve);
+    let h = '<section class="carte"><h2>Voix à vérifier</h2><p class="discret">Très bon et bon : l’enregistrement est supprimé aussitôt. Passable et à revoir : il est gardé jusqu’au prochain cours ; clôture-le après avoir travaillé dessus, ce qui déverrouille l’élève. Suppression automatique après 30 jours.</p>' +
+      (msgVoix ? '<p class="msg err" role="status">' + echapper(msgVoix) + '</p>' : '') +
+      (ids.length ? ids.map(function (id) {
+        const e = parEleve[id];
+        return '<p class="ssTitre">' + echapper(e.prenom || 'Sans prénom') + ' · ' + echapper(MEMOIRES[e.liste[0].memoire_id] || e.liste[0].memoire_id) + '</p>' + e.liste.map(function (v) {
+          const reste = v.verdict === 'passable' || v.verdict === 'a_revoir';
+          return '<div class="voix-rec' + (reste ? ' revoir' : '') + '"><p>' + echapper(PHRASES[v.phrase_id] || v.phrase_id) + ' <span class="fiche-meta">· ' + Math.round(v.duree_ms / 100) / 10 + ' s</span></p><div class="actions">' +
+            '<button type="button" class="bouton bouton-clair" data-x="ecouter" data-id="' + v.id + '">Écouter</button>' +
+            VERDICTS.map(function (o) { return '<button type="button" class="bouton' + (v.verdict === o[0] ? ' choisi' : ' bouton-clair') + '" data-x="classer" data-v="' + o[0] + '" data-id="' + v.id + '">' + o[1] + '</button>'; }).join('') +
+            (reste ? '<button type="button" class="bouton bouton-clair" data-x="clore" data-id="' + v.id + '">Clôturer (supprimer)</button>' : '') + '</div></div>';
+        }).join('');
+      }).join('') : '<p class="discret vide">Aucun enregistrement à vérifier.</p>') + '</section>';
+    h += '<section class="carte"><h2>Consentement des parents</h2><p class="discret">Un élève ne peut envoyer sa voix qu’après la réception du document d’autorisation signé. Retirer l’autorisation supprime aussitôt ses enregistrements.</p>' +
+      (consents.length ? consents.map(function (c) {
+        return '<div class="fiche"><p class="fiche-nom">' + echapper(c.prenom || 'Sans prénom') + '</p><p class="fiche-meta">' + (c.consentement ? 'Autorisation reçue' : 'Pas d’autorisation') + '</p><div class="actions"><button type="button" class="bouton' + (c.consentement ? ' bouton-clair' : '') + '" data-x="consentement" data-id="' + c.eleve_id + '" data-v="' + (c.consentement ? '0' : '1') + '">' + (c.consentement ? 'Retirer l’autorisation' : 'J’ai reçu le document signé') + '</button></div></div>';
+      }).join('') : '<p class="discret vide">Aucun élève abonné.</p>') + '</section>';
+    return h;
+  }
+  async function agirVoix(b) {
+    const x = b.dataset.x, id = b.dataset.id; msgVoix = '';
+    try {
+      if (x === 'ecouter') {
+        const r = await client.rpc('lire_audio_enregistrement', { p_id: id });
+        if (r.error || !r.data || !r.data.ok) { msgVoix = 'Cet enregistrement n’est plus disponible.'; await chargerVoix(); rendre(); return; }
+        if (sonEnCours) { try { sonEnCours.pause(); } catch (e) {} }
+        const bin = atob(r.data.audio), oct = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) oct[i] = bin.charCodeAt(i);
+        sonEnCours = new Audio(URL.createObjectURL(new Blob([oct], { type: r.data.mime || 'audio/webm' }))); sonEnCours.play().catch(function () { msgVoix = 'La lecture a été bloquée par le navigateur. Réessaie.'; rendre(); });
+        return;
+      }
+      let r;
+      if (x === 'classer') r = await client.rpc('classer_enregistrement', { p_id: id, p_verdict: b.dataset.v });
+      else if (x === 'clore') r = await client.rpc('clore_enregistrement', { p_id: id });
+      else if (x === 'consentement') r = await client.rpc('definir_consentement_voix', { p_eleve_id: id, p_consentement: b.dataset.v === '1' });
+      if (r && (r.error || !r.data || r.data.ok === false)) msgVoix = 'Impossible pour l’instant. Réessaie un peu plus tard.';
+    } catch (e) { msgVoix = 'Impossible pour l’instant. Réessaie un peu plus tard.'; }
+    await chargerVoix(); rendre();
+  }
+  async function chargerVoix() {
+    try { const a = await client.rpc('lire_enregistrements_enseignant'), c = await client.rpc('lire_consentements_voix'); voix = !a.error && Array.isArray(a.data) ? a.data : []; consents = !c.error && Array.isArray(c.data) ? c.data : []; } catch (e) { voix = []; consents = []; }
+  }
 
   function echapper(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function date(iso) { try { return new Date(iso).toLocaleDateString('fr-CA', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } }
@@ -193,7 +246,7 @@ textarea { width: 100%; font-family: inherit; font-size: .92rem; border: 1.5px s
     const miens = aCorriger.filter(function (d) { return d.a_moi; }), entraide = aCorriger.filter(function (d) { return !d.a_moi; });
     const libres = entraide.filter(function (d) { return !d.prise_par_prenom && !d.prise_par_moi; });
     let h = '<h1>Évaluations</h1><div class="resume" aria-label="Vue d’ensemble"><div><b>' + miens.length + '</b><span>de mes élèves à corriger</span></div><div><b>' + libres.length + '</b><span>en entraide, disponibles</span></div><div><b>' + corrigees.length + '</b><span>corrigées</span></div></div>' +
-      '<div class="onglets" role="tablist" aria-label="Vues">' + [['a_corriger', 'À corriger', aCorriger.filter(function (d) { return d.a_moi || d.prise_par_moi || (!d.prise_par_prenom); }).length], ['corrigees', 'Corrigées', 0], ['par_eleve', 'Par élève', 0]].map(function (o) {
+      '<div class="onglets" role="tablist" aria-label="Vues">' + [['a_corriger', 'À corriger', aCorriger.filter(function (d) { return d.a_moi || d.prise_par_moi || (!d.prise_par_prenom); }).length], ['corrigees', 'Corrigées', 0], ['par_eleve', 'Par élève', 0], ['voix', 'Voix', voix.filter(function (v) { return !v.verdict; }).length]].map(function (o) {
         return '<button type="button" role="tab" class="onglet" data-onglet="' + o[0] + '" aria-selected="' + (onglet === o[0]) + '">' + o[1] + (o[2] ? '<span class="nb">' + o[2] + '</span>' : '') + '</button>';
       }).join('') + '</div><div role="tabpanel">';
     if (onglet === 'a_corriger') {
@@ -202,7 +255,8 @@ textarea { width: 100%; font-family: inherit; font-size: .92rem; border: 1.5px s
         (entraide.length ? entraide.map(function (d) { return fiche(d, 'a_corriger'); }).join('') : '<p class="discret vide">Aucune demande en commun pour l’instant.</p>') + '</section>';
     } else if (onglet === 'corrigees') {
       h += '<section class="carte"><h2>Corrigées</h2>' + (corrigees.length ? corrigees.map(function (d) { return fiche(d, 'corrigees'); }).join('') : '<p class="discret vide">Aucune évaluation corrigée pour l’instant.</p>') + '</section>';
-    } else h += vueParEleve();
+    } else if (onglet === 'voix') h += vueVoix();
+    else h += vueParEleve();
     h += '</div>';
     racine.innerHTML = h;
   }
@@ -237,6 +291,7 @@ textarea { width: 100%; font-family: inherit; font-size: .92rem; border: 1.5px s
   }
   racine.addEventListener('click', function (e) {
     const o = e.target.closest('.onglet'); if (o) { onglet = o.dataset.onglet; rendre(); return; }
+    const vx = e.target.closest('button[data-x]'); if (vx) { agirVoix(vx); return; }
     const b = e.target.closest('button[data-a]'); if (b) agir(b);
   });
   function noter(e) {
@@ -255,7 +310,7 @@ textarea { width: 100%; font-family: inherit; font-size: .92rem; border: 1.5px s
     let prof = null; try { prof = prog ? await prog.essayerModeProfesseur() : null; } catch (e) {}
     client = prog ? prog.client : null;
     if (!prof || !client) { racine.innerHTML = '<h1>Évaluations</h1><section class="carte"><p class="discret vide">Cette page est réservée aux professeurs. Connecte-toi avec ton compte professeur.</p><div class="actions"><a class="bouton" href="index.html">Retour</a></div></section>'; return; }
-    await charger(); rendre();
+    await charger(); await chargerVoix(); rendre();
   }
   lancer();
 })();

@@ -2,7 +2,8 @@
    (intro en 5 bulles, séparées par « \n » dans le dictionnaire) ; Bek fait l'actrice ; les fragments sont des « scènes ». Textes réécrits en fr et en ;
    les 18 autres langues retombent sur l'anglais pour les clés modifiées (intro, c_ordre, fin, finSuite, intro2-6, fin2-6, c_rep, c_certif1), en attendant leur traduction. */
 /* ==================================================================
-   sequence-m1.js — la PREMIÈRE MÉMOIRE du parcours (02-11-2026).
+   sequence-m1.js — « L'ESSAI DU LECTEUR » (m1) : la préparation avant la vraie première mémoire (créé le 02-11-2026 comme « première mémoire » ;
+   ce n'est plus une mémoire, voir la refonte du 13-12-2026 ci-dessus). L'id technique reste « m1 ».
 
    Ce que Bek « se rappelle » : elle mange un sandwich, puis une poutine.
    Ce que l'élève apprend (dans cet ordre de priorité) :
@@ -22,8 +23,10 @@
    Après chaque notion, une petite carte « Savais-tu ? » (culture).
 
    Le Lecteur commente : indices, remarques sarcastiques, piques.
-   Bek réagit avec subtilité : à la poutine, son enthousiasme est très bas
+   Bek joue la comédie (« actrice ») : le Lecteur ne sait rien d'elle et ne juge que son jeu. À la poutine, son enthousiasme reste bas
    (un indice pour plus tard — le système Bravo ; rien n'est expliqué ici).
+   🆕 (14-12-2026) Hésitation : après ~25 s sans geste dans un exercice guidé (jamais dans l'épreuve), le Lecteur glisse une pique (quipHesite, 2 fois au plus ;
+   options.delaiHesite pour les essais).
 
    VOIX : audio/fr/<voix>_<id>_<version>.mp3 (ou .wav), ex. bek_je_01.mp3  s'il existe (enregistrements de Raphaël, à venir),
    sinon la synthèse vocale du navigateur. Ids : les mots (je, mange, un, une,

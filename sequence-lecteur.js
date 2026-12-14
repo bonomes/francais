@@ -80,7 +80,9 @@
       installation: 'Descargando \u00abEl Lector\u00bb\u2026',
       termine: 'Descarga completada',
       ouvrir: 'Abrir',
-      plonger: 'Sumergirse'
+      plonger: 'Sumergirse',
+      lecteur1: '¡Hola! Mil gracias por descargarme. Soy el Lector. ¿Tienes algún trabajito para mí?',
+      lecteur2: 'Ah, veo un archivo .mem en esta página. Pan comido. Ya puedes abrirlo.'
     },
     it: {
       commentaire: 'Che cos\u2019\u00e8? Un file?',
@@ -91,7 +93,9 @@
       installation: 'Download di \u00abIl Lettore\u00bb in corso\u2026',
       termine: 'Download completato',
       ouvrir: 'Apri',
-      plonger: 'Immergiti'
+      plonger: 'Immergiti',
+      lecteur1: 'Ciao! Grazie mille per avermi scaricato. Sono il Lettore. Hai un lavoretto per me?',
+      lecteur2: 'Ah, vedo un file .mem in questa pagina. Facilissimo. Ora puoi aprirlo.'
     },
     pt: {
       commentaire: 'O que \u00e9 isso? Um arquivo?',
@@ -102,7 +106,9 @@
       installation: 'Baixando \u00abO Leitor\u00bb\u2026',
       termine: 'Download conclu\u00eddo',
       ouvrir: 'Abrir',
-      plonger: 'Mergulhar'
+      plonger: 'Mergulhar',
+      lecteur1: 'Oi! Valeu mesmo por me baixar. Eu sou o Leitor. Tem algum servicinho pra mim?',
+      lecteur2: 'Ah, estou vendo um arquivo .mem nesta página. Moleza. Pode abrir agora.'
     },
     ca: {
       commentaire: 'Qu\u00e8 \u00e9s aix\u00f2? Un fitxer?',
@@ -113,7 +119,9 @@
       installation: 'S\u2019est\u00e0 baixant \u00abEl Lector\u00bb\u2026',
       termine: 'Baixada completada',
       ouvrir: 'Obre',
-      plonger: 'Submergeix-te'
+      plonger: 'Submergeix-te',
+      lecteur1: 'Hola! Moltes gràcies per descarregar-me. Sóc el Lector. Tens alguna feineta per a mi?',
+      lecteur2: 'Ah, veig un fitxer .mem en aquesta pàgina. Això està fet. Ja el pots obrir.'
     },
     eo: {
       commentaire: 'Kio tio estas? Dosiero?',
@@ -124,7 +132,9 @@
       installation: 'El\u015dutado de \u00abLa Legilo\u00bb\u2026',
       termine: 'El\u015duto fini\u011dis',
       ouvrir: 'Malfermi',
-      plonger: 'Plon\u011di'
+      plonger: 'Plon\u011di',
+      lecteur1: 'Saluton! Dankegon, ke vi elŝutis min. Mi estas la Legilo. Ĉu vi havas taskon por mi?',
+      lecteur2: 'Ha, mi vidas dosieron .mem en ĉi tiu paĝo. Facilege. Vi povas malfermi ĝin nun.'
     },
     zh: {
       commentaire: '\u8fd9\u662f\u4ec0\u4e48\uff1f\u662f\u4e00\u4e2a\u6587\u4ef6\u5417\uff1f',
@@ -135,7 +145,9 @@
       installation: '\u6b63\u5728\u4e0b\u8f7d\u201c\u9605\u8bfb\u5668\u201d\u2026',
       termine: '\u4e0b\u8f7d\u5b8c\u6210',
       ouvrir: '\u6253\u5f00',
-      plonger: '\u6f5c\u5165'
+      plonger: '\u6f5c\u5165',
+      lecteur1: '嗨，超级感谢你下载了我！我是阅读器。有什么活儿要交给我吗？',
+      lecteur2: '哦，这个页面上有个 .mem 文件。小菜一碟。你现在可以打开它了。'
     },
     ja: {
       commentaire: '\u3053\u308c\u3001\u4f55\uff1f\u30d5\u30a1\u30a4\u30eb\uff1f',
@@ -146,7 +158,9 @@
       installation: '\u300c\u30ea\u30fc\u30c0\u30fc\u300d\u3092\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u4e2d\u2026',
       termine: '\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u5b8c\u4e86',
       ouvrir: '\u958b\u304f',
-      plonger: '\u98db\u3073\u8fbc\u3080'
+      plonger: '\u98db\u3073\u8fbc\u3080',
+      lecteur1: 'どうも、ダウンロードしてくれて本当にありがとうございます！私はリーダーです。何かお仕事はありますか？',
+      lecteur2: 'おっ、このページに .mem ファイルがありますね。楽勝です。さあ、開いてみてください。'
     },
     ko: {
       commentaire: '\uc774\uac8c \ubb50\uc9c0? \ud30c\uc77c\uc778\uac00?',
@@ -157,7 +171,9 @@
       installation: '\u201c\ub9ac\ub354\u201d \ub2e4\uc6b4\ub85c\ub4dc \uc911\u2026',
       termine: '\ub2e4\uc6b4\ub85c\ub4dc \uc644\ub8cc',
       ouvrir: '\uc5f4\uae30',
-      plonger: '\ub6f0\uc5b4\ub4e4\uae30'
+      plonger: '\ub6f0\uc5b4\ub4e4\uae30',
+      lecteur1: '안녕하세요! 저를 다운로드해 주셔서 정말 고마워요. 저는 리더예요. 맡기실 일이 있나요?',
+      lecteur2: '아, 이 페이지에 .mem 파일이 보이네요. 식은 죽 먹기죠. 이제 열어 보세요.'
     },
     vi: {
       commentaire: 'C\u00e1i g\u00ec v\u1eady? M\u1ed9t t\u1ec7p \u00e0?',
@@ -168,7 +184,9 @@
       installation: '\u0110ang t\u1ea3i xu\u1ed1ng \u201cTr\u00ecnh \u0111\u1ecdc\u201d\u2026',
       termine: 'T\u1ea3i xu\u1ed1ng ho\u00e0n t\u1ea5t',
       ouvrir: 'M\u1edf',
-      plonger: 'L\u1eb7n v\u00e0o'
+      plonger: 'L\u1eb7n v\u00e0o',
+      lecteur1: 'Chào bạn! Cảm ơn bạn nhiều vì đã tải mình về. Mình là Trình đọc. Có việc gì cần mình giúp không?',
+      lecteur2: 'À, mình thấy một tệp .mem trên trang này. Dễ ợt. Giờ bạn mở nó ra được rồi.'
     },
     ht: {
       commentaire: 'Kisa sa ye? Yon fichye?',
@@ -179,7 +197,9 @@
       installation: 'Ap telechaje \u00ab Lekt\u00e8 a \u00bb\u2026',
       termine: 'Telechajman fini',
       ouvrir: 'Louvri',
-      plonger: 'Plonje'
+      plonger: 'Plonje',
+      lecteur1: 'Bonjou! Mèsi anpil paske ou telechaje m. Mwen se Lektè a. Èske ou gen yon ti travay pou mwen?',
+      lecteur2: 'Ah, mwen wè yon dosye .mem sou paj sa a. Se fasil. Ou ka louvri l kounye a.'
     },
     tl: {
       commentaire: 'Ano \u2019yon? Isang file?',
@@ -190,7 +210,9 @@
       installation: 'Dina-download ang \u201cTagabasa\u201d\u2026',
       termine: 'Tapos na ang pag-download',
       ouvrir: 'Buksan',
-      plonger: 'Sumisid'
+      plonger: 'Sumisid',
+      lecteur1: 'Hi! Maraming salamat sa pag-download sa akin. Ako ang Tagabasa. May ipapagawa ka ba sa akin?',
+      lecteur2: 'Ah, may nakita akong .mem file sa page na ito. Madali lang. Puwede mo na itong buksan.'
     },
     id: {
       commentaire: 'Apa itu? Sebuah berkas?',
@@ -201,7 +223,9 @@
       installation: 'Mengunduh \u201cSi Pembaca\u201d\u2026',
       termine: 'Unduhan selesai',
       ouvrir: 'Buka',
-      plonger: 'Menyelam'
+      plonger: 'Menyelam',
+      lecteur1: 'Hai! Makasih banyak sudah mengunduh aku. Aku si Pembaca. Ada yang bisa kubantu?',
+      lecteur2: 'Oh, aku lihat ada berkas .mem di halaman ini. Gampang. Sekarang kamu boleh membukanya.'
     },
     nl: {
       commentaire: 'Wat is dat? Een bestand?',
@@ -212,7 +236,9 @@
       installation: 'Bezig met downloaden van \u201cDe Lezer\u201d\u2026',
       termine: 'Download voltooid',
       ouvrir: 'Openen',
-      plonger: 'Duiken'
+      plonger: 'Duiken',
+      lecteur1: 'Hoi! Hartstikke bedankt dat je me hebt gedownload. Ik ben de Lezer. Heb je een klusje voor me?',
+      lecteur2: 'Ah, ik zie een .mem-bestand op deze pagina. Een fluitje van een cent. Je kunt het nu openen.'
     },
     de: {
       commentaire: 'Was ist das? Eine Datei?',
@@ -223,7 +249,9 @@
       installation: '\u201eDer Leser\u201c wird heruntergeladen\u2026',
       termine: 'Download abgeschlossen',
       ouvrir: '\u00d6ffnen',
-      plonger: 'Eintauchen'
+      plonger: 'Eintauchen',
+      lecteur1: 'Hallo! Vielen Dank, dass du mich heruntergeladen hast. Ich bin der Leser. Gibt’s was für mich zu tun?',
+      lecteur2: 'Ah, ich sehe eine .mem-Datei auf dieser Seite. Kinderspiel. Du kannst sie jetzt öffnen.'
     },
     fa: {
       commentaire: '\u0627\u06cc\u0646 \u0686\u06cc\u0647\u061f \u06cc\u06a9 \u0641\u0627\u06cc\u0644\u061f',
@@ -234,7 +262,9 @@
       installation: '\u062f\u0631 \u062d\u0627\u0644 \u062f\u0627\u0646\u0644\u0648\u062f \u00ab\u062e\u0648\u0627\u0646\u0646\u062f\u0647\u00bb\u2026',
       termine: '\u062f\u0627\u0646\u0644\u0648\u062f \u06a9\u0627\u0645\u0644 \u0634\u062f',
       ouvrir: '\u0628\u0627\u0632 \u06a9\u0631\u062f\u0646',
-      plonger: '\u0634\u06cc\u0631\u062c\u0647'
+      plonger: '\u0634\u06cc\u0631\u062c\u0647',
+      lecteur1: 'سلام! خیلی ممنون که دانلودم کردی. من «خواننده» هستم. کاری هست که از دستم بربیاد؟',
+      lecteur2: 'آها، یه فایل .mem توی این صفحه می‌بینم. کار آسونیه. الان می‌تونی بازش کنی.'
     },
     sv: {
       commentaire: 'Vad \u00e4r det h\u00e4r? En fil?',
@@ -245,7 +275,9 @@
       installation: 'Laddar ner \u201dL\u00e4saren\u201d\u2026',
       termine: 'Nedladdningen \u00e4r klar',
       ouvrir: '\u00d6ppna',
-      plonger: 'Dyk in'
+      plonger: 'Dyk in',
+      lecteur1: 'Hej! Tack så mycket för att du laddade ner mig. Jag är Läsaren. Har du något jobb åt mig?',
+      lecteur2: 'Aha, jag ser en .mem-fil på den här sidan. Lätt som en plätt. Du kan öppna den nu.'
     },
     no: {
       commentaire: 'Hva er dette? En fil?',
@@ -256,7 +288,9 @@
       installation: 'Laster ned \u00abLeseren\u00bb\u2026',
       termine: 'Nedlastingen er fullf\u00f8rt',
       ouvrir: '\u00c5pne',
-      plonger: 'Dykk inn'
+      plonger: 'Dykk inn',
+      lecteur1: 'Hei! Tusen takk for at du lastet meg ned. Jeg er Leseren. Har du noe jobb til meg?',
+      lecteur2: 'Å, jeg ser en .mem-fil på denne siden. Enkelt som bare det. Du kan åpne den nå.'
     },
     ru: {
       commentaire: '\u0427\u0442\u043e \u044d\u0442\u043e? \u0424\u0430\u0439\u043b?',
@@ -267,7 +301,9 @@
       installation: '\u0421\u043a\u0430\u0447\u0438\u0432\u0430\u043d\u0438\u0435 \u00ab\u0427\u0438\u0442\u0430\u0442\u0435\u043b\u044f\u00bb\u2026',
       termine: '\u0417\u0430\u0433\u0440\u0443\u0437\u043a\u0430 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0430',
       ouvrir: '\u041e\u0442\u043a\u0440\u044b\u0442\u044c',
-      plonger: '\u041f\u043e\u0433\u0440\u0443\u0437\u0438\u0442\u044c\u0441\u044f'
+      plonger: '\u041f\u043e\u0433\u0440\u0443\u0437\u0438\u0442\u044c\u0441\u044f',
+      lecteur1: 'Привет! Огромное спасибо, что скачали меня. Я — Читатель. Найдётся для меня работёнка?',
+      lecteur2: 'О, я вижу на этой странице файл .mem. Проще простого. Теперь его можно открыть.'
     }
   };
 

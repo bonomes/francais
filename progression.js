@@ -1007,6 +1007,48 @@
     return promesse;
   }
 
+  // 🆕 (14-12-2026) VOIX : l'élève s'enregistre dans son navigateur (rien n'est envoyé). Un élève abonné, dont le parent a signé le consentement, peut ENVOYER ses enregistrements à son professeur (une seule mémoire « à vérifier » à la fois).
+  //   lireEnregistrementsVoix() → { ok, abonne, consentement, enregistrements: [{ memoire_id, phrase_id, duree_ms, verdict, a_audio }], verrou: null | memoire_id }
+  //   envoyerEnregistrementVoix(memoireId, phraseId, blob, dureeMs) → { ok, raison: 'invite'|'pas_abonne'|'expire'|'pas_de_consentement'|'verrou'|'invalide'|'erreur', memoire_id? }
+  //   retirerConsentementVoix() → { ok } : supprime aussitôt tous les enregistrements envoyés. Serveur : sql/20261214_enregistrements_voix.sql. Ne lève jamais.
+  function blobVersBase64(blob) {
+    return new Promise(function (resoudre, rejeter) {
+      const r = new FileReader();
+      r.onload = function () { const t = String(r.result || ''); resoudre(t.slice(t.indexOf(',') + 1)); };
+      r.onerror = function () { rejeter(r.error || new Error('lecture')); };
+      r.readAsDataURL(blob);
+    });
+  }
+  const VOIX_VIDE = { ok: false, abonne: false, consentement: false, enregistrements: [], verrou: null };
+  async function lireEnregistrementsVoix() {
+    if (!sessionActuelle || !profilActifId || !clientSupabase) return VOIX_VIDE;
+    try {
+      const { data, error } = await clientSupabase.rpc('lire_enregistrements_eleve', { p_eleve_id: profilActifId });
+      if (error || !data || data.ok === false) return VOIX_VIDE;
+      return data;
+    } catch (e) { return VOIX_VIDE; }
+  }
+  async function envoyerEnregistrementVoix(memoireId, phraseId, blob, dureeMs) {
+    if (!sessionActuelle || !profilActifId || !clientSupabase) return { ok: false, raison: 'invite' };
+    try {
+      const audio = await blobVersBase64(blob);
+      const { data, error } = await clientSupabase.rpc('envoyer_enregistrement_voix', {
+        p_eleve_id: profilActifId, p_memoire_id: memoireId, p_phrase_id: phraseId,
+        p_mime: String(blob.type || 'audio/webm').split(';')[0], p_duree_ms: Math.round(dureeMs), p_audio: audio
+      });
+      if (error || !data) { console.warn('progression.js : envoyerEnregistrementVoix refusé.', error); return { ok: false, raison: 'erreur' }; }
+      return data;
+    } catch (e) { console.warn('progression.js : envoyerEnregistrementVoix a échoué.', e); return { ok: false, raison: 'erreur' }; }
+  }
+  async function retirerConsentementVoix() {
+    if (!sessionActuelle || !profilActifId || !clientSupabase) return { ok: false, raison: 'invite' };
+    try {
+      const { data, error } = await clientSupabase.rpc('retirer_consentement_voix', { p_eleve_id: profilActifId });
+      if (error || !data) return { ok: false, raison: 'erreur' };
+      return data;
+    } catch (e) { return { ok: false, raison: 'erreur' }; }
+  }
+
   window.KebBekProgression = {
     initSession,
     definirClient,
@@ -1032,6 +1074,9 @@
     definirAccordEntraide,
     enregistrerAbandonEpreuve,
     envoyerSignalement,
+    lireEnregistrementsVoix,
+    envoyerEnregistrementVoix,
+    retirerConsentementVoix,
     enregistrerPositionLecon,
     lirePositionLecon,
     effacerPositionLecon,

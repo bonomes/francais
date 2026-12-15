@@ -35,8 +35,8 @@ window.KebBekMemoiresTextes = {
       verrouille: "Termina el recuerdo anterior para abrir este.", preparation: "Este recuerdo todavía está en preparación ✏️", avec: "Con", mystere: "Alguien misterioso",
       programme: "Fragmentos y vocabulario", rappel: "Para repasar:", legende: "m. = masculino · f. = femenino", repeter: "Repetir", recupere: "recuperado", titrePage: "Recuerdos", retour: "Volver", fermer: "Cerrar", etatVerrouille: "bloqueada", etatTermine: "terminada" },
     m: { m1: {
-      titre: "The Reader’s trial run", teaser: "A first lesson… sort of.",
-      resume: "The Reader has never taught French, so this is a trial run. Bek plays the actress and, scene by scene, you pick up your first French sentences: what you eat, what you watch, what you like. A final test lets you show what stuck.",
+      titre: "El ensayo del Lector", teaser: "Una primera clase… o casi.",
+      resume: "El Lector nunca ha enseñado francés, así que hace un ensayo. Bek hace de actriz y, escena tras escena, vas descubriendo tus primeras frases: decir lo que comes, lo que miras, lo que te gusta. Al final, una prueba te deja demostrar lo que has aprendido.",
       notions: ["El orden de la frase", "Masculino y femenino", "Un/une y le/la", "Los verbos en -er con «je»", "J’aime + infinitivo"],
       fragments: {
         f1: { titre: "Como", notions: ["El orden de la frase: sujeto, verbo, objeto", "Un nombre es masculino (un) o femenino (une)", "Con «je», un verbo en -er termina en -e"] },
@@ -51,8 +51,8 @@ window.KebBekMemoiresTextes = {
       verrouille: "Completa il ricordo precedente per aprire questo.", preparation: "Questo ricordo è ancora in preparazione ✏️", avec: "Con", mystere: "Qualcuno di misterioso",
       programme: "Frammenti e vocabolario", rappel: "Per ripassare:", legende: "m. = maschile · f. = femminile", repeter: "Ripeti", recupere: "recuperato", titrePage: "Ricordi", retour: "Indietro", fermer: "Chiudi", etatVerrouille: "bloccata", etatTermine: "completata" },
     m: { m1: {
-      titre: "The Reader’s trial run", teaser: "A first lesson… sort of.",
-      resume: "The Reader has never taught French, so this is a trial run. Bek plays the actress and, scene by scene, you pick up your first French sentences: what you eat, what you watch, what you like. A final test lets you show what stuck.",
+      titre: "La prova del Lettore", teaser: "Una prima lezione… o quasi.",
+      resume: "Il Lettore non ha mai insegnato francese, quindi fa una prova. Bek interpreta l’attrice e, scena dopo scena, scopri le tue prime frasi: dire che cosa mangi, che cosa guardi, che cosa ti piace. Alla fine, una verifica ti permette di mostrare che cosa ti è rimasto.",
       notions: ["L’ordine della frase", "Maschile e femminile", "Un/une e le/la", "I verbi in -er con «je»", "J’aime + infinito"],
       fragments: {
         f1: { titre: "Mangio", notions: ["L’ordine della frase: soggetto, verbo, oggetto", "Un nome è maschile (un) o femminile (une)", "Con «je», un verbo in -er finisce in -e"] },
@@ -67,8 +67,8 @@ window.KebBekMemoiresTextes = {
       verrouille: "Termine a lembrança anterior para abrir esta.", preparation: "Esta lembrança ainda está em preparação ✏️", avec: "Com", mystere: "Alguém misterioso",
       programme: "Fragmentos e vocabulário", rappel: "Para revisar:", legende: "m. = masculino · f. = feminino", repeter: "Repetir", recupere: "recuperado", titrePage: "Lembranças", retour: "Voltar", fermer: "Fechar", etatVerrouille: "bloqueada", etatTermine: "concluída" },
     m: { m1: {
-      titre: "The Reader’s trial run", teaser: "A first lesson… sort of.",
-      resume: "The Reader has never taught French, so this is a trial run. Bek plays the actress and, scene by scene, you pick up your first French sentences: what you eat, what you watch, what you like. A final test lets you show what stuck.",
+      titre: "O ensaio do Leitor", teaser: "Uma primeira aula… ou quase.",
+      resume: "O Leitor nunca ensinou francês, então ele faz um teste. A Bek faz o papel de atriz e, cena após cena, você vai descobrindo suas primeiras frases: dizer o que você come, o que você assiste, do que você gosta. No final, uma prova deixa você mostrar o que ficou na cabeça.",
       notions: ["A ordem da frase", "Masculino e feminino", "Un/une e le/la", "Os verbos em -er com «je»", "J’aime + infinitivo"],
       fragments: {
         f1: { titre: "Eu como", notions: ["A ordem da frase: sujeito, verbo, objeto", "Um substantivo é masculino (un) ou feminino (une)", "Com «je», um verbo em -er termina em -e"] },
@@ -83,8 +83,8 @@ window.KebBekMemoiresTextes = {
       verrouille: "Acaba el record anterior per obrir aquest.", preparation: "Aquest record encara està en preparació ✏️", avec: "Amb", mystere: "Algú misteriós",
       programme: "Fragments i vocabulari", rappel: "Per repassar:", legende: "m. = masculí · f. = femení", repeter: "Repetir", recupere: "recuperat", titrePage: "Records", retour: "Enrere", fermer: "Tanca", etatVerrouille: "bloquejada", etatTermine: "acabada" },
     m: { m1: {
-      titre: "The Reader’s trial run", teaser: "A first lesson… sort of.",
-      resume: "The Reader has never taught French, so this is a trial run. Bek plays the actress and, scene by scene, you pick up your first French sentences: what you eat, what you watch, what you like. A final test lets you show what stuck.",
+      titre: "L’assaig del Lector", teaser: "Una primera classe… o gairebé.",
+      resume: "El Lector mai no ha ensenyat francès, així que fa un assaig. La Bek fa d’actriu i, escena rere escena, vas descobrint les teves primeres frases: dir què menges, què mires, què t’agrada. Al final, una prova et deixa mostrar què t’ha quedat.",
       notions: ["L’ordre de la frase", "Masculí i femení", "Un/une i le/la", "Els verbs en -er amb «je»", "J’aime + infinitiu"],
       fragments: {
         f1: { titre: "Menjo", notions: ["L’ordre de la frase: subjecte, verb, objecte", "Un nom és masculí (un) o femení (une)", "Amb «je», un verb en -er acaba en -e"] },
@@ -99,8 +99,8 @@ window.KebBekMemoiresTextes = {
       verrouille: "Finu la antaŭan memoraĵon por malfermi ĉi tiun.", preparation: "Ĉi tiu memoraĵo ankoraŭ estas preparata ✏️", avec: "Kun", mystere: "Iu mistera",
       programme: "Fragmentoj kaj vortprovizo", rappel: "Por ripeti:", legende: "m. = vira genro · f. = ina genro", repeter: "Ripeti", recupere: "retrovita", titrePage: "Memoraĵoj", retour: "Reen", fermer: "Fermi", etatVerrouille: "ŝlosita", etatTermine: "finita" },
     m: { m1: {
-      titre: "The Reader’s trial run", teaser: "A first lesson… sort of.",
-      resume: "The Reader has never taught French, so this is a trial run. Bek plays the actress and, scene by scene, you pick up your first French sentences: what you eat, what you watch, what you like. A final test lets you show what stuck.",
+      titre: "La provo de la Legilo", teaser: "Unua leciono… preskaŭ.",
+      resume: "La Legilo neniam instruis la francan, tial li faras provon. Bek aktoras, kaj scenon post sceno vi retrovas viajn unuajn frazojn: diri, kion vi manĝas, kion vi rigardas, kion vi ŝatas. Fine, testo lasas vin montri, kion vi memoris.",
       notions: ["La ordo de la frazo", "Vira kaj ina genro", "Un/une kaj le/la", "La verboj je -er kun «je»", "J’aime + infinitivo"],
       fragments: {
         f1: { titre: "Mi manĝas", notions: ["La ordo de la frazo: subjekto, verbo, objekto", "Substantivo estas vira (un) aŭ ina (une)", "Kun «je», verbo je -er finiĝas per -e"] },
@@ -115,8 +115,8 @@ window.KebBekMemoiresTextes = {
       verrouille: "先完成上一段记忆，才能打开这一段。", preparation: "这段记忆还在准备中 ✏️", avec: "和", mystere: "一位神秘的人",
       programme: "片段与词汇", rappel: "复习：", legende: "m. = 阳性 · f. = 阴性", repeter: "再练一遍", recupere: "已找回", titrePage: "记忆", retour: "返回", fermer: "关闭", etatVerrouille: "已锁定", etatTermine: "已完成" },
     m: { m1: {
-      titre: "The Reader’s trial run", teaser: "A first lesson… sort of.",
-      resume: "The Reader has never taught French, so this is a trial run. Bek plays the actress and, scene by scene, you pick up your first French sentences: what you eat, what you watch, what you like. A final test lets you show what stuck.",
+      titre: "阅读器的试运行", teaser: "第一堂课……差不多。",
+      resume: "阅读器从没教过法语，所以先做一次试运行。Bek 来演戏，一场接一场，你会学会最初的几个句子：说自己吃什么、看什么、喜欢什么。最后有一场测验，让你展示自己记住了多少。",
       notions: ["句子的语序", "阳性和阴性", "Un/une 和 le/la", "以 «je» 为主语的 -er 动词", "J’aime + 动词原形"],
       fragments: {
         f1: { titre: "我吃", notions: ["句子的语序：主语、动词、宾语", "名词分阳性（un）和阴性（une）", "主语是 «je» 时，-er 动词以 -e 结尾"] },
@@ -131,8 +131,8 @@ window.KebBekMemoiresTextes = {
       verrouille: "前の記憶を終えると、この記憶が開きます。", preparation: "この記憶はまだ準備中です ✏️", avec: "登場：", mystere: "謎の人物",
       programme: "かけらと語彙", rappel: "復習：", legende: "m. = 男性名詞 · f. = 女性名詞", repeter: "もう一度やる", recupere: "取り戻した", titrePage: "記憶", retour: "戻る", fermer: "閉じる", etatVerrouille: "ロック中", etatTermine: "完了" },
     m: { m1: {
-      titre: "The Reader’s trial run", teaser: "A first lesson… sort of.",
-      resume: "The Reader has never taught French, so this is a trial run. Bek plays the actress and, scene by scene, you pick up your first French sentences: what you eat, what you watch, what you like. A final test lets you show what stuck.",
+      titre: "リーダーのお試し", teaser: "最初のレッスン……のようなもの。",
+      resume: "リーダーはフランス語を教えたことがないので、まずはお試しです。Bekが女優を演じ、場面ごとに、最初の文を身につけていきます。食べるもの、見るもの、好きなものを言えるように。最後のテストで、覚えたことを見せましょう。",
       notions: ["文の順序", "男性と女性", "Un/une と le/la", "«je» といっしょに使う -er 動詞", "J’aime + 動詞の原形"],
       fragments: {
         f1: { titre: "食べる", notions: ["文の順序：主語、動詞、目的語", "名詞は男性（un）か女性（une）", "«je» のとき、-er 動詞は -e で終わる"] },
@@ -147,8 +147,8 @@ window.KebBekMemoiresTextes = {
       verrouille: "이 기억을 열려면 앞의 기억을 먼저 끝내세요.", preparation: "이 기억은 아직 준비 중이에요 ✏️", avec: "함께", mystere: "수수께끼의 누군가",
       programme: "조각과 어휘", rappel: "복습:", legende: "m. = 남성 · f. = 여성", repeter: "다시 하기", recupere: "되찾음", titrePage: "기억", retour: "뒤로", fermer: "닫기", etatVerrouille: "잠김", etatTermine: "완료" },
     m: { m1: {
-      titre: "The Reader’s trial run", teaser: "A first lesson… sort of.",
-      resume: "The Reader has never taught French, so this is a trial run. Bek plays the actress and, scene by scene, you pick up your first French sentences: what you eat, what you watch, what you like. A final test lets you show what stuck.",
+      titre: "리더의 시험 운행", teaser: "첫 수업… 이라고 해야 할까요.",
+      resume: "리더는 프랑스어를 가르쳐 본 적이 없어서, 먼저 시험 운행을 해요. Bek이 배우를 맡고, 장면마다 첫 문장들을 익혀요. 무엇을 먹는지, 무엇을 보는지, 무엇을 좋아하는지 말하는 거예요. 마지막에는 테스트로 기억한 것을 보여 줄 수 있어요.",
       notions: ["문장의 순서", "남성과 여성", "Un/une와 le/la", "«je»와 함께 쓰는 -er 동사", "J’aime + 동사원형"],
       fragments: {
         f1: { titre: "먹어요", notions: ["문장의 순서: 주어, 동사, 목적어", "명사는 남성(un) 또는 여성(une)이에요", "«je» 뒤에서 -er 동사는 -e로 끝나요"] },
@@ -163,8 +163,8 @@ window.KebBekMemoiresTextes = {
       verrouille: "Hoàn thành ký ức trước để mở ký ức này.", preparation: "Ký ức này vẫn đang được chuẩn bị ✏️", avec: "Cùng với", mystere: "Một người bí ẩn",
       programme: "Các mảnh và từ vựng", rappel: "Để ôn lại:", legende: "m. = giống đực · f. = giống cái", repeter: "Làm lại", recupere: "đã tìm lại", titrePage: "Ký ức", retour: "Quay lại", fermer: "Đóng", etatVerrouille: "bị khóa", etatTermine: "đã hoàn thành" },
     m: { m1: {
-      titre: "The Reader’s trial run", teaser: "A first lesson… sort of.",
-      resume: "The Reader has never taught French, so this is a trial run. Bek plays the actress and, scene by scene, you pick up your first French sentences: what you eat, what you watch, what you like. A final test lets you show what stuck.",
+      titre: "Buổi chạy thử của Trình đọc", teaser: "Một bài học đầu tiên… gần như vậy.",
+      resume: "Trình đọc chưa từng dạy tiếng Pháp, nên đây là một buổi chạy thử. Bek đóng vai diễn viên và, qua từng cảnh, bạn học những câu đầu tiên: nói mình ăn gì, xem gì, thích gì. Cuối cùng, một bài kiểm tra giúp bạn cho thấy mình đã nhớ được những gì.",
       notions: ["Thứ tự trong câu", "Giống đực và giống cái", "Un/une và le/la", "Động từ -er với «je»", "J’aime + động từ nguyên mẫu"],
       fragments: {
         f1: { titre: "Tôi ăn", notions: ["Thứ tự trong câu: chủ ngữ, động từ, tân ngữ", "Danh từ là giống đực (un) hoặc giống cái (une)", "Với «je», động từ -er kết thúc bằng -e"] },
@@ -179,8 +179,8 @@ window.KebBekMemoiresTextes = {
       verrouille: "Fini souvni anvan an pou louvri sa a.", preparation: "Souvni sa a poko pare ✏️", avec: "Avèk", mystere: "Yon moun mistè",
       programme: "Moso ak vokabilè", rappel: "Pou revize:", legende: "m. = maskilen · f. = feminen", repeter: "Repete", recupere: "jwenn ankò", titrePage: "Souvni", retour: "Tounen", fermer: "Fèmen", etatVerrouille: "vérouye", etatTermine: "fini" },
     m: { m1: {
-      titre: "The Reader’s trial run", teaser: "A first lesson… sort of.",
-      resume: "The Reader has never taught French, so this is a trial run. Bek plays the actress and, scene by scene, you pick up your first French sentences: what you eat, what you watch, what you like. A final test lets you show what stuck.",
+      titre: "Esè Lektè a", teaser: "Yon premye leson… prèske.",
+      resume: "Lektè a pa janm anseye fransè, kidonk li fè yon esè. Bek jwe wòl aktris la epi, sèn apre sèn, ou dekouvri premye fraz ou yo: di sa w ap manje, sa w ap gade, sa w renmen. Alafen, yon tès kite w montre sa ki rete nan tèt ou.",
       notions: ["Lòd fraz la", "Maskilen ak feminen", "Un/une ak le/la", "Vèb an -er ak «je»", "J’aime + enfinitif"],
       fragments: {
         f1: { titre: "M manje", notions: ["Lòd fraz la: sijè, vèb, konplè", "Yon non se maskilen (un) oswa feminen (une)", "Ak «je», yon vèb an -er fini ak -e"] },
@@ -195,8 +195,8 @@ window.KebBekMemoiresTextes = {
       verrouille: "Tapusin muna ang nakaraang alaala para mabuksan ito.", preparation: "Inihahanda pa ang alaalang ito ✏️", avec: "Kasama si", mystere: "Isang misteryosong tao",
       programme: "Mga piraso at bokabularyo", rappel: "Para sa pagrerepaso:", legende: "m. = panlalaki · f. = pambabae", repeter: "Ulitin", recupere: "nabawi na", titrePage: "Mga alaala", retour: "Bumalik", fermer: "Isara", etatVerrouille: "naka-lock", etatTermine: "tapos na" },
     m: { m1: {
-      titre: "The Reader’s trial run", teaser: "A first lesson… sort of.",
-      resume: "The Reader has never taught French, so this is a trial run. Bek plays the actress and, scene by scene, you pick up your first French sentences: what you eat, what you watch, what you like. A final test lets you show what stuck.",
+      titre: "Ang Pagsubok ng Tagabasa", teaser: "Unang aralin… halos.",
+      resume: "Hindi pa nakapagturo ng French ang Tagabasa, kaya pagsubok muna ito. Si Bek ang gaganap bilang aktres at, eksena kada eksena, matututunan mo ang mga una mong pangungusap: kung ano ang kinakain mo, tinitingnan mo, at gusto mo. Sa dulo, may pagsusulit para ipakita mo kung ano ang natatandaan mo.",
       notions: ["Ang pagkakasunod-sunod ng pangungusap", "Panlalaki at pambabae", "Un/une at le/la", "Ang mga pandiwang -er kasama ang «je»", "J’aime + pawatas"],
       fragments: {
         f1: { titre: "Kumakain ako", notions: ["Ang pagkakasunod-sunod: paksa, pandiwa, layon", "Ang pangngalan ay panlalaki (un) o pambabae (une)", "Kapag «je» ang paksa, nagtatapos sa -e ang pandiwang -er"] },
@@ -211,8 +211,8 @@ window.KebBekMemoiresTextes = {
       verrouille: "Selesaikan kenangan sebelumnya untuk membuka yang ini.", preparation: "Kenangan ini masih disiapkan ✏️", avec: "Bersama", mystere: "Seseorang yang misterius",
       programme: "Kepingan dan kosakata", rappel: "Untuk mengulang:", legende: "m. = maskulin · f. = feminin", repeter: "Ulangi", recupere: "ditemukan kembali", titrePage: "Kenangan", retour: "Kembali", fermer: "Tutup", etatVerrouille: "terkunci", etatTermine: "selesai" },
     m: { m1: {
-      titre: "The Reader’s trial run", teaser: "A first lesson… sort of.",
-      resume: "The Reader has never taught French, so this is a trial run. Bek plays the actress and, scene by scene, you pick up your first French sentences: what you eat, what you watch, what you like. A final test lets you show what stuck.",
+      titre: "Uji Coba si Pembaca", teaser: "Pelajaran pertama… hampir.",
+      resume: "Pembaca belum pernah mengajar bahasa Prancis, jadi ini sebuah uji coba. Bek berperan sebagai aktris dan, adegan demi adegan, kamu menemukan kalimat-kalimat pertamamu: mengatakan apa yang kamu makan, kamu lihat, dan kamu suka. Di akhir, sebuah ujian memberimu kesempatan menunjukkan apa yang kamu ingat.",
       notions: ["Urutan kalimat", "Maskulin dan feminin", "Un/une dan le/la", "Kata kerja -er dengan «je»", "J’aime + infinitif"],
       fragments: {
         f1: { titre: "Aku makan", notions: ["Urutan kalimat: subjek, kata kerja, objek", "Kata benda itu maskulin (un) atau feminin (une)", "Dengan «je», kata kerja -er berakhir dengan -e"] },
@@ -227,8 +227,8 @@ window.KebBekMemoiresTextes = {
       verrouille: "Rond de vorige herinnering af om deze te openen.", preparation: "Deze herinnering is nog in voorbereiding ✏️", avec: "Met", mystere: "Iemand mysterieus",
       programme: "Fragmenten en woordenschat", rappel: "Om te herhalen:", legende: "m. = mannelijk · f. = vrouwelijk", repeter: "Herhalen", recupere: "teruggevonden", titrePage: "Herinneringen", retour: "Terug", fermer: "Sluiten", etatVerrouille: "vergrendeld", etatTermine: "voltooid" },
     m: { m1: {
-      titre: "The Reader’s trial run", teaser: "A first lesson… sort of.",
-      resume: "The Reader has never taught French, so this is a trial run. Bek plays the actress and, scene by scene, you pick up your first French sentences: what you eat, what you watch, what you like. A final test lets you show what stuck.",
+      titre: "De proefrun van de Lezer", teaser: "Een eerste les… zo ongeveer.",
+      resume: "De Lezer heeft nog nooit Frans gegeven, dus doet hij een proefrun. Bek speelt de actrice en scène na scène leer je je eerste zinnen: zeggen wat je eet, wat je bekijkt, wat je lekker vindt. Aan het eind laat een toets je zien wat er is blijven hangen.",
       notions: ["De volgorde van de zin", "Mannelijk en vrouwelijk", "Un/une en le/la", "Werkwoorden op -er met «je»", "J’aime + infinitief"],
       fragments: {
         f1: { titre: "Ik eet", notions: ["De volgorde van de zin: onderwerp, werkwoord, lijdend voorwerp", "Een zelfstandig naamwoord is mannelijk (un) of vrouwelijk (une)", "Met «je» eindigt een werkwoord op -er op -e"] },
@@ -243,8 +243,8 @@ window.KebBekMemoiresTextes = {
       verrouille: "Schließe die vorherige Erinnerung ab, um diese zu öffnen.", preparation: "Diese Erinnerung ist noch in Vorbereitung ✏️", avec: "Mit", mystere: "Jemand Geheimnisvolles",
       programme: "Fragmente und Wortschatz", rappel: "Zum Wiederholen:", legende: "m. = maskulin · f. = feminin", repeter: "Wiederholen", recupere: "wiedergefunden", titrePage: "Erinnerungen", retour: "Zurück", fermer: "Schließen", etatVerrouille: "gesperrt", etatTermine: "abgeschlossen" },
     m: { m1: {
-      titre: "The Reader’s trial run", teaser: "A first lesson… sort of.",
-      resume: "The Reader has never taught French, so this is a trial run. Bek plays the actress and, scene by scene, you pick up your first French sentences: what you eat, what you watch, what you like. A final test lets you show what stuck.",
+      titre: "Der Testlauf des Lesers", teaser: "Eine erste Lektion … fast.",
+      resume: "Der Leser hat noch nie Französisch unterrichtet, also macht er einen Testlauf. Bek spielt die Schauspielerin, und Szene für Szene lernst du deine ersten Sätze: sagen, was du isst, was du anschaust, was du magst. Am Ende kannst du in einem Test zeigen, was hängen geblieben ist.",
       notions: ["Die Satzstellung", "Maskulin und feminin", "Un/une und le/la", "Verben auf -er mit «je»", "J’aime + Infinitiv"],
       fragments: {
         f1: { titre: "Ich esse", notions: ["Die Satzstellung: Subjekt, Verb, Objekt", "Ein Nomen ist maskulin (un) oder feminin (une)", "Mit «je» endet ein Verb auf -er auf -e"] },
@@ -259,8 +259,8 @@ window.KebBekMemoiresTextes = {
       verrouille: "برای باز کردن این خاطره، اول خاطرهٔ قبلی را تمام کن.", preparation: "این خاطره هنوز در حال آماده\u200cسازی است ✏️", avec: "همراه", mystere: "یک نفر مرموز",
       programme: "قطعه\u200cها و واژگان", rappel: "برای مرور:", legende: "m. = مذکر · f. = مؤنث", repeter: "تکرار", recupere: "پیدا شد", titrePage: "خاطره\u200cها", retour: "بازگشت", fermer: "بستن", etatVerrouille: "قفل‌شده", etatTermine: "تمام‌شده" },
     m: { m1: {
-      titre: "The Reader’s trial run", teaser: "A first lesson… sort of.",
-      resume: "The Reader has never taught French, so this is a trial run. Bek plays the actress and, scene by scene, you pick up your first French sentences: what you eat, what you watch, what you like. A final test lets you show what stuck.",
+      titre: "آزمایش خواننده", teaser: "اولین درس… تقریباً.",
+      resume: "خواننده تا حالا فرانسوی درس نداده، برای همین یه آزمایش می‌کنه. Bek نقش بازیگر رو بازی می‌کنه و صحنه به صحنه، اولین جمله‌هات رو یاد می‌گیری: اینکه بگی چی می‌خوری، به چی نگاه می‌کنی، چی دوست داری. آخرش هم یه آزمون بهت اجازه می‌ده نشون بدی چی یادت مونده.",
       notions: ["ترتیب کلمات در جمله", "مذکر و مؤنث", "Un/une و le/la", "فعل\u200cهای -er با «je»", "J’aime + مصدر"],
       fragments: {
         f1: { titre: "من می\u200cخورم", notions: ["ترتیب کلمات: نهاد، فعل، مفعول", "اسم یا مذکر است (un) یا مؤنث (une)", "با «je»، فعل -er به -e ختم می\u200cشود"] },
@@ -275,8 +275,8 @@ window.KebBekMemoiresTextes = {
       verrouille: "Avsluta det förra minnet för att öppna det här.", preparation: "Det här minnet är fortfarande under förberedelse ✏️", avec: "Med", mystere: "Någon mystisk",
       programme: "Fragment och ordförråd", rappel: "För repetition:", legende: "m. = maskulinum · f. = femininum", repeter: "Upprepa", recupere: "återfunnet", titrePage: "Minnen", retour: "Tillbaka", fermer: "Stäng", etatVerrouille: "låst", etatTermine: "avklarad" },
     m: { m1: {
-      titre: "The Reader’s trial run", teaser: "A first lesson… sort of.",
-      resume: "The Reader has never taught French, so this is a trial run. Bek plays the actress and, scene by scene, you pick up your first French sentences: what you eat, what you watch, what you like. A final test lets you show what stuck.",
+      titre: "Läsarens provkörning", teaser: "En första lektion… nästan.",
+      resume: "Läsaren har aldrig undervisat i franska, så det här är en provkörning. Bek spelar skådespelerskan och scen för scen lär du dig dina första meningar: att säga vad du äter, vad du tittar på och vad du gillar. Till sist låter ett prov dig visa vad som fastnat.",
       notions: ["Meningens ordföljd", "Maskulinum och femininum", "Un/une och le/la", "Verb på -er med «je»", "J’aime + infinitiv"],
       fragments: {
         f1: { titre: "Jag äter", notions: ["Ordföljden: subjekt, verb, objekt", "Ett substantiv är maskulint (un) eller feminint (une)", "Med «je» slutar ett verb på -er på -e"] },
@@ -291,8 +291,8 @@ window.KebBekMemoiresTextes = {
       verrouille: "Fullfør det forrige minnet for å åpne dette.", preparation: "Dette minnet er fortsatt under forberedelse ✏️", avec: "Med", mystere: "Noen mystisk",
       programme: "Fragmenter og ordforråd", rappel: "For repetisjon:", legende: "m. = maskulin · f. = feminin", repeter: "Gjenta", recupere: "gjenfunnet", titrePage: "Minner", retour: "Tilbake", fermer: "Lukk", etatVerrouille: "låst", etatTermine: "fullført" },
     m: { m1: {
-      titre: "The Reader’s trial run", teaser: "A first lesson… sort of.",
-      resume: "The Reader has never taught French, so this is a trial run. Bek plays the actress and, scene by scene, you pick up your first French sentences: what you eat, what you watch, what you like. A final test lets you show what stuck.",
+      titre: "Leserens prøvekjøring", teaser: "En første leksjon… nesten.",
+      resume: "Leseren har aldri undervist i fransk, så dette er en prøvekjøring. Bek spiller skuespillerinnen, og scene for scene lærer du de første setningene dine: å si hva du spiser, hva du ser på og hva du liker. Til slutt lar en prøve deg vise hva som festet seg.",
       notions: ["Rekkefølgen i setningen", "Maskulin og feminin", "Un/une og le/la", "Verb på -er med «je»", "J’aime + infinitiv"],
       fragments: {
         f1: { titre: "Jeg spiser", notions: ["Rekkefølgen: subjekt, verb, objekt", "Et substantiv er maskulint (un) eller feminint (une)", "Med «je» ender et verb på -er på -e"] },
@@ -307,8 +307,8 @@ window.KebBekMemoiresTextes = {
       verrouille: "Закончи предыдущее воспоминание, чтобы открыть это.", preparation: "Это воспоминание ещё готовится ✏️", avec: "С", mystere: "Кто-то таинственный",
       programme: "Фрагменты и словарь", rappel: "Для повторения:", legende: "m. = мужской род · f. = женский род", repeter: "Повторить", recupere: "найден", titrePage: "Воспоминания", retour: "Назад", fermer: "Закрыть", etatVerrouille: "закрыто", etatTermine: "пройдено" },
     m: { m1: {
-      titre: "The Reader’s trial run", teaser: "A first lesson… sort of.",
-      resume: "The Reader has never taught French, so this is a trial run. Bek plays the actress and, scene by scene, you pick up your first French sentences: what you eat, what you watch, what you like. A final test lets you show what stuck.",
+      titre: "Пробный запуск Читателя", teaser: "Первый урок… почти.",
+      resume: "Читатель никогда не преподавал французский, поэтому это пробный запуск. Bek играет актрису, и сцена за сценой ты осваиваешь свои первые фразы: говорить, что ты ешь, на что смотришь и что любишь. В конце небольшое испытание позволит показать, что запомнилось.",
       notions: ["Порядок слов в предложении", "Мужской и женский род", "Un/une и le/la", "Глаголы на -er с «je»", "J’aime + инфинитив"],
       fragments: {
         f1: { titre: "Я ем", notions: ["Порядок слов: подлежащее, глагол, дополнение", "Существительное бывает мужского (un) или женского (une) рода", "С «je» глагол на -er заканчивается на -e"] },
